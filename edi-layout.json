@@ -1,0 +1,2525 @@
+﻿{
+    "source":  "ONE EDI FOR REPAIR ESTIMATE APP1 V107.pdf (Appendix I, Version 1.06)",
+    "extracted":  "2026-12-05 11:32",
+    "note":  "ตำแหน่งเริ่มที่ 1 (1-based) · W=ความกว้างอักขระ · Dec=ตำแหน่งทศนิยม · Ty C=char N=number D=date(YYYYMMDD) L=logical(T/F) · MOU M=บังคับ O=ไม่บังคับ U=ไม่ใช้",
+    "records":  {
+                    "WESTIM":  {
+                                   "recordLength":  1209,
+                                   "fieldCount":  114,
+                                   "fields":  [
+                                                  {
+                                                      "no":  1,
+                                                      "name":  "COMPLETE",
+                                                      "pos":  1,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "Confirms document completed"
+                                                  },
+                                                  {
+                                                      "no":  2,
+                                                      "name":  "SENT_EIR",
+                                                      "pos":  2,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "Flags F/T before/after send session"
+                                                  },
+                                                  {
+                                                      "no":  3,
+                                                      "name":  "SENT_DATE",
+                                                      "pos":  3,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "U",
+                                                      "desc":  "Date message sent"
+                                                  },
+                                                  {
+                                                      "no":  4,
+                                                      "name":  "REC_EIR",
+                                                      "pos":  11,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "Flags F/T before/after send session"
+                                                  },
+                                                  {
+                                                      "no":  5,
+                                                      "name":  "REC_DATE",
+                                                      "pos":  12,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "U",
+                                                      "desc":  "Date received"
+                                                  },
+                                                  {
+                                                      "no":  6,
+                                                      "name":  "REC_ADDR",
+                                                      "pos":  20,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "9 digit code of receiving party"
+                                                  },
+                                                  {
+                                                      "no":  7,
+                                                      "name":  "REC_TYPE",
+                                                      "pos":  29,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "1 digit type code of receiving party"
+                                                  },
+                                                  {
+                                                      "no":  8,
+                                                      "name":  "EXPORTED",
+                                                      "pos":  30,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "Default F, flags T after export"
+                                                  },
+                                                  {
+                                                      "no":  9,
+                                                      "name":  "EXPOR_DATE",
+                                                      "pos":  31,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "U",
+                                                      "desc":  "Date of Export"
+                                                  },
+                                                  {
+                                                      "no":  10,
+                                                      "name":  "IMPORTED",
+                                                      "pos":  39,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "Default F, flags T after import"
+                                                  },
+                                                  {
+                                                      "no":  11,
+                                                      "name":  "IMPOR_DATE",
+                                                      "pos":  40,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "U",
+                                                      "desc":  "Date of Import"
+                                                  },
+                                                  {
+                                                      "no":  12,
+                                                      "name":  "TRNSXN",
+                                                      "pos":  48,
+                                                      "width":  14,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "Estimate Number"
+                                                  },
+                                                  {
+                                                      "no":  13,
+                                                      "name":  "PTY_RSPONS",
+                                                      "pos":  62,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "to identify party responsible for repair"
+                                                  },
+                                                  {
+                                                      "no":  14,
+                                                      "name":  "REVISION",
+                                                      "pos":  63,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "Revision number of estimate"
+                                                  },
+                                                  {
+                                                      "no":  15,
+                                                      "name":  "ESTIM_DATE",
+                                                      "pos":  64,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "M",
+                                                      "desc":  "Date of estimate"
+                                                  },
+                                                  {
+                                                      "no":  16,
+                                                      "name":  "UNIT_ID_A",
+                                                      "pos":  72,
+                                                      "width":  4,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "e.g.: CONU  prefix"
+                                                  },
+                                                  {
+                                                      "no":  17,
+                                                      "name":  "UNIT_ID_N",
+                                                      "pos":  76,
+                                                      "width":  6,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "e.g.: 123456 - unit number"
+                                                  },
+                                                  {
+                                                      "no":  18,
+                                                      "name":  "UNIT_ID_C",
+                                                      "pos":  82,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "e.g.: 1 - check digit"
+                                                  },
+                                                  {
+                                                      "no":  19,
+                                                      "name":  "REFERENCE",
+                                                      "pos":  83,
+                                                      "width":  35,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "O",
+                                                      "desc":  "Customer Reference"
+                                                  },
+                                                  {
+                                                      "no":  20,
+                                                      "name":  "EQUIP_TYPE",
+                                                      "pos":  118,
+                                                      "width":  3,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  ""
+                                                  },
+                                                  {
+                                                      "no":  21,
+                                                      "name":  "EQUIP_CODE",
+                                                      "pos":  121,
+                                                      "width":  4,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "ISO Code"
+                                                  },
+                                                  {
+                                                      "no":  22,
+                                                      "name":  "EQUIP_DESC",
+                                                      "pos":  125,
+                                                      "width":  30,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Text description"
+                                                  },
+                                                  {
+                                                      "no":  23,
+                                                      "name":  "TERM_LOCA",
+                                                      "pos":  155,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Location of redelivery (depot code)"
+                                                  },
+                                                  {
+                                                      "no":  24,
+                                                      "name":  "TERM_DATE",
+                                                      "pos":  164,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "O",
+                                                      "desc":  "Date of redelivery"
+                                                  },
+                                                  {
+                                                      "no":  25,
+                                                      "name":  "TERM_TIME",
+                                                      "pos":  172,
+                                                      "width":  5,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Time of redelivery (24 hr - local time)"
+                                                  },
+                                                  {
+                                                      "no":  26,
+                                                      "name":  "LASTOHLOC",
+                                                      "pos":  177,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Last On Hire Location (depot code)"
+                                                  },
+                                                  {
+                                                      "no":  27,
+                                                      "name":  "LASTOHDAT",
+                                                      "pos":  186,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "U",
+                                                      "desc":  "Last On Hire Date"
+                                                  },
+                                                  {
+                                                      "no":  28,
+                                                      "name":  "CONDITION",
+                                                      "pos":  194,
+                                                      "width":  10,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Condition at time of redelivery"
+                                                  },
+                                                  {
+                                                      "no":  29,
+                                                      "name":  "MANU_DATE",
+                                                      "pos":  204,
+                                                      "width":  5,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "Date of Manufacture (MM/YY)"
+                                                  },
+                                                  {
+                                                      "no":  30,
+                                                      "name":  "CSC_REEXAM",
+                                                      "pos":  209,
+                                                      "width":  5,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "ACEP or MM/YY"
+                                                  },
+                                                  {
+                                                      "no":  31,
+                                                      "name":  "LOAD",
+                                                      "pos":  214,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "1 digit status indicator"
+                                                  },
+                                                  {
+                                                      "no":  32,
+                                                      "name":  "SENDER",
+                                                      "pos":  215,
+                                                      "width":  15,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Person sending the message"
+                                                  },
+                                                  {
+                                                      "no":  33,
+                                                      "name":  "ATTENTION",
+                                                      "pos":  230,
+                                                      "width":  15,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Person to whom message is sent (text)"
+                                                  },
+                                                  {
+                                                      "no":  34,
+                                                      "name":  "LSR_OWNER",
+                                                      "pos":  245,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "Lessor Code"
+                                                  },
+                                                  {
+                                                      "no":  35,
+                                                      "name":  "SEND_EDI_1",
+                                                      "pos":  254,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  36,
+                                                      "name":  "SSL_LSE",
+                                                      "pos":  255,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Lessee Code"
+                                                  },
+                                                  {
+                                                      "no":  37,
+                                                      "name":  "SEND_EDI_2",
+                                                      "pos":  264,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  38,
+                                                      "name":  "HAULIER",
+                                                      "pos":  265,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Trucker Code"
+                                                  },
+                                                  {
+                                                      "no":  39,
+                                                      "name":  "SEND_EDI_3",
+                                                      "pos":  274,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  40,
+                                                      "name":  "DPT_TRM",
+                                                      "pos":  275,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "Depot Code"
+                                                  },
+                                                  {
+                                                      "no":  41,
+                                                      "name":  "SEND_EDI_4",
+                                                      "pos":  284,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  42,
+                                                      "name":  "INSURER",
+                                                      "pos":  285,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Code for Insurance Company"
+                                                  },
+                                                  {
+                                                      "no":  43,
+                                                      "name":  "SURVEYOR",
+                                                      "pos":  294,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Code for Survey Company"
+                                                  },
+                                                  {
+                                                      "no":  44,
+                                                      "name":  "OTHER1",
+                                                      "pos":  303,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Other EDI addressee"
+                                                  },
+                                                  {
+                                                      "no":  45,
+                                                      "name":  "TAX_RATE",
+                                                      "pos":  312,
+                                                      "width":  6,
+                                                      "dec":  3,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Tax Rate"
+                                                  },
+                                                  {
+                                                      "no":  46,
+                                                      "name":  "FILLER",
+                                                      "pos":  318,
+                                                      "width":  3,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Special Use"
+                                                  },
+                                                  {
+                                                      "no":  47,
+                                                      "name":  "NOTE1",
+                                                      "pos":  321,
+                                                      "width":  70,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "O",
+                                                      "desc":  "Free Text"
+                                                  },
+                                                  {
+                                                      "no":  48,
+                                                      "name":  "NOTE2",
+                                                      "pos":  391,
+                                                      "width":  70,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "O",
+                                                      "desc":  "Free Text"
+                                                  },
+                                                  {
+                                                      "no":  49,
+                                                      "name":  "NOTE3",
+                                                      "pos":  461,
+                                                      "width":  70,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "O",
+                                                      "desc":  "Free Text"
+                                                  },
+                                                  {
+                                                      "no":  50,
+                                                      "name":  "BAS_CURR",
+                                                      "pos":  531,
+                                                      "width":  3,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "Base currency for estimates"
+                                                  },
+                                                  {
+                                                      "no":  51,
+                                                      "name":  "LABOR_RATE",
+                                                      "pos":  534,
+                                                      "width":  12,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Labor rate"
+                                                  },
+                                                  {
+                                                      "no":  52,
+                                                      "name":  "DPP_CURR",
+                                                      "pos":  546,
+                                                      "width":  3,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Currency for DPP"
+                                                  },
+                                                  {
+                                                      "no":  53,
+                                                      "name":  "DPP_AMT",
+                                                      "pos":  549,
+                                                      "width":  10,
+                                                      "dec":  0,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Actual DPP coverage"
+                                                  },
+                                                  {
+                                                      "no":  54,
+                                                      "name":  "WEIGHT",
+                                                      "pos":  559,
+                                                      "width":  10,
+                                                      "dec":  0,
+                                                      "type":  "N",
+                                                      "mou":  "O",
+                                                      "desc":  "e.g.: 24000"
+                                                  },
+                                                  {
+                                                      "no":  55,
+                                                      "name":  "MEASURE",
+                                                      "pos":  569,
+                                                      "width":  3,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "O",
+                                                      "desc":  "e.g.: MGW - Maximum Gross Weight"
+                                                  },
+                                                  {
+                                                      "no":  56,
+                                                      "name":  "UNITS",
+                                                      "pos":  572,
+                                                      "width":  3,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "O",
+                                                      "desc":  "e.g.: KGM"
+                                                  },
+                                                  {
+                                                      "no":  57,
+                                                      "name":  "MATERIAL",
+                                                      "pos":  575,
+                                                      "width":  2,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Material"
+                                                  },
+                                                  {
+                                                      "no":  58,
+                                                      "name":  "U_LABOR",
+                                                      "pos":  577,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Labor cost for USER/LESSEE"
+                                                  },
+                                                  {
+                                                      "no":  59,
+                                                      "name":  "U_MATERIAL",
+                                                      "pos":  587,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Material cost for USER/LESSEE"
+                                                  },
+                                                  {
+                                                      "no":  60,
+                                                      "name":  "U_HANDLING",
+                                                      "pos":  597,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Handling cost for USER/LESSE617E"
+                                                  },
+                                                  {
+                                                      "no":  61,
+                                                      "name":  "U_TAX",
+                                                      "pos":  607,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Tax for USER/LESSEE"
+                                                  },
+                                                  {
+                                                      "no":  62,
+                                                      "name":  "U_TOTAL",
+                                                      "pos":  617,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Total cost for USER/LESSEE"
+                                                  },
+                                                  {
+                                                      "no":  63,
+                                                      "name":  "I_LABOR",
+                                                      "pos":  627,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Labor cost for INSURER (DPP)"
+                                                  },
+                                                  {
+                                                      "no":  64,
+                                                      "name":  "I_MATERIAL",
+                                                      "pos":  637,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Material cost for INSURER (DPP)"
+                                                  },
+                                                  {
+                                                      "no":  65,
+                                                      "name":  "I_HANDLING",
+                                                      "pos":  647,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Handling cost for INSURER (DPP)"
+                                                  },
+                                                  {
+                                                      "no":  66,
+                                                      "name":  "I_TAX",
+                                                      "pos":  657,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Tax for INSURER (DPP)"
+                                                  },
+                                                  {
+                                                      "no":  67,
+                                                      "name":  "I_TOTAL",
+                                                      "pos":  667,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Total cost for INSURER (DPP)"
+                                                  },
+                                                  {
+                                                      "no":  68,
+                                                      "name":  "O_LABOR",
+                                                      "pos":  677,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Labor cost for OWNER/LESSOR"
+                                                  },
+                                                  {
+                                                      "no":  69,
+                                                      "name":  "O_MATERIAL",
+                                                      "pos":  687,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Material cost for OWNER/LESSOR"
+                                                  },
+                                                  {
+                                                      "no":  70,
+                                                      "name":  "O_HANDLING",
+                                                      "pos":  697,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Handling cost for OWNER/LESSOR"
+                                                  },
+                                                  {
+                                                      "no":  71,
+                                                      "name":  "O_TAX",
+                                                      "pos":  707,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Tax for OWNER/LESSOR"
+                                                  },
+                                                  {
+                                                      "no":  72,
+                                                      "name":  "O_TOTAL",
+                                                      "pos":  717,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Total cost for OWNER/LESSOR"
+                                                  },
+                                                  {
+                                                      "no":  73,
+                                                      "name":  "D_LABOR",
+                                                      "pos":  727,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Labor cost for DEPOT"
+                                                  },
+                                                  {
+                                                      "no":  74,
+                                                      "name":  "D_MATERIAL",
+                                                      "pos":  737,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Material cost for DEPOT"
+                                                  },
+                                                  {
+                                                      "no":  75,
+                                                      "name":  "D_HANDLING",
+                                                      "pos":  747,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Handling cost for DEPOT"
+                                                  },
+                                                  {
+                                                      "no":  76,
+                                                      "name":  "D_TAX",
+                                                      "pos":  757,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Tax for DEPOT"
+                                                  },
+                                                  {
+                                                      "no":  77,
+                                                      "name":  "D_TOTAL",
+                                                      "pos":  767,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Total cost for DEPOT"
+                                                  },
+                                                  {
+                                                      "no":  78,
+                                                      "name":  "S_LABOR",
+                                                      "pos":  777,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Special billing labor cost for SURVEYOR"
+                                                  },
+                                                  {
+                                                      "no":  79,
+                                                      "name":  "S_MATERIAL",
+                                                      "pos":  787,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Special billing material cost for SURVEYOR"
+                                                  },
+                                                  {
+                                                      "no":  80,
+                                                      "name":  "S_HANDLING",
+                                                      "pos":  797,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Special billing handling cost for SURVEYOR"
+                                                  },
+                                                  {
+                                                      "no":  81,
+                                                      "name":  "S_TAX",
+                                                      "pos":  807,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Special billing tax for SURVEYOR"
+                                                  },
+                                                  {
+                                                      "no":  82,
+                                                      "name":  "S_TOTAL",
+                                                      "pos":  817,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Special billing total cost for SURVEYOR"
+                                                  },
+                                                  {
+                                                      "no":  83,
+                                                      "name":  "X_LABOR",
+                                                      "pos":  827,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Deleted"
+                                                  },
+                                                  {
+                                                      "no":  84,
+                                                      "name":  "X_MATERIAL",
+                                                      "pos":  837,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Deleted material cost for TERMINAL"
+                                                  },
+                                                  {
+                                                      "no":  85,
+                                                      "name":  "X_HANDLING",
+                                                      "pos":  847,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Deleted handling cost for TERMINAL"
+                                                  },
+                                                  {
+                                                      "no":  86,
+                                                      "name":  "X_TAX",
+                                                      "pos":  857,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Deleted tax for TERMINAL"
+                                                  },
+                                                  {
+                                                      "no":  87,
+                                                      "name":  "X_TOTAL",
+                                                      "pos":  867,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Deleted total cost for TERMINAL"
+                                                  },
+                                                  {
+                                                      "no":  88,
+                                                      "name":  "EST_TOTAL",
+                                                      "pos":  877,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Estimate grand total"
+                                                  },
+                                                  {
+                                                      "no":  89,
+                                                      "name":  "ADVICE",
+                                                      "pos":  887,
+                                                      "width":  14,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Acceptance Advice Number"
+                                                  },
+                                                  {
+                                                      "no":  90,
+                                                      "name":  "EIR_NUM",
+                                                      "pos":  901,
+                                                      "width":  14,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "EIR Receipt Number"
+                                                  },
+                                                  {
+                                                      "no":  91,
+                                                      "name":  "AUTH_NUM",
+                                                      "pos":  915,
+                                                      "width":  14,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Work Authorization Number"
+                                                  },
+                                                  {
+                                                      "no":  92,
+                                                      "name":  "AUTH_AMT",
+                                                      "pos":  929,
+                                                      "width":  10,
+                                                      "dec":  2,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Work Authorization Amount"
+                                                  },
+                                                  {
+                                                      "no":  93,
+                                                      "name":  "AUTH_PTY",
+                                                      "pos":  939,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Authorizing Party Code"
+                                                  },
+                                                  {
+                                                      "no":  94,
+                                                      "name":  "AUTH_DATE",
+                                                      "pos":  948,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "U",
+                                                      "desc":  "Approval Date"
+                                                  },
+                                                  {
+                                                      "no":  95,
+                                                      "name":  "O_ESTIM_DATE",
+                                                      "pos":  956,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "M",
+                                                      "desc":  "Original Date of Estimate"
+                                                  },
+                                                  {
+                                                      "no":  96,
+                                                      "name":  "OTHER2",
+                                                      "pos":  964,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Send FAX to Address"
+                                                  },
+                                                  {
+                                                      "no":  97,
+                                                      "name":  "SEND_EDI_5",
+                                                      "pos":  973,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  98,
+                                                      "name":  "SEND_EDI_6",
+                                                      "pos":  974,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  99,
+                                                      "name":  "SEND_EDI_7",
+                                                      "pos":  975,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  100,
+                                                      "name":  "SEND_EDI_8",
+                                                      "pos":  976,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  101,
+                                                      "name":  "NOTE",
+                                                      "pos":  977,
+                                                      "width":  70,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "O",
+                                                      "desc":  "Free Text"
+                                                  },
+                                                  {
+                                                      "no":  102,
+                                                      "name":  "NOTE",
+                                                      "pos":  1047,
+                                                      "width":  70,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "O",
+                                                      "desc":  "Free Text"
+                                                  },
+                                                  {
+                                                      "no":  103,
+                                                      "name":  "WEIGHT2",
+                                                      "pos":  1117,
+                                                      "width":  7,
+                                                      "dec":  0,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Weight Number 2"
+                                                  },
+                                                  {
+                                                      "no":  104,
+                                                      "name":  "MEASURE2",
+                                                      "pos":  1124,
+                                                      "width":  3,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Measure Number 2"
+                                                  },
+                                                  {
+                                                      "no":  105,
+                                                      "name":  "INVOICE_TYPE",
+                                                      "pos":  1127,
+                                                      "width":  2,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "P1 = power, T1 = tire, O1 = other"
+                                                  },
+                                                  {
+                                                      "no":  106,
+                                                      "name":  "ODOMETER_HOURS",
+                                                      "pos":  1129,
+                                                      "width":  6,
+                                                      "dec":  0,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Odometer reading"
+                                                  },
+                                                  {
+                                                      "no":  107,
+                                                      "name":  "OUTSVC_DATE",
+                                                      "pos":  1135,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "U",
+                                                      "desc":  "Out of service date"
+                                                  },
+                                                  {
+                                                      "no":  108,
+                                                      "name":  "RETSVC_DATE",
+                                                      "pos":  1143,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "U",
+                                                      "desc":  "Return to service date"
+                                                  },
+                                                  {
+                                                      "no":  109,
+                                                      "name":  "OWN_INSP_DATE",
+                                                      "pos":  1151,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "U",
+                                                      "desc":  "Owner Inspection Date"
+                                                  },
+                                                  {
+                                                      "no":  110,
+                                                      "name":  "MECHANIC_N",
+                                                      "pos":  1159,
+                                                      "width":  25,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Mechanics Name"
+                                                  },
+                                                  {
+                                                      "no":  111,
+                                                      "name":  "BILLEE_CODE",
+                                                      "pos":  1184,
+                                                      "width":  15,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Code assigned by railroad"
+                                                  },
+                                                  {
+                                                      "no":  112,
+                                                      "name":  "SUB_REPAIR_TYPE",
+                                                      "pos":  1199,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Sub repair type code"
+                                                  },
+                                                  {
+                                                      "no":  113,
+                                                      "name":  "OUT_SVC_TIME",
+                                                      "pos":  1200,
+                                                      "width":  5,
+                                                      "dec":  0,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Time unit went out of service"
+                                                  },
+                                                  {
+                                                      "no":  114,
+                                                      "name":  "RET_SVC_TIME",
+                                                      "pos":  1205,
+                                                      "width":  5,
+                                                      "dec":  0,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Time unit returned to service"
+                                                  }
+                                              ]
+                               },
+                    "WESTIMDT":  {
+                                     "recordLength":  386,
+                                     "fieldCount":  45,
+                                     "fields":  [
+                                                    {
+                                                        "no":  1,
+                                                        "name":  "EXPORTED",
+                                                        "pos":  1,
+                                                        "width":  1,
+                                                        "dec":  0,
+                                                        "type":  "L",
+                                                        "mou":  "U",
+                                                        "desc":  "Default F, flags T after export"
+                                                    },
+                                                    {
+                                                        "no":  2,
+                                                        "name":  "EXPOR_DATE",
+                                                        "pos":  2,
+                                                        "width":  8,
+                                                        "dec":  0,
+                                                        "type":  "D",
+                                                        "mou":  "U",
+                                                        "desc":  "Date of Export"
+                                                    },
+                                                    {
+                                                        "no":  3,
+                                                        "name":  "IMPORTED",
+                                                        "pos":  10,
+                                                        "width":  1,
+                                                        "dec":  0,
+                                                        "type":  "L",
+                                                        "mou":  "U",
+                                                        "desc":  "Default F, flags T after import"
+                                                    },
+                                                    {
+                                                        "no":  4,
+                                                        "name":  "IMPOR_DATE",
+                                                        "pos":  11,
+                                                        "width":  8,
+                                                        "dec":  0,
+                                                        "type":  "D",
+                                                        "mou":  "U",
+                                                        "desc":  "Date of Import"
+                                                    },
+                                                    {
+                                                        "no":  5,
+                                                        "name":  "TRNSXN",
+                                                        "pos":  19,
+                                                        "width":  14,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "M",
+                                                        "desc":  "ESTIMATE number"
+                                                    },
+                                                    {
+                                                        "no":  6,
+                                                        "name":  "REVISION",
+                                                        "pos":  33,
+                                                        "width":  1,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "M",
+                                                        "desc":  "Revision number"
+                                                    },
+                                                    {
+                                                        "no":  7,
+                                                        "name":  "ESTIM_DATE",
+                                                        "pos":  34,
+                                                        "width":  8,
+                                                        "dec":  0,
+                                                        "type":  "D",
+                                                        "mou":  "U",
+                                                        "desc":  "Date of document"
+                                                    },
+                                                    {
+                                                        "no":  8,
+                                                        "name":  "UNIT_ID_A",
+                                                        "pos":  42,
+                                                        "width":  4,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "e.g.: CONU  prefix"
+                                                    },
+                                                    {
+                                                        "no":  9,
+                                                        "name":  "UNIT_ID_N",
+                                                        "pos":  46,
+                                                        "width":  6,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "e.g.: 123456 - unit number"
+                                                    },
+                                                    {
+                                                        "no":  10,
+                                                        "name":  "UNIT_ID_C",
+                                                        "pos":  52,
+                                                        "width":  1,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "e.g.: 1 - check digit"
+                                                    },
+                                                    {
+                                                        "no":  11,
+                                                        "name":  "REFERENCE",
+                                                        "pos":  53,
+                                                        "width":  49,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "Unused"
+                                                    },
+                                                    {
+                                                        "no":  12,
+                                                        "name":  "LABOR_RATE",
+                                                        "pos":  102,
+                                                        "width":  15,
+                                                        "dec":  2,
+                                                        "type":  "N",
+                                                        "mou":  "M",
+                                                        "desc":  "Labor rate"
+                                                    },
+                                                    {
+                                                        "no":  13,
+                                                        "name":  "LINE",
+                                                        "pos":  117,
+                                                        "width":  2,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "M",
+                                                        "desc":  "Line item number"
+                                                    },
+                                                    {
+                                                        "no":  14,
+                                                        "name":  "REPAIR",
+                                                        "pos":  119,
+                                                        "width":  2,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "M",
+                                                        "desc":  "Repair code"
+                                                    },
+                                                    {
+                                                        "no":  15,
+                                                        "name":  "REPEATS",
+                                                        "pos":  121,
+                                                        "width":  3,
+                                                        "dec":  0,
+                                                        "type":  "N",
+                                                        "mou":  "M",
+                                                        "desc":  "Quantity - number of damages"
+                                                    },
+                                                    {
+                                                        "no":  16,
+                                                        "name":  "DAMAGE",
+                                                        "pos":  124,
+                                                        "width":  2,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "M",
+                                                        "desc":  "Damage code"
+                                                    },
+                                                    {
+                                                        "no":  17,
+                                                        "name":  "COMPONENT",
+                                                        "pos":  126,
+                                                        "width":  3,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "M",
+                                                        "desc":  "Component code"
+                                                    },
+                                                    {
+                                                        "no":  18,
+                                                        "name":  "COMP_MATL",
+                                                        "pos":  129,
+                                                        "width":  2,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "Component material"
+                                                    },
+                                                    {
+                                                        "no":  19,
+                                                        "name":  "LOCATION",
+                                                        "pos":  131,
+                                                        "width":  4,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "M",
+                                                        "desc":  "Location code"
+                                                    },
+                                                    {
+                                                        "no":  20,
+                                                        "name":  "LENGTH",
+                                                        "pos":  135,
+                                                        "width":  8,
+                                                        "dec":  2,
+                                                        "type":  "N",
+                                                        "mou":  "M",
+                                                        "desc":  "Length dimension"
+                                                    },
+                                                    {
+                                                        "no":  21,
+                                                        "name":  "WIDTH",
+                                                        "pos":  143,
+                                                        "width":  8,
+                                                        "dec":  2,
+                                                        "type":  "N",
+                                                        "mou":  "M",
+                                                        "desc":  "Width dimension"
+                                                    },
+                                                    {
+                                                        "no":  22,
+                                                        "name":  "HEIGHT",
+                                                        "pos":  151,
+                                                        "width":  8,
+                                                        "dec":  2,
+                                                        "type":  "N",
+                                                        "mou":  "U",
+                                                        "desc":  "Height dimension"
+                                                    },
+                                                    {
+                                                        "no":  23,
+                                                        "name":  "UNITS",
+                                                        "pos":  159,
+                                                        "width":  3,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "M",
+                                                        "desc":  "Unit of measure"
+                                                    },
+                                                    {
+                                                        "no":  24,
+                                                        "name":  "HOURS",
+                                                        "pos":  162,
+                                                        "width":  6,
+                                                        "dec":  2,
+                                                        "type":  "N",
+                                                        "mou":  "M",
+                                                        "desc":  "Hours for line item"
+                                                    },
+                                                    {
+                                                        "no":  25,
+                                                        "name":  "SCALE",
+                                                        "pos":  168,
+                                                        "width":  2,
+                                                        "dec":  0,
+                                                        "type":  "N",
+                                                        "mou":  "U",
+                                                        "desc":  "Work scale (05,10,15, etc.)"
+                                                    },
+                                                    {
+                                                        "no":  26,
+                                                        "name":  "MAT_COST",
+                                                        "pos":  170,
+                                                        "width":  15,
+                                                        "dec":  2,
+                                                        "type":  "N",
+                                                        "mou":  "M",
+                                                        "desc":  "Line item material cost"
+                                                    },
+                                                    {
+                                                        "no":  27,
+                                                        "name":  "PTY_RSPONS",
+                                                        "pos":  185,
+                                                        "width":  1,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "M",
+                                                        "desc":  "Party responsible for line item"
+                                                    },
+                                                    {
+                                                        "no":  28,
+                                                        "name":  "TAX_RULE",
+                                                        "pos":  186,
+                                                        "width":  1,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "Repair Taxation Scope"
+                                                    },
+                                                    {
+                                                        "no":  29,
+                                                        "name":  "AAR_JOB",
+                                                        "pos":  187,
+                                                        "width":  4,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "AAR Job Code (from Component in db)"
+                                                    },
+                                                    {
+                                                        "no":  30,
+                                                        "name":  "JOBCODE",
+                                                        "pos":  191,
+                                                        "width":  9,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "Tariff Job Code"
+                                                    },
+                                                    {
+                                                        "no":  31,
+                                                        "name":  "DMGREPDESC",
+                                                        "pos":  200,
+                                                        "width":  60,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "Composite Damage,Repair,Component Desc"
+                                                    },
+                                                    {
+                                                        "no":  32,
+                                                        "name":  "OFF_TIRE_SIZE",
+                                                        "pos":  260,
+                                                        "width":  10,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "Size of tire removed"
+                                                    },
+                                                    {
+                                                        "no":  33,
+                                                        "name":  "OFF_BRAND",
+                                                        "pos":  270,
+                                                        "width":  10,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "Brand of tire removed"
+                                                    },
+                                                    {
+                                                        "no":  34,
+                                                        "name":  "OFF_SERIAL_NUM",
+                                                        "pos":  280,
+                                                        "width":  15,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "Serial number (DOT) of tire removed"
+                                                    },
+                                                    {
+                                                        "no":  35,
+                                                        "name":  "OFF_LOT_NUM",
+                                                        "pos":  295,
+                                                        "width":  8,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "Lot number of tire removed"
+                                                    },
+                                                    {
+                                                        "no":  36,
+                                                        "name":  "OFF_TREAD_DEPTH",
+                                                        "pos":  303,
+                                                        "width":  1,
+                                                        "dec":  0,
+                                                        "type":  "N",
+                                                        "mou":  "U",
+                                                        "desc":  "Tread depth of tire removed"
+                                                    },
+                                                    {
+                                                        "no":  37,
+                                                        "name":  "ON_TIRE_SIZE",
+                                                        "pos":  304,
+                                                        "width":  10,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "Size of tire put on"
+                                                    },
+                                                    {
+                                                        "no":  38,
+                                                        "name":  "ON_BRAND",
+                                                        "pos":  314,
+                                                        "width":  10,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "Brand of tire put on"
+                                                    },
+                                                    {
+                                                        "no":  39,
+                                                        "name":  "ON_SERIAL_NUM",
+                                                        "pos":  324,
+                                                        "width":  15,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "Serial number (DOT) of tire put on"
+                                                    },
+                                                    {
+                                                        "no":  40,
+                                                        "name":  "ON_LOT_NUM",
+                                                        "pos":  339,
+                                                        "width":  8,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "Lot number of tire put on"
+                                                    },
+                                                    {
+                                                        "no":  41,
+                                                        "name":  "ON_TREAD_DEPTH",
+                                                        "pos":  347,
+                                                        "width":  1,
+                                                        "dec":  0,
+                                                        "type":  "N",
+                                                        "mou":  "U",
+                                                        "desc":  "Tread depth of tire put on"
+                                                    },
+                                                    {
+                                                        "no":  42,
+                                                        "name":  "SUPPLYTIRE",
+                                                        "pos":  348,
+                                                        "width":  1,
+                                                        "dec":  0,
+                                                        "type":  "L",
+                                                        "mou":  "U",
+                                                        "desc":  "T if Supply Tire used"
+                                                    },
+                                                    {
+                                                        "no":  43,
+                                                        "name":  "SUPPLYTIREAMT",
+                                                        "pos":  349,
+                                                        "width":  8,
+                                                        "dec":  2,
+                                                        "type":  "N",
+                                                        "mou":  "U",
+                                                        "desc":  "Supply Tire monetary amount"
+                                                    },
+                                                    {
+                                                        "no":  44,
+                                                        "name":  "ON_RETREAD_SER",
+                                                        "pos":  357,
+                                                        "width":  15,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "Retread Serial number of tire put on"
+                                                    },
+                                                    {
+                                                        "no":  45,
+                                                        "name":  "OFF_RETREAD_SER",
+                                                        "pos":  372,
+                                                        "width":  15,
+                                                        "dec":  0,
+                                                        "type":  "C",
+                                                        "mou":  "U",
+                                                        "desc":  "Retread Serial number of tire removed"
+                                                    }
+                                                ]
+                                 },
+                    "GATEIN":  {
+                                   "recordLength":  1384,
+                                   "fieldCount":  90,
+                                   "fields":  [
+                                                  {
+                                                      "no":  1,
+                                                      "name":  "COMPLETE",
+                                                      "pos":  1,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "Confirms document completed"
+                                                  },
+                                                  {
+                                                      "no":  2,
+                                                      "name":  "SENT_EIR",
+                                                      "pos":  2,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "Flags F/T before/after send session"
+                                                  },
+                                                  {
+                                                      "no":  3,
+                                                      "name":  "SENT_DATE",
+                                                      "pos":  3,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "U",
+                                                      "desc":  "Date message sent"
+                                                  },
+                                                  {
+                                                      "no":  4,
+                                                      "name":  "REC_EIR",
+                                                      "pos":  11,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "Flags F/T before/after send session"
+                                                  },
+                                                  {
+                                                      "no":  5,
+                                                      "name":  "REC_DATE",
+                                                      "pos":  12,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "U",
+                                                      "desc":  "Date message received"
+                                                  },
+                                                  {
+                                                      "no":  6,
+                                                      "name":  "REC_ADDR",
+                                                      "pos":  20,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "9 digit code of receiving party"
+                                                  },
+                                                  {
+                                                      "no":  7,
+                                                      "name":  "REC_TYPE",
+                                                      "pos":  29,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "1 digit type code of receiving party"
+                                                  },
+                                                  {
+                                                      "no":  8,
+                                                      "name":  "EXPORTED",
+                                                      "pos":  30,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "Default F, flags T after export"
+                                                  },
+                                                  {
+                                                      "no":  9,
+                                                      "name":  "EXPOR_DATE",
+                                                      "pos":  31,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "U",
+                                                      "desc":  "Date of Export"
+                                                  },
+                                                  {
+                                                      "no":  10,
+                                                      "name":  "IMPORTED",
+                                                      "pos":  39,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "Default F, flags T after import"
+                                                  },
+                                                  {
+                                                      "no":  11,
+                                                      "name":  "IMPOR_DATE",
+                                                      "pos":  40,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "U",
+                                                      "desc":  "Date of Import"
+                                                  },
+                                                  {
+                                                      "no":  12,
+                                                      "name":  "TRNSXN",
+                                                      "pos":  48,
+                                                      "width":  14,
+                                                      "dec":  0,
+                                                      "type":  "c",
+                                                      "mou":  "M",
+                                                      "desc":  "EIR Number"
+                                                  },
+                                                  {
+                                                      "no":  13,
+                                                      "name":  "ADVICE",
+                                                      "pos":  62,
+                                                      "width":  14,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "ACCEPTANCE ADVICE number"
+                                                  },
+                                                  {
+                                                      "no":  14,
+                                                      "name":  "UNIT_ID_A",
+                                                      "pos":  76,
+                                                      "width":  4,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "e.g.: CONU  prefix"
+                                                  },
+                                                  {
+                                                      "no":  15,
+                                                      "name":  "UNIT_ID_N",
+                                                      "pos":  80,
+                                                      "width":  6,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "e.g.: 123456 - unit number"
+                                                  },
+                                                  {
+                                                      "no":  16,
+                                                      "name":  "UNIT_ID_C",
+                                                      "pos":  86,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "e.g.: 1 - check digit"
+                                                  },
+                                                  {
+                                                      "no":  17,
+                                                      "name":  "EQUIP_TYPE",
+                                                      "pos":  87,
+                                                      "width":  3,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "CON, CHZ or GEN"
+                                                  },
+                                                  {
+                                                      "no":  18,
+                                                      "name":  "EQUIP_DESC",
+                                                      "pos":  90,
+                                                      "width":  30,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Text description"
+                                                  },
+                                                  {
+                                                      "no":  19,
+                                                      "name":  "EQUIP_CODE",
+                                                      "pos":  120,
+                                                      "width":  4,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "ISO Code"
+                                                  },
+                                                  {
+                                                      "no":  20,
+                                                      "name":  "CONDITION",
+                                                      "pos":  124,
+                                                      "width":  10,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "Text description"
+                                                  },
+                                                  {
+                                                      "no":  21,
+                                                      "name":  "COMP_ID_A",
+                                                      "pos":  134,
+                                                      "width":  4,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Companion Unit Prefix"
+                                                  },
+                                                  {
+                                                      "no":  22,
+                                                      "name":  "COMP_ID_N",
+                                                      "pos":  138,
+                                                      "width":  6,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Companion Unit Number"
+                                                  },
+                                                  {
+                                                      "no":  23,
+                                                      "name":  "COMP_ID_C",
+                                                      "pos":  144,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Companion Unit"
+                                                  },
+                                                  {
+                                                      "no":  24,
+                                                      "name":  "COMP_TYPE",
+                                                      "pos":  145,
+                                                      "width":  3,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Companion Unit Type"
+                                                  },
+                                                  {
+                                                      "no":  25,
+                                                      "name":  "COMP_DESC",
+                                                      "pos":  148,
+                                                      "width":  30,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Companion Unit Description"
+                                                  },
+                                                  {
+                                                      "no":  26,
+                                                      "name":  "COMP_CODE",
+                                                      "pos":  178,
+                                                      "width":  4,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Companion Unit Code"
+                                                  },
+                                                  {
+                                                      "no":  27,
+                                                      "name":  "EIR_DATE",
+                                                      "pos":  182,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "M",
+                                                      "desc":  "Date of EIR (YYYYMMDD)"
+                                                  },
+                                                  {
+                                                      "no":  28,
+                                                      "name":  "EIR_TIME",
+                                                      "pos":  190,
+                                                      "width":  5,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Time of EIR (24 hr - local time)"
+                                                  },
+                                                  {
+                                                      "no":  29,
+                                                      "name":  "REFERENCE",
+                                                      "pos":  195,
+                                                      "width":  35,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Customer Reference"
+                                                  },
+                                                  {
+                                                      "no":  30,
+                                                      "name":  "MANU_DATE",
+                                                      "pos":  230,
+                                                      "width":  5,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Date of Manufacture (MM/YY)"
+                                                  },
+                                                  {
+                                                      "no":  31,
+                                                      "name":  "MATERIAL",
+                                                      "pos":  235,
+                                                      "width":  2,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Material"
+                                                  },
+                                                  {
+                                                      "no":  32,
+                                                      "name":  "WEIGHT",
+                                                      "pos":  237,
+                                                      "width":  10,
+                                                      "dec":  0,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "e.g.: 24000"
+                                                  },
+                                                  {
+                                                      "no":  33,
+                                                      "name":  "MEASURE",
+                                                      "pos":  247,
+                                                      "width":  3,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "e.g.: MGW - Maximum Gross Weight"
+                                                  },
+                                                  {
+                                                      "no":  34,
+                                                      "name":  "UNITS",
+                                                      "pos":  250,
+                                                      "width":  3,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "e.g.: KGM"
+                                                  },
+                                                  {
+                                                      "no":  35,
+                                                      "name":  "CSC_REEXAM",
+                                                      "pos":  253,
+                                                      "width":  5,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "ACEP or MM/YY"
+                                                  },
+                                                  {
+                                                      "no":  36,
+                                                      "name":  "COUNTRY",
+                                                      "pos":  258,
+                                                      "width":  2,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Chassis license country"
+                                                  },
+                                                  {
+                                                      "no":  37,
+                                                      "name":  "LIC_STATE",
+                                                      "pos":  260,
+                                                      "width":  2,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Chassis license state"
+                                                  },
+                                                  {
+                                                      "no":  38,
+                                                      "name":  "LIC_REG",
+                                                      "pos":  262,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Chassis license number"
+                                                  },
+                                                  {
+                                                      "no":  39,
+                                                      "name":  "LIC_EXPIRE",
+                                                      "pos":  270,
+                                                      "width":  5,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Chassis license expiration MM/YY"
+                                                  },
+                                                  {
+                                                      "no":  40,
+                                                      "name":  "LSR_OWNER",
+                                                      "pos":  275,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "Lessor Code"
+                                                  },
+                                                  {
+                                                      "no":  41,
+                                                      "name":  "SEND_EDI_1",
+                                                      "pos":  284,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  42,
+                                                      "name":  "SSL_LSE",
+                                                      "pos":  285,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Lessee Code"
+                                                  },
+                                                  {
+                                                      "no":  43,
+                                                      "name":  "SEND_EDI_2",
+                                                      "pos":  294,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  44,
+                                                      "name":  "HAULIER",
+                                                      "pos":  295,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Trucker Code"
+                                                  },
+                                                  {
+                                                      "no":  45,
+                                                      "name":  "SEND_EDI_3",
+                                                      "pos":  304,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  46,
+                                                      "name":  "DPT_TRM",
+                                                      "pos":  305,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "M",
+                                                      "desc":  "Depot Code"
+                                                  },
+                                                  {
+                                                      "no":  47,
+                                                      "name":  "SEND_EDI_4",
+                                                      "pos":  314,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  48,
+                                                      "name":  "OTHER1",
+                                                      "pos":  315,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Other EDI addressee"
+                                                  },
+                                                  {
+                                                      "no":  49,
+                                                      "name":  "OTHER2",
+                                                      "pos":  324,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Other EDI addressee"
+                                                  },
+                                                  {
+                                                      "no":  50,
+                                                      "name":  "OTHER3",
+                                                      "pos":  333,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Other EDI addressee"
+                                                  },
+                                                  {
+                                                      "no":  51,
+                                                      "name":  "OTHER4",
+                                                      "pos":  342,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Other EDI addressee"
+                                                  },
+                                                  {
+                                                      "no":  52,
+                                                      "name":  "NOTE",
+                                                      "pos":  351,
+                                                      "width":  70,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Free Text"
+                                                  },
+                                                  {
+                                                      "no":  53,
+                                                      "name":  "NOTE",
+                                                      "pos":  421,
+                                                      "width":  70,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Free Text"
+                                                  },
+                                                  {
+                                                      "no":  54,
+                                                      "name":  "LOAD",
+                                                      "pos":  491,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Load Status"
+                                                  },
+                                                  {
+                                                      "no":  55,
+                                                      "name":  "FHWA",
+                                                      "pos":  492,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "FHWA required (F/T)"
+                                                  },
+                                                  {
+                                                      "no":  56,
+                                                      "name":  "LAST_OH_LOC",
+                                                      "pos":  493,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Last On-Hire Location"
+                                                  },
+                                                  {
+                                                      "no":  57,
+                                                      "name":  "LAST_OH_DATE",
+                                                      "pos":  502,
+                                                      "width":  8,
+                                                      "dec":  0,
+                                                      "type":  "D",
+                                                      "mou":  "U",
+                                                      "desc":  "Last On-Hire Date"
+                                                  },
+                                                  {
+                                                      "no":  58,
+                                                      "name":  "SENDER",
+                                                      "pos":  510,
+                                                      "width":  15,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Person sending message"
+                                                  },
+                                                  {
+                                                      "no":  59,
+                                                      "name":  "ATTENTION",
+                                                      "pos":  525,
+                                                      "width":  15,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Person receiving message"
+                                                  },
+                                                  {
+                                                      "no":  60,
+                                                      "name":  "REVISION",
+                                                      "pos":  540,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "N",
+                                                      "mou":  "U",
+                                                      "desc":  "Revision number of EIR"
+                                                  },
+                                                  {
+                                                      "no":  61,
+                                                      "name":  "SEND_EDI_5",
+                                                      "pos":  541,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  62,
+                                                      "name":  "SEND_EDI_6",
+                                                      "pos":  542,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  63,
+                                                      "name":  "SEND_EDI_7",
+                                                      "pos":  543,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  64,
+                                                      "name":  "SEND_EDI_8",
+                                                      "pos":  544,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "T/F for send"
+                                                  },
+                                                  {
+                                                      "no":  65,
+                                                      "name":  "RESERVED_65_72",
+                                                      "pos":  545,
+                                                      "width":  72,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "ฟิลด์ 65-72 ของสเปกไม่ได้ถูกถอดจาก PDF (เลขฟิลด์กระโดด 64 -> 73) ใส่เป็นช่องว่างเพื่อให้ตำแหน่งฟิลด์ถัดไปตรงสเปก สเปกระบุช่วงนี้เป็น Unused"
+                                                  },
+                                                  {
+                                                      "no":  73,
+                                                      "name":  "PORT_FUNC_CODE",
+                                                      "pos":  617,
+                                                      "width":  3,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Port Function Code"
+                                                  },
+                                                  {
+                                                      "no":  74,
+                                                      "name":  "PORT_NAME",
+                                                      "pos":  620,
+                                                      "width":  24,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Port Name"
+                                                  },
+                                                  {
+                                                      "no":  75,
+                                                      "name":  "VESSEL_NAME",
+                                                      "pos":  644,
+                                                      "width":  35,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Vessel Name"
+                                                  },
+                                                  {
+                                                      "no":  76,
+                                                      "name":  "VOYAGE_NUM",
+                                                      "pos":  679,
+                                                      "width":  17,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Voyage Number"
+                                                  },
+                                                  {
+                                                      "no":  77,
+                                                      "name":  "HAZ_MAT_CODE",
+                                                      "pos":  696,
+                                                      "width":  10,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Hazardous Material Code"
+                                                  },
+                                                  {
+                                                      "no":  78,
+                                                      "name":  "HAZ_MAT_DESC",
+                                                      "pos":  706,
+                                                      "width":  70,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Hazardous Material Description"
+                                                  },
+                                                  {
+                                                      "no":  79,
+                                                      "name":  "NOTE",
+                                                      "pos":  776,
+                                                      "width":  70,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Free Text"
+                                                  },
+                                                  {
+                                                      "no":  80,
+                                                      "name":  "NOTE",
+                                                      "pos":  846,
+                                                      "width":  70,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Free Text"
+                                                  },
+                                                  {
+                                                      "no":  81,
+                                                      "name":  "NOTE",
+                                                      "pos":  916,
+                                                      "width":  70,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Free Text"
+                                                  },
+                                                  {
+                                                      "no":  82,
+                                                      "name":  "COMP_ID_A2",
+                                                      "pos":  986,
+                                                      "width":  4,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Companion Unit Number"
+                                                  },
+                                                  {
+                                                      "no":  83,
+                                                      "name":  "COMP_ID_N2",
+                                                      "pos":  990,
+                                                      "width":  6,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Companion Unit Number"
+                                                  },
+                                                  {
+                                                      "no":  84,
+                                                      "name":  "COMP_ID_C2",
+                                                      "pos":  996,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Companion Unit Number"
+                                                  },
+                                                  {
+                                                      "no":  85,
+                                                      "name":  "COMP_TYPE2",
+                                                      "pos":  997,
+                                                      "width":  3,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Equipment Type of Companion Unit"
+                                                  },
+                                                  {
+                                                      "no":  86,
+                                                      "name":  "COMP_CODE2",
+                                                      "pos":  1000,
+                                                      "width":  4,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Companion Equipment Code"
+                                                  },
+                                                  {
+                                                      "no":  87,
+                                                      "name":  "COMP_DESC2",
+                                                      "pos":  1004,
+                                                      "width":  30,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Description for Companion Unit"
+                                                  },
+                                                  {
+                                                      "no":  88,
+                                                      "name":  "SHIPPER",
+                                                      "pos":  1034,
+                                                      "width":  35,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Shipper Code or Name"
+                                                  },
+                                                  {
+                                                      "no":  89,
+                                                      "name":  "DRAY_ORDER",
+                                                      "pos":  1069,
+                                                      "width":  35,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Unused"
+                                                  },
+                                                  {
+                                                      "no":  90,
+                                                      "name":  "RAIL_ID",
+                                                      "pos":  1104,
+                                                      "width":  17,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Rail ID"
+                                                  },
+                                                  {
+                                                      "no":  91,
+                                                      "name":  "RAIL_RAMP",
+                                                      "pos":  1121,
+                                                      "width":  17,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Rail Ramp Location"
+                                                  },
+                                                  {
+                                                      "no":  92,
+                                                      "name":  "VESSEL_CODE",
+                                                      "pos":  1138,
+                                                      "width":  9,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Vessel Identification Code"
+                                                  },
+                                                  {
+                                                      "no":  93,
+                                                      "name":  "WGHT_CERT",
+                                                      "pos":  1147,
+                                                      "width":  70,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Weight Certification Free Text"
+                                                  },
+                                                  {
+                                                      "no":  94,
+                                                      "name":  "WGHT_CERT",
+                                                      "pos":  1217,
+                                                      "width":  70,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Weight Certification Free Text"
+                                                  },
+                                                  {
+                                                      "no":  95,
+                                                      "name":  "WGHT_CERT",
+                                                      "pos":  1287,
+                                                      "width":  70,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Weight Certification Free Text"
+                                                  },
+                                                  {
+                                                      "no":  96,
+                                                      "name":  "SEA_RAIL",
+                                                      "pos":  1357,
+                                                      "width":  1,
+                                                      "dec":  0,
+                                                      "type":  "L",
+                                                      "mou":  "U",
+                                                      "desc":  "Ship or Train"
+                                                  },
+                                                  {
+                                                      "no":  97,
+                                                      "name":  "LOC_IDENT",
+                                                      "pos":  1358,
+                                                      "width":  25,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Port Number"
+                                                  },
+                                                  {
+                                                      "no":  98,
+                                                      "name":  "PORT_LOC_QUAL",
+                                                      "pos":  1383,
+                                                      "width":  2,
+                                                      "dec":  0,
+                                                      "type":  "C",
+                                                      "mou":  "U",
+                                                      "desc":  "Port Location Qualifier"
+                                                  }
+                                              ]
+                               }
+                }
+}

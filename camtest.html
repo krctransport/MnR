@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ตรวจกล้อง | M&amp;R</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<style>
+  body { font-family: Arial, Helvetica, "Noto Sans Thai", sans-serif;
+         margin: 0; padding: 16px; background: #f1f5f9; color: #0f172a; }
+  h1 { font-size: 19px; margin: 0 0 14px; }
+  .row { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid #e2e8f0;
+         align-items: flex-start; font-size: 14px; }
+  .k { flex: 0 0 150px; color: #475569; font-weight: 700; }
+  .v { flex: 1; word-break: break-all; font-weight: 700; }
+  .ok { color: #0e9f6e; } .bad { color: #b91c1c; } .warn { color: #b45309; }
+  button { margin-top: 16px; width: 100%; height: 52px; border: 0; border-radius: 13px;
+           background: #0f766e; color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; }
+  pre { background: #0b1220; color: #e2e8f0; padding: 12px; border-radius: 10px;
+        font-size: 12.5px; overflow: auto; white-space: pre-wrap; word-break: break-all; }
+  video { width: 100%; max-width: 420px; border-radius: 12px; background: #000; margin-top: 12px; }
+  .card { background: #fff; border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+
+<!--
+  หน้าตรวจกล้องแบบตรงไปตรงมา
+  ไม่มี framework ไม่มีไฟล์อื่นมาเกี่ยว เพื่อให้แน่ใจว่าสิ่งที่เห็นคือความจริง
+  ของเบราว์เซอร์ล้วน ๆ ไม่ใช่ผลข้างเคียงจากโค้ดหน้าคีย์
+-->
+
+<div class="card">
+  <h1>ตรวจสถานะกล้องของเบราว์เซอร์นี้</h1>
+  <div id="info"></div>
+  <button id="go">ทดสอบเปิดกล้อง</button>
+</div>
+
+<div class="card">
+  <div class="k" style="margin-bottom:8px">ผลการทดสอบ</div>
+  <pre id="out">ยังไม่ได้ทดสอบ — กดปุ่มด้านบน</pre>
+  <video id="v" playsinline muted autoplay></video>
+</div>
+
+<script>
+(function () {
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function row(k, v, cls) {
+    return '<div class="row"><div class="k">' + esc(k) + '</div>' +
+           '<div class="v ' + (cls || '') + '">' + esc(v) + '</div></div>';
+  }
+
+  var secure = window.isSecureContext;
+  var hasMD = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+
+  var h = '';
+  h += row('ที่อยู่', location.protocol + '//' + location.host);
+  h += row('secure context', secure ? 'ใช่ (ผ่าน)' : 'ไม่ใช่ (กล้องถูกปิดกั้น)', secure ? 'ok' : 'bad');
+  h += row('mediaDevices', hasMD ? 'มี (ผ่าน)' : 'ไม่มี (กล้องถูกปิดกั้น)', hasMD ? 'ok' : 'bad');
+  h += row('เบราว์เซอร์', navigator.userAgent);
+  document.getElementById('info').innerHTML = h;
+
+  /* ถามสถานะสิทธิ์ที่เบราว์เซอร์จำไว้ — แยกได้ว่า "ผู้ใช้เคยกดบล็อก" (denied)
+     หรือ "ยังไม่เคยถาม" (prompt) ซึ่งสองอย่างนี้แก้คนละวิธีกันคนละเรื่อง
+     ถ้าเป็น prompt แต่ getUserMedia เด้ง NotAllowedError ทันทีโดยไม่ถามเลย
+     แปลว่าถูกปิดกั้นด้วยเหตุอื่น ซึ่งแทบทุกครั้งคือใบรับรองมีปัญหา */
+  if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions.query({ name: 'camera' }).then(function (st) {
+      var cls = st.state === 'granted' ? 'ok' : (st.state === 'denied' ? 'bad' : 'warn');
+      var say = st.state === 'granted' ? 'granted (อนุญาตแล้ว)'
+              : st.state === 'denied' ? 'denied (เคยกดบล็อกไว้)'
+              : 'prompt (ยังไม่เคยถาม)';
+      document.getElementById('info').innerHTML += row('สิทธิ์ที่จำไว้', say, cls);
+    })['catch'](function () { });
+  }
+
+  var out = document.getElementById('out');
+  function log(s) { out.textContent += '\n' + s; }
+
+  document.getElementById('go').addEventListener('click', function () {
+    out.textContent = 'เริ่มทดสอบ…';
+
+    if (!hasMD) {
+      log('');
+      log('navigator.mediaDevices ไม่มีอยู่เลย');
+      log('แปลว่าเบราว์เซอร์ตัดฟีเจอร์กล้องทิ้งตั้งแต่ต้น เพราะหน้านี้ไม่ใช่ secure context');
+      log('ต้องเปิดผ่าน https ที่ใบรับรองถูกต้อง หรือ http://localhost เท่านั้น');
+      return;
+    }
+
+    /* ถามรายชื่อกล้องก่อน — ชื่อจะว่างจนกว่าจะเคยได้สิทธิ์ครั้งหนึ่ง
+       แต่จำนวนอุปกรณ์บอกได้เลยว่าเครื่องนี้มีกล้องกี่ตัว */
+    navigator.mediaDevices.enumerateDevices().then(function (ds) {
+      var cams = ds.filter(function (d) { return d.kind === 'videoinput'; });
+      log('');
+      log('พบกล้อง ' + cams.length + ' ตัว');
+      cams.forEach(function (c, i) {
+        log('  [' + i + '] label="' + (c.label || '(ยังไม่ได้สิทธิ์ จึงไม่มีชื่อ)') + '" id=' + (c.deviceId || '').substring(0, 12));
+      });
+
+      log('');
+      log('กำลังขอสิทธิ์ใช้กล้อง…');
+      return navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+    }).then(function (st) {
+      log('');
+      log('*** เปิดกล้องสำเร็จ ***');
+      var tr = st.getVideoTracks()[0];
+      if (tr) {
+        log('ใช้กล้อง: ' + tr.label);
+        var s = tr.getSettings ? tr.getSettings() : {};
+        log('ขนาดภาพ: ' + (s.width || '?') + ' x ' + (s.height || '?'));
+      }
+      document.getElementById('v').srcObject = st;
+      log('');
+      log('แปลว่าเบราว์เซอร์พร้อม — ถ้าหน้าคีย์ EOR ยังเปิดกล้องไม่ได้ ปัญหาอยู่ที่โค้ดหน้านั้น');
+    })['catch'](function (e) {
+      log('');
+      log('*** เปิดกล้องไม่สำเร็จ ***');
+      log('ชนิดข้อผิดพลาด : ' + (e && e.name ? e.name : '(ไม่ระบุ)'));
+      log('ข้อความ        : ' + (e && e.message ? e.message : String(e)));
+      log('');
+      if (e && e.name === 'NotAllowedError') {
+        log('NotAllowedError = เบราว์เซอร์ไม่อนุญาต เกิดได้ 3 กรณี');
+        log('  1. ผู้ใช้เคยกด "บล็อก" ไว้ — แก้ที่รูปแม่กุญแจข้างแถบที่อยู่ > กล้อง > อนุญาต');
+        log('  2. ใบรับรอง https มีปัญหา Chrome จึงปิดกล้องแม้กด "ไปต่อ" แล้ว');
+        log('  3. นโยบายของเครื่อง/องค์กรปิดกล้องไว้');
+      } else if (e && e.name === 'NotFoundError') {
+        log('NotFoundError = เครื่องนี้ไม่มีกล้องที่ใช้ได้');
+      } else if (e && e.name === 'NotReadableError') {
+        log('NotReadableError = มีโปรแกรมอื่นยึดกล้องอยู่ (Teams, Zoom, Line ฯลฯ) ปิดก่อนแล้วลองใหม่');
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

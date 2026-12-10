@@ -1,0 +1,6515 @@
+﻿/* ============================================================================
+   MnR.css — ชุดสไตล์ร่วมของทุกหน้าในโฟลเดอร์ Dev/MnR
+   ----------------------------------------------------------------------------
+   หลักที่ยึดตอนออกแบบ
+     * ออกแบบจากมือถือก่อน แล้วค่อยขยายขึ้น tablet / PC (min-width queries)
+     * ตัวอักษรฐาน 17px บนมือถือ ไม่เล็กกว่านี้ เพราะคนคีย์ยืนทำงานกลางลาน
+       แดดจัด ใส่ถุงมือ และมักมองจอมือถือห่างกว่าปกติ
+     * ปุ่ม/ช่องกรอกสูงอย่างน้อย 48px (--tap) ตามขนาดนิ้วจริง
+     * เลือกค่าด้วยการ "แตะชิป" แทน dropdown ทุกที่ที่เป็นไปได้
+       เพราะ dropdown บนมือถือต้องแตะ 2-3 ครั้งและบังจอ
+     * สีตัดกันชัด (เทียบแล้วผ่าน WCAG AA) ไม่ใช้สีอ่อนบนพื้นขาว
+     * รองรับธีมมืดของเครื่องผู้ใช้ และโหมด high contrast
+   ============================================================================ */
+
+:root {
+    /* ---- สี ---- */
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --line: #cbd5e1;
+    --line-soft: #e2e8f0;
+    --text: #0f172a;
+    --text-dim: #475569;
+    --text-faint: #64748b;
+
+    --brand: #0f766e;
+    /* เขียวน้ำทะเล — สีหลักของระบบลานตู้เดิม */
+    --brand-dark: #115e59;
+    --brand-soft: #ccfbf1;
+    --accent: #c2410c;
+    /* ส้มอิฐ สำหรับยอดเงิน/ตัวเลขสำคัญ */
+
+    --ok: #15803d;
+    --ok-soft: #dcfce7;
+    --warn: #a16207;
+    --warn-soft: #fef9c3;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --info: #1d4ed8;
+    --info-soft: #dbeafe;
+
+    /* ---- ขนาด ---- */
+    --tap: 48px;
+    /* ความสูงต่ำสุดของสิ่งที่แตะได้ */
+    --tap-lg: 56px;
+    --r: 14px;
+    --r-sm: 10px;
+    --gap: 12px;
+
+    --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 12px rgba(15, 23, 42, .06);
+    --shadow-lg: 0 8px 28px rgba(15, 23, 42, .16);
+
+    /* เลข 0 ต้องโปร่ง ไม่มีจุดไม่มีขีด — จึงต้องให้ Arial มาก่อนฟอนต์ไทยเสมอ
+       เบราว์เซอร์เลือกฟอนต์ทีละตัวอักษร ตัวเลข/อังกฤษจึงได้ Arial
+       ส่วนอักษรไทยที่ Arial ไม่มีกลีฟ จะตกไปใช้ฟอนต์ไทยตัวถัดไปเองอัตโนมัติ
+       (แก้ที่ตัวแปรจุดเดียว ทุกกฎที่อ้าง var() ได้ผลตามหมด ไม่ต้องไล่ใส่ !important) */
+    --font: Arial, Helvetica, "Noto Sans Thai", "IBM Plex Sans Thai",
+        "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "Courier New", Courier, monospace;
+
+    /* ฟอนต์สำหรับ "ช่องกรอกรหัส" โดยเฉพาะ (เลขตู้ / รหัสตำแหน่ง)
+       ฟอนต์ monospace อย่าง Consolas และ Cascadia ออกแบบเลขศูนย์ให้มีขีดทแยง
+       หรือจุดตรงกลาง เพื่อแยกจากตัว O ซึ่งดีสำหรับโค้ด แต่คนคีย์หน้างานอ่านแล้วงง
+       ว่าเป็นสัญลักษณ์อะไร จึงใช้ฟอนต์ sans ที่ศูนย์เป็นวงรีโล่ง ๆ แทน
+       แล้วบังคับ tabular-nums เพื่อให้ตัวเลขกว้างเท่ากันทุกตัวเหมือน monospace */
+    --mono-code: Arial, Helvetica, "Noto Sans Thai", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #0b1220;
+        --surface: #151e2e;
+        --surface-2: #1b2639;
+        --line: #334155;
+        --line-soft: #243245;
+        --text: #f1f5f9;
+        --text-dim: #cbd5e1;
+        --text-faint: #94a3b8;
+
+        --brand: #2dd4bf;
+        --brand-dark: #14b8a6;
+        --brand-soft: #134e4a;
+        --accent: #fb923c;
+
+        --ok: #4ade80;
+        --ok-soft: #14432a;
+        --warn: #fbbf24;
+        --warn-soft: #422c06;
+        --danger: #f87171;
+        --danger-soft: #451a1a;
+        --info: #60a5fa;
+        --info-soft: #16294d;
+
+        --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 12px rgba(0, 0, 0, .3);
+        --shadow-lg: 0 8px 28px rgba(0, 0, 0, .55);
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+    /* กันหน้าเลื่อนซ้ายขวาเวลาตารางกว้างเกิน */
+    overflow-x: hidden;
+}
+
+/* ============================ โครงหน้า ============================ */
+
+/* เต็มความกว้างจอทุกการ์ด ไม่ใช่เฉพาะตารางคีย์แผล
+   เดิมจำกัดไว้ 1320px เพื่อให้อ่านสบายตา แต่หน้านี้เป็นหน้า "คีย์งาน" ไม่ใช่หน้าอ่าน
+   ยิ่งกว้างยิ่งเห็นช่องพร้อมกันได้มาก ลดการเลื่อนจอซึ่งเป็นต้นทุนจริงของคนคีย์ */
+.mnr-shell {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0 16px 120px;
+}
+
+/* แถบหัวเรื่องติดบนจอ — บนมือถือพื้นที่จอมีค่า จึงทำให้เตี้ยและไม่มีอะไรเกินจำเป็น */
+.mnr-top {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    margin: 0 -12px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+}
+
+.mnr-top h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mnr-top .sub {
+    display: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-faint);
+}
+
+.mnr-top .spacer {
+    flex: 1 1 auto;
+}
+
+.mnr-logo {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+@media (min-width: 720px) {
+    .mnr-nav {
+        display: flex;
+    }
+
+    .mnr-shell {
+        padding: 0 20px 80px;
+    }
+
+    .mnr-top {
+        padding: 14px 20px;
+        margin: 0 -20px 18px;
+    }
+
+    .mnr-top h1 {
+        font-size: 22px;
+    }
+
+    .mnr-top .sub {
+        display: block;
+    }
+}
+
+/* แถบเมนูข้ามหน้า (เฉพาะจอใหญ่ — บนมือถือใช้แถบแท็บล่างจอแทน) */
+.mnr-nav {
+    display: none;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 0 10px;
+    /* ซ่อน scrollbar แต่ยังปัดได้ — บนมือถือเมนูนี้ปัดซ้ายขวา */
+    scrollbar-width: none;
+}
+
+.mnr-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.mnr-nav a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-dim);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.mnr-nav a[aria-current="page"] {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #fff;
+}
+
+/* ============================ การ์ด ============================ */
+
+.mnr-card {
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+
+.mnr-card>header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--surface-2);
+}
+
+.mnr-card>header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.mnr-card>header .hint {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-faint);
+}
+
+.mnr-card>.body {
+    padding: 15px;
+}
+
+.mnr-step {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* ============================ ฟอร์ม ============================ */
+
+.mnr-grid {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+    .mnr-grid.c2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .mnr-grid.c3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mnr-grid.c4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1140px) {
+    .mnr-grid.c4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* จอกว้างมาก: ใส่ได้กี่ช่องก็ใส่ แทนที่จะตรึงไว้ 4 ช่อง
+   ช่องส่วนใหญ่ในกลุ่มนี้สั้นมาก (ISO 4 ตัว · Built 5 ตัว · CSC 5 ตัว)
+   การบังคับให้กว้างเท่ากันช่องละ 1/4 ของจอ 1900px = ช่องละ ~450px
+   เหลือที่ว่างในช่องมหาศาล แล้วช่องที่เหลือตกไปแถวสองทั้งที่แถวแรกยังว่าง
+
+   auto-fill + minmax ให้เบราว์เซอร์คำนวณเองว่าใส่ได้กี่ช่อง
+   ขั้นต่ำ 185px พอสำหรับป้ายที่ยาวสุด "Machinery Maker" */
+@media (min-width: 1280px) {
+    .mnr-grid.c4 {
+        grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    }
+}
+
+.mnr-f {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.mnr-f.span2 {
+    grid-column: 1 / -1;
+}
+
+.mnr-f>label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dim);
+}
+
+.mnr-f>label .req {
+    color: var(--danger);
+}
+
+.mnr-f .note {
+    font-size: 13px;
+    color: var(--text-faint);
+}
+
+.mnr-in,
+.mnr-sel,
+.mnr-ta {
+    width: 100%;
+    min-height: var(--tap);
+    padding: 11px 13px;
+    font-family: inherit;
+    /* 17px ขึ้นไป กัน Safari บน iOS ซูมหน้าเองตอนโฟกัสช่องกรอก */
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: var(--r-sm);
+    appearance: none;
+}
+
+.mnr-ta {
+    min-height: 92px;
+    font-weight: 500;
+    resize: vertical;
+}
+
+.mnr-in:focus,
+.mnr-sel:focus,
+.mnr-ta:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 22%, transparent);
+}
+
+.mnr-in:disabled,
+.mnr-sel:disabled {
+    background: var(--surface-2);
+    color: var(--text-faint);
+}
+
+.mnr-in.bad,
+.mnr-sel.bad {
+    border-color: var(--danger);
+}
+
+/* ช่องที่ระบบเติมราคาให้ — เขียวอ่อน บอกว่าเลขนี้มาจากตารางราคา ไม่ใช่คนพิมพ์
+   อ่อนพอให้ตัวเลขยังอ่านง่าย ไม่ใช่สีเตือนที่ชวนให้คิดว่ามีอะไรผิด
+   สีหายเองเมื่อคนพิมพ์ทับ เพราะตอนนั้นมันเป็นเลขของเขาแล้ว */
+.mnr-in.autofill,
+input.autofill {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    box-shadow: inset 0 0 0 1px rgba(16, 185, 129, .12);
+}
+.mnr-in.autofill:focus,
+input.autofill:focus {
+    background: #f0fdf4;
+    border-color: #6ee7b7;
+}
+
+.mnr-sel {
+    padding-right: 40px;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+        linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+}
+
+/* ช่องเลขตู้ — ตัวใหญ่ ระยะห่างตัวอักษรกว้าง ตรวจง่ายด้วยตา */
+.mnr-in.con {
+    font-family: var(--mono-code);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-align: center;
+    min-height: var(--tap-lg);
+}
+
+/* ช่องตัวเลข — ชิดขวาเหมือนเครื่องคิดเลข อ่านทศนิยมเทียบกันง่าย */
+.mnr-in.num {
+    font-family: var(--mono-code);
+    font-size: 18px;
+    text-align: right;
+}
+
+/* ============================ ปุ่ม ============================ */
+
+.mnr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--tap);
+    padding: 0 18px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    /* กัน iOS หน่วงการแตะ 300ms */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mnr-btn:active {
+    transform: translateY(1px);
+}
+
+.mnr-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.mnr-btn.primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+.mnr-btn.danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+}
+
+.mnr-btn.ghost {
+    background: transparent;
+}
+
+.mnr-btn.lg {
+    min-height: var(--tap-lg);
+    font-size: 18px;
+    padding: 0 24px;
+}
+
+.mnr-btn.block {
+    width: 100%;
+}
+
+.mnr-btn.icon {
+    padding: 0;
+    width: var(--tap);
+    flex: 0 0 auto;
+}
+
+.mnr-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ============================ ชิปเลือกค่า ============================
+   หัวใจของหน้าคีย์ — แทน dropdown ด้วยชิปแตะได้
+   ใช้ radio/checkbox จริงซ่อนไว้ใต้ label เพื่อให้ยังใช้คีย์บอร์ดและ
+   โปรแกรมอ่านจอได้ ไม่ใช่ div ที่ผูก onclick
+   ==================================================================== */
+
+.mnr-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mnr-chips.scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+}
+
+.mnr-chips.scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.mnr-chip {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 15px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dim);
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.mnr-chip input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.mnr-chip .code {
+    font-family: var(--mono-code);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.mnr-chip .name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-faint);
+}
+
+.mnr-chip:has(input:checked) {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+}
+
+.mnr-chip:has(input:checked) .name {
+    color: var(--brand-dark);
+}
+
+.mnr-chip:has(input:focus-visible) {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 25%, transparent);
+}
+
+/* ชิปแบบตาราง ใช้กับตำแหน่งความเสียหาย — เรียงเป็นกริดให้คล้ายรูปตู้จริง */
+.mnr-chips.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+@media (min-width: 560px) {
+    .mnr-chips.grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .mnr-chips.grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+.mnr-chips.grid .mnr-chip {
+    flex-direction: column;
+    gap: 2px;
+    min-height: 62px;
+    padding: 8px 6px;
+    border-radius: var(--r-sm);
+    text-align: center;
+}
+
+.mnr-chips.grid .mnr-chip .name {
+    font-size: 12px;
+    line-height: 1.25;
+}
+
+/* แถวเลือกแบบปุ่มติดกัน (segmented) — ใช้กับตัวเลือก 2-4 อย่าง */
+.mnr-seg {
+    display: flex;
+    border: 2px solid var(--line);
+    border-radius: var(--r-sm);
+    overflow: hidden;
+}
+
+.mnr-seg label {
+    position: relative;
+    flex: 1 1 0;
+    display: grid;
+    place-items: center;
+    min-height: var(--tap);
+    padding: 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dim);
+    cursor: pointer;
+    border-right: 1px solid var(--line);
+}
+
+.mnr-seg label:last-child {
+    border-right: 0;
+}
+
+.mnr-seg input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.mnr-seg label:has(input:checked) {
+    background: var(--brand);
+    color: #fff;
+}
+
+/* ============================ บรรทัดซ่อม ============================ */
+
+.mnr-line {
+    border: 2px solid var(--line-soft);
+    border-radius: var(--r);
+    background: var(--surface);
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.mnr-line.bad {
+    border-color: var(--danger);
+}
+
+.mnr-line>.head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    background: var(--surface-2);
+    cursor: pointer;
+}
+
+.mnr-line>.head .no {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--brand);
+    color: #fff;
+    font-family: var(--mono-code);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.mnr-line>.head .what {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mnr-line>.head .what small {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-faint);
+}
+
+.mnr-line>.head .amt {
+    flex: 0 0 auto;
+    font-family: var(--mono-code);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.mnr-line>.body {
+    padding: 14px 13px;
+    border-top: 1px solid var(--line-soft);
+}
+
+.mnr-line.collapsed>.body {
+    display: none;
+}
+
+/* ============================ ยอดรวมติดล่างจอ ============================
+   บนมือถือยอดรวมต้องเห็นตลอดเวลาที่คีย์ ไม่ต้องเลื่อนลงไปดู
+   ==================================================================== */
+
+.mnr-foot {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 2px solid var(--line);
+    box-shadow: 0 -4px 20px rgba(15, 23, 42, .12);
+}
+
+.mnr-foot .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* กว้างเท่าเปลือกหน้า ปุ่มบันทึกจึงอยู่ตรงกับขอบขวาของการ์ดพอดี */
+    max-width: none;
+    margin: 0;
+    padding: 0 4px;
+}
+
+.mnr-foot .tot {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.mnr-foot .tot .lbl {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-faint);
+}
+
+.mnr-foot .tot .val {
+    font-family: var(--mono-code);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.1;
+}
+
+.mnr-foot .tot .brk {
+    font-size: 12px;
+    color: var(--text-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ============================ ป้ายสถานะ ============================ */
+
+.mnr-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.mnr-tag.new {
+    background: var(--info-soft);
+    color: var(--info);
+}
+
+.mnr-tag.queued {
+    background: var(--warn-soft);
+    color: var(--warn);
+}
+
+.mnr-tag.sent {
+    background: var(--ok-soft);
+    color: var(--ok);
+}
+
+.mnr-tag.ack {
+    background: var(--ok-soft);
+    color: var(--ok);
+}
+
+.mnr-tag.reject {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.mnr-tag.hold {
+    background: var(--surface-2);
+    color: var(--text-faint);
+}
+
+.mnr-tag.test {
+    background: var(--surface-2);
+    color: var(--text-dim);
+    border: 1px dashed var(--line);
+}
+
+/* ============================ กล่องแจ้งผล ============================ */
+
+.mnr-msg {
+    display: flex;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--r-sm);
+    border-left: 5px solid;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.mnr-msg.ok {
+    background: var(--ok-soft);
+    border-color: var(--ok);
+    color: var(--ok);
+}
+
+.mnr-msg.warn {
+    background: var(--warn-soft);
+    border-color: var(--warn);
+    color: var(--warn);
+}
+
+.mnr-msg.err {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.mnr-msg.info {
+    background: var(--info-soft);
+    border-color: var(--info);
+    color: var(--info);
+}
+
+.mnr-msg ul {
+    margin: 6px 0 0;
+    padding-left: 20px;
+    font-weight: 500;
+}
+
+.mnr-msg li {
+    margin-bottom: 3px;
+}
+
+/* ============================ KPI ============================ */
+
+.mnr-kpis {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+@media (min-width: 720px) {
+    .mnr-kpis {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1040px) {
+    .mnr-kpis {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+.mnr-kpi {
+    padding: 13px 14px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-left: 5px solid var(--brand);
+    border-radius: var(--r-sm);
+    box-shadow: var(--shadow);
+}
+
+.mnr-kpi .lbl {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mnr-kpi .val {
+    font-family: var(--mono-code);
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.mnr-kpi .sub {
+    font-size: 12px;
+    color: var(--text-faint);
+}
+
+.mnr-kpi.ok {
+    border-left-color: var(--ok);
+}
+
+.mnr-kpi.ok .val {
+    color: var(--ok);
+}
+
+.mnr-kpi.warn {
+    border-left-color: var(--warn);
+}
+
+.mnr-kpi.warn .val {
+    color: var(--warn);
+}
+
+.mnr-kpi.danger {
+    border-left-color: var(--danger);
+}
+
+.mnr-kpi.danger .val {
+    color: var(--danger);
+}
+
+.mnr-kpi.info {
+    border-left-color: var(--info);
+}
+
+.mnr-kpi.info .val {
+    color: var(--info);
+}
+
+.mnr-kpi.click {
+    cursor: pointer;
+}
+
+.mnr-kpi.click:active {
+    transform: translateY(1px);
+}
+
+/* ============================ ตาราง ============================
+   ตารางกว้างเลื่อนในกรอบของตัวเอง หน้าหลักไม่เลื่อนซ้ายขวา
+   ==================================================================== */
+
+.mnr-tw {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.mnr-tb {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.mnr-tb th,
+.mnr-tb td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--line-soft);
+    white-space: nowrap;
+}
+
+.mnr-tb th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--surface-2);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.mnr-tb tbody tr:hover {
+    background: var(--surface-2);
+}
+
+.mnr-tb td.n {
+    font-family: var(--mono-code);
+    text-align: right;
+    font-weight: 700;
+}
+
+.mnr-tb td.mono {
+    font-family: var(--mono-code);
+    font-weight: 700;
+}
+
+.mnr-tb tr.click {
+    cursor: pointer;
+}
+
+.mnr-empty {
+    padding: 36px 16px;
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 15px;
+}
+
+/* ============================ เนื้อไฟล์ EDI ============================
+   ต้องเป็น monospace และไม่ตัดบรรทัด ไม่งั้นดูตำแหน่งคอลัมน์ไม่ได้
+   ==================================================================== */
+
+.mnr-edi {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    white-space: pre;
+    overflow: auto;
+    max-height: 420px;
+    padding: 12px;
+    background: #0b1220;
+    color: #cbd5e1;
+    border-radius: var(--r-sm);
+    tab-size: 4;
+}
+
+.mnr-edi .pos {
+    color: #64748b;
+    user-select: none;
+}
+
+.mnr-edi mark {
+    background: #78350f;
+    color: #fde68a;
+}
+
+/* ไม้บรรทัดนับตำแหน่งตัวอักษรเหนือเนื้อไฟล์ */
+.mnr-ruler {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    white-space: pre;
+    overflow: hidden;
+    padding: 6px 12px 0;
+    background: #0b1220;
+    color: #475569;
+    border-radius: var(--r-sm) var(--r-sm) 0 0;
+}
+
+/* ============================ แผ่นเลื่อนขึ้นจากล่าง ============================
+   ใช้แทน modal บนมือถือ — นิ้วอยู่ล่างจอ ปุ่มจึงควรอยู่ล่าง
+   ==================================================================== */
+
+.mnr-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+}
+
+.mnr-sheet.open {
+    display: block;
+}
+
+.mnr-sheet>.veil {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, .55);
+}
+
+.mnr-sheet>.panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border-radius: 18px 18px 0 0;
+    box-shadow: var(--shadow-lg);
+}
+
+.mnr-sheet>.panel>header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.mnr-sheet>.panel>header h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.mnr-sheet>.panel>.content {
+    padding: 16px;
+    overflow-y: auto;
+    flex: 1 1 auto;
+}
+
+.mnr-sheet>.panel>footer {
+    display: flex;
+    gap: 10px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line-soft);
+    background: var(--surface-2);
+}
+
+.mnr-sheet>.panel>footer .mnr-btn {
+    flex: 1 1 0;
+}
+
+@media (min-width: 760px) {
+    .mnr-sheet>.panel {
+        left: 50%;
+        bottom: auto;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: min(760px, 94vw);
+        max-height: 88vh;
+        border-radius: var(--r);
+    }
+}
+
+/* ============================ อื่น ๆ ============================ */
+
+.mnr-hide {
+    display: none !important;
+}
+
+.mnr-spin {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 3px solid color-mix(in srgb, currentColor 25%, transparent);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: mnr-rot .7s linear infinite;
+}
+
+@keyframes mnr-rot {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.mnr-load {
+    display: grid;
+    place-items: center;
+    gap: 10px;
+    padding: 44px 16px;
+    color: var(--text-faint);
+}
+
+/* แถบสัดส่วนในตาราง/การ์ด */
+.mnr-bar {
+    height: 8px;
+    border-radius: 99px;
+    background: var(--line-soft);
+    overflow: hidden;
+}
+
+.mnr-bar>i {
+    display: block;
+    height: 100%;
+    background: var(--brand);
+}
+
+/* เคารพการตั้งค่าลดการเคลื่อนไหวของเครื่องผู้ใช้ */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* โหมดคอนทราสต์สูง — เส้นขอบหนาขึ้น เผื่อใช้งานกลางแดด */
+@media (prefers-contrast: more) {
+    :root {
+        --line: #475569;
+    }
+
+    .mnr-in,
+    .mnr-sel,
+    .mnr-ta,
+    .mnr-btn,
+    .mnr-chip {
+        border-width: 3px;
+    }
+}
+
+@media print {
+
+    .mnr-top,
+    .mnr-nav,
+    .mnr-foot,
+    .mnr-btns,
+    .mnr-sheet {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+        font-size: 12px;
+    }
+
+    .mnr-card {
+        box-shadow: none;
+        border: 1px solid #000;
+        break-inside: avoid;
+    }
+}
+/* ============================ SweetAlert2 ============================
+   ตัวอักษรเริ่มต้นของ SweetAlert เล็กกว่าที่คนคีย์กลางลานอ่านได้สบาย
+   และฟอนต์ไม่ตรงกับหน้าอื่น จึงปรับเฉพาะกล่องที่เราเรียก (.mnr-swal)
+   ไม่แตะกล่องของหน้าอื่นในระบบที่ใช้ SweetAlert อยู่แล้ว
+   ==================================================================== */
+
+.swal2-popup.mnr-swal {
+    font-family: var(--font);
+    font-size: 17px;
+    border-radius: var(--r);
+    background: var(--surface);
+    color: var(--text);
+}
+
+.swal2-popup.mnr-swal .swal2-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.swal2-popup.mnr-swal .swal2-html-container {
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: var(--text-dim);
+}
+
+.swal2-popup.mnr-swal .swal2-confirm.swal2-styled {
+    min-height: var(--tap);
+    padding: 0 26px;
+    border-radius: var(--r-sm);
+    font-family: var(--font);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* ตารางเล็กที่เราใส่ในกล่องแจ้งเตือน (เช่น รายการตู้ที่ค้น) */
+.swal2-popup.mnr-swal .mnr-kv {
+    width: 100%;
+    text-align: left;
+    font-size: 15px;
+    border-collapse: collapse;
+}
+
+.swal2-popup.mnr-swal .mnr-kv th {
+    width: 38%;
+    padding: 5px 8px 5px 0;
+    color: var(--text-faint);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.swal2-popup.mnr-swal .mnr-kv td {
+    padding: 5px 0;
+    font-weight: 700;
+    font-family: var(--mono-code);
+}
+/* ============================ แถบแท็บล่างจอ (มือถือ) ============================
+   เมนูหลักบนมือถือ วางแบบเดียวกับแอปที่คนใช้ทุกวัน (LINE / แอปธนาคาร)
+   นิ้วโป้งอยู่ล่างจอ เมนูจึงควรอยู่ล่าง ไม่ใช่บนสุดที่ต้องเอื้อม
+
+   ทำไมไม่ใช้แถบชิปด้านบนบนมือถือ
+     แถบชิปต้องปัดซ้ายขวาถึงจะเห็นครบ 5 เมนู คนไม่รู้ว่ามีอะไรซ่อนอยู่
+     แถบแท็บเห็นทุกเมนูพร้อมกันตลอดเวลา และไม่กินพื้นที่ด้านบนที่ใช้อ่านข้อมูล
+
+   กันล้น: 5 แท็บแบ่งความกว้างเท่า ๆ กันด้วย flex:1 1 0 + min-width:0
+           ข้อความยาวเกินตัดด้วย ellipsis ไม่ขึ้นบรรทัดใหม่ ไม่ดันแถวให้สูงขึ้น
+   ============================================================================ */
+
+.mnr-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    align-items: stretch;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -2px 14px rgba(15, 23, 42, .10);
+}
+
+.mnr-tabbar a {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 7px 2px 6px;
+    color: var(--text-faint);
+    text-decoration: none;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    /* เส้นบอกแท็บที่เลือกอยู่ กันไม่ให้ความสูงขยับตอนสลับแท็บ */
+    border-top: 3px solid transparent;
+}
+
+.mnr-tabbar a .ico {
+    font-size: 21px;
+    line-height: 1;
+}
+
+.mnr-tabbar a .lbl {
+    display: block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mnr-tabbar a[aria-current="page"] {
+    color: var(--brand);
+    border-top-color: var(--brand);
+    background: color-mix(in srgb, var(--brand) 7%, transparent);
+}
+
+.mnr-tabbar a:active {
+    background: var(--surface-2);
+}
+
+/* จอใหญ่ไม่ต้องมีแถบแท็บ ใช้เมนูชิปด้านบนพอ */
+@media (min-width: 720px) {
+    .mnr-tabbar {
+        display: none;
+    }
+}
+
+/* บนมือถือ หน้าที่มีแถบยอดรวม/ปุ่มบันทึกอยู่ล่าง ต้องยกขึ้นไปวางเหนือแถบแท็บ
+   ไม่งั้นสองแถบทับกัน ปุ่มบันทึกจะกดไม่โดน */
+@media (max-width: 719px) {
+    body.mnr-has-tabbar .mnr-foot {
+        bottom: calc(58px + env(safe-area-inset-bottom));
+    }
+
+    /* เผื่อที่ท้ายหน้าให้พ้นแถบแท็บ + แถบยอดรวม ไม่งั้นเนื้อหาท่อนท้ายถูกบัง */
+    body.mnr-has-tabbar .mnr-shell {
+        padding-bottom: 86px;
+    }
+
+    body.mnr-has-tabbar.mnr-has-foot .mnr-shell {
+        padding-bottom: 190px;
+    }
+
+    /* กล่องแจ้งเตือนลอยต้องอยู่เหนือทั้งสองแถบ */
+    body.mnr-has-tabbar #mnrToasts {
+        bottom: 150px;
+    }
+}
+/* ████████████████████████████████████████████████████████████████████████████
+   APP SKIN — ชั้นหน้าตาแบบแอปมือถือ
+   ----------------------------------------------------------------------------
+   ส่วนบนของไฟล์คือ "โครง" ของคอมโพเนนต์ (ขนาด ระยะ พฤติกรรม การตอบสนองจอ)
+   ส่วนนี้คือ "ผิว" ที่ทำให้หน้าตาเหมือนแอปที่โหลดจาก Play Store
+   แยกไว้ท้ายไฟล์เพื่อให้แก้หน้าตาได้โดยไม่ต้องไปยุ่งกับโครง และย้อนกลับง่าย
+   ถ้าวันหนึ่งอยากได้ธีมอื่น ตัดบล็อกนี้ออกบล็อกเดียว ระบบยังใช้งานได้ครบ
+
+   หลักที่ยึด (Material 3 ปรับให้เข้ากับงานลานตู้)
+     * แถบหัวเป็นสีแบรนด์เต็มแถบ ให้รู้ทันทีว่าอยู่แอปไหน
+     * พื้นหลังมีสีอ่อน ๆ ไม่ใช่เทาแบน การ์ดสีขาวจึง "ลอย" ขึ้นมาอ่านง่าย
+     * มุมมนใหญ่ เงานุ่มเป็นชั้น ไม่ใช้เส้นขอบหนัก
+     * ช่องกรอกเป็นแบบพื้นทึบ (filled) เส้นขอบโผล่ตอนโฟกัสเท่านั้น จอจึงไม่ลายตา
+     * ทุกอย่างที่แตะได้ต้องยุบลงตอนกด ให้รู้ว่าระบบรับคำสั่งแล้ว
+   ████████████████████████████████████████████████████████████████████████████ */
+
+:root {
+    --app-grad: linear-gradient(135deg, #0f766e 0%, #0e7490 100%);
+    --elev-1: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .06);
+    --elev-2: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px -8px rgba(16, 24, 40, .14);
+    --elev-3: 0 2px 4px rgba(16, 24, 40, .06), 0 18px 40px -12px rgba(16, 24, 40, .24);
+    --r-app: 18px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --app-grad: linear-gradient(135deg, #134e4a 0%, #155e75 100%);
+        --elev-1: 0 1px 2px rgba(0, 0, 0, .5);
+        --elev-2: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px -8px rgba(0, 0, 0, .7);
+        --elev-3: 0 2px 4px rgba(0, 0, 0, .6), 0 18px 40px -12px rgba(0, 0, 0, .8);
+    }
+}
+
+/* พื้นหลังมีไล่สีจาง ๆ ให้การ์ดลอยขึ้นมา ไม่ใช่เทาแบนทั้งจอ */
+body {
+    background: var(--bg);
+    background:
+        radial-gradient(1200px 420px at 50% -220px, color-mix(in srgb, var(--brand) 13%, transparent), transparent),
+        var(--bg);
+    background-attachment: fixed;
+}
+
+/* ============================ แถบหัวแบบ App Bar ============================ */
+
+.mnr-top {
+    background: var(--app-grad);
+    border-bottom: 0;
+    border-radius: 0 0 20px 20px;
+    box-shadow: var(--elev-2);
+    padding: 13px 16px 15px;
+    color: #fff;
+}
+
+.mnr-top h1 {
+    color: #fff;
+    font-size: 20px;
+    letter-spacing: -.015em;
+}
+
+.mnr-top .sub {
+    color: rgba(255, 255, 255, .82);
+}
+
+/* โลโก้เป็นแผ่นโปร่งบนพื้นสีแบรนด์ ไม่ใช่สี่เหลี่ยมทึบซ้อนสีเดียวกัน */
+.mnr-logo {
+    background: rgba(255, 255, 255, .18);
+    border: 1px solid rgba(255, 255, 255, .28);
+    backdrop-filter: blur(4px);
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+/* ปุ่ม/ป้ายที่อยู่บนแถบหัว ต้องอ่านออกบนพื้นสีเข้ม */
+.mnr-top .mnr-btn {
+    background: rgba(255, 255, 255, .16);
+    border-color: rgba(255, 255, 255, .28);
+    color: #fff;
+}
+
+.mnr-top .mnr-sel {
+    background: rgba(255, 255, 255, .16);
+    border-color: rgba(255, 255, 255, .3);
+    color: #fff;
+}
+
+.mnr-top .mnr-sel option {
+    color: var(--text);
+    background: var(--surface);
+}
+
+.mnr-top .mnr-tag {
+    background: rgba(255, 255, 255, .92);
+}
+
+@media (min-width: 720px) {
+    .mnr-top {
+        border-radius: 0 0 24px 24px;
+        padding: 16px 22px 18px;
+    }
+
+    .mnr-top h1 {
+        font-size: 23px;
+    }
+}
+
+/* ============================ การ์ด ============================ */
+
+.mnr-card {
+    border: 0;
+    border-radius: var(--r-app);
+    box-shadow: var(--elev-2);
+    margin-bottom: 16px;
+    /* โผล่ขึ้นมาเบา ๆ ตอนเปิดหน้า ทำให้รู้สึกเป็นแอปไม่ใช่เอกสาร */
+    animation: mnr-rise .26s ease both;
+}
+
+@keyframes mnr-rise {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+.mnr-card>header {
+    background: transparent;
+    border-bottom: 1px solid var(--line-soft);
+    padding: 15px 17px 13px;
+}
+
+.mnr-card>header h2 {
+    font-size: 16.5px;
+    letter-spacing: -.01em;
+}
+
+.mnr-card>.body {
+    padding: 17px;
+}
+
+/* เลขขั้นตอนเป็นวงกลมไล่สี ดูเป็นลำดับงานจริง ไม่ใช่จุดกลม ๆ */
+.mnr-step {
+    width: 30px;
+    height: 30px;
+    background: var(--app-grad);
+    box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+
+/* ============================ ช่องกรอกแบบพื้นทึบ ============================ */
+
+.mnr-in,
+.mnr-sel,
+.mnr-ta {
+    background: var(--surface-2);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+}
+
+.mnr-in:hover,
+.mnr-sel:hover,
+.mnr-ta:hover {
+    background: color-mix(in srgb, var(--brand) 5%, var(--surface-2));
+}
+
+.mnr-in:focus,
+.mnr-sel:focus,
+.mnr-ta:focus {
+    background: var(--surface);
+    border-color: var(--brand);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+
+/* ช่องเลขตู้คือพระเอกของหน้าคีย์ ทำให้เด่นกว่าช่องอื่นชัด ๆ */
+.mnr-in.con {
+    background: var(--surface);
+    border-color: var(--line);
+    border-radius: 16px;
+    box-shadow: var(--elev-1);
+}
+
+.mnr-in.con:focus {
+    border-color: var(--brand);
+}
+
+/* ============================ ปุ่ม ============================ */
+
+.mnr-btn {
+    border-radius: 14px;
+    border-width: 1.5px;
+    transition: transform .08s, box-shadow .15s, background .15s;
+}
+
+.mnr-btn.primary {
+    background: var(--app-grad);
+    border-color: transparent;
+    box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--brand) 70%, transparent);
+}
+
+.mnr-btn.primary:active {
+    transform: translateY(1px) scale(.985);
+    box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+
+.mnr-btn.danger {
+    box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--danger) 60%, transparent);
+}
+
+.mnr-btn:not(.primary):not(.danger) {
+    background: var(--surface);
+    box-shadow: var(--elev-1);
+}
+
+.mnr-btn.ghost {
+    background: transparent;
+    box-shadow: none;
+}
+
+.mnr-btn.lg {
+    border-radius: 16px;
+}
+
+.mnr-btn.icon {
+    border-radius: 50%;
+}
+
+/* ============================ ชิปเลือกค่า ============================ */
+
+.mnr-chip {
+    border-width: 1.5px;
+    border-color: var(--line-soft);
+    background: var(--surface-2);
+    border-radius: 14px;
+    transition: transform .08s, background .15s, border-color .15s, box-shadow .15s;
+}
+
+.mnr-chips:not(.grid) .mnr-chip {
+    border-radius: 999px;
+}
+
+.mnr-chip:active {
+    transform: scale(.97);
+}
+
+.mnr-chip:has(input:checked) {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    box-shadow: 0 3px 10px -3px color-mix(in srgb, var(--brand) 55%, transparent);
+}
+
+/* เครื่องหมายถูกมุมบนขวาของชิปที่เลือก — เห็นได้แม้ตาไม่ไวสี */
+.mnr-chips.grid .mnr-chip:has(input:checked)::after {
+    content: "✓";
+    position: absolute;
+    top: 3px;
+    right: 6px;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--brand);
+}
+
+.mnr-seg {
+    border-width: 1.5px;
+    border-color: var(--line-soft);
+    border-radius: 14px;
+    background: var(--surface-2);
+    padding: 3px;
+    gap: 3px;
+}
+
+.mnr-seg label {
+    border-right: 0;
+    border-radius: 11px;
+    min-height: 42px;
+}
+
+.mnr-seg label:has(input:checked) {
+    background: var(--app-grad);
+    box-shadow: 0 3px 10px -3px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+
+/* ============================ บรรทัดซ่อม ============================ */
+
+.mnr-line {
+    border: 0;
+    border-radius: 16px;
+    box-shadow: var(--elev-1);
+    margin-bottom: 11px;
+    transition: box-shadow .15s, transform .08s;
+}
+
+.mnr-line:active {
+    transform: scale(.995);
+}
+
+.mnr-line>.head {
+    background: transparent;
+    padding: 12px 14px;
+}
+
+.mnr-line>.head .no {
+    background: var(--app-grad);
+    border-radius: 10px;
+}
+
+.mnr-line.bad {
+    box-shadow: 0 0 0 2px var(--danger), var(--elev-1);
+}
+
+/* ============================ แถบล่างจอ ============================ */
+
+.mnr-foot {
+    border-top: 0;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -6px 26px -8px rgba(16, 24, 40, .26);
+    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(10px);
+}
+
+.mnr-foot .tot .val {
+    letter-spacing: -.02em;
+}
+
+/* แท็บที่เลือกอยู่ได้แคปซูลสีอ่อนหลังไอคอน แบบ Material 3 */
+.mnr-tabbar {
+    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(10px);
+}
+
+.mnr-tabbar a {
+    position: relative;
+    border-top: 0;
+    padding-top: 9px;
+}
+
+.mnr-tabbar a .ico {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 30px;
+    border-radius: 999px;
+    transition: background .18s;
+}
+
+.mnr-tabbar a[aria-current="page"] {
+    background: transparent;
+}
+
+.mnr-tabbar a[aria-current="page"] .ico {
+    background: var(--brand-soft);
+}
+
+.mnr-tabbar a[aria-current="page"] .lbl {
+    font-weight: 800;
+}
+
+/* ============================ KPI / ป้าย / ตาราง ============================ */
+
+.mnr-kpi {
+    border: 0;
+    border-left: 0;
+    border-radius: 16px;
+    box-shadow: var(--elev-1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* แถบสีสถานะย้ายมาเป็นเส้นบางด้านบน ดูสะอาดกว่าขอบซ้ายหนา */
+.mnr-kpi::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: var(--brand);
+}
+
+.mnr-kpi.ok::before { background: var(--ok); }
+.mnr-kpi.warn::before { background: var(--warn); }
+.mnr-kpi.danger::before { background: var(--danger); }
+.mnr-kpi.info::before { background: var(--info); }
+
+.mnr-kpi .val {
+    letter-spacing: -.02em;
+}
+
+.mnr-tag {
+    padding: 4px 11px;
+    border-radius: 999px;
+}
+
+.mnr-tb th {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.mnr-tb tbody tr:active {
+    background: var(--brand-soft);
+}
+
+/* ============================ กล่องข้อความ ============================ */
+
+.mnr-msg {
+    border-left-width: 4px;
+    border-radius: 14px;
+}
+
+/* แผ่นเลื่อนขึ้นจากล่าง — ใส่ขีดจับด้านบนแบบ bottom sheet ของแอปจริง */
+.mnr-sheet>.panel {
+    border-radius: 22px 22px 0 0;
+}
+
+.mnr-sheet>.panel>header::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--line);
+}
+
+.mnr-sheet>.panel>header {
+    position: relative;
+    padding-top: 20px;
+}
+
+@media (min-width: 760px) {
+    .mnr-sheet>.panel {
+        border-radius: var(--r-app);
+    }
+
+    .mnr-sheet>.panel>header::before {
+        display: none;
+    }
+
+    .mnr-sheet>.panel>header {
+        padding-top: 14px;
+    }
+}
+
+/* แผ่นเลื่อนบนมือถือต้องสูงพ้นแถบแท็บ ไม่งั้นปุ่มในแผ่นถูกบัง */
+@media (max-width: 719px) {
+    body.mnr-has-tabbar .mnr-sheet>.panel>footer {
+        padding-bottom: calc(12px + 58px + env(safe-area-inset-bottom));
+    }
+}
+/* ============================ ช่องถ่ายรูป ============================
+   ใช้ <input type="file" accept="image/*"> ซ่อนไว้ใต้ label
+   ไม่ทำกล้องเอง เพราะกล้องของเครื่องโฟกัสดีกว่า ถ่ายติดในที่แสงน้อยกว่า
+   และคนคุ้นกับหน้ากล้องของตัวเองอยู่แล้ว
+   ไม่ล็อกเป็นกล้องอย่างเดียว คนคีย์เลือกเองได้ว่าจะถ่ายใหม่หรือหยิบจากคลังภาพ
+   ==================================================================== */
+
+.mnr-shots {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.mnr-shots.one {
+    grid-template-columns: 1fr;
+}
+
+.mnr-shot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 132px;
+    padding: 12px;
+    border: 2px dashed var(--line);
+    border-radius: 16px;
+    background: var(--surface-2);
+    cursor: pointer;
+    overflow: hidden;
+    text-align: center;
+    transition: border-color .15s, background .15s, transform .08s;
+}
+
+.mnr-shot:active {
+    transform: scale(.985);
+}
+
+.mnr-shot input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.mnr-shot .ph {
+    font-size: 34px;
+    line-height: 1;
+}
+
+.mnr-shot .cap {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dim);
+}
+
+/* มีรูปแล้ว — รูปเต็มกรอบ ชื่อลอยทับด้านล่างบนแถบดำจาง */
+.mnr-shot.has {
+    border-style: solid;
+    border-color: var(--ok);
+    background: #000;
+    padding: 0;
+}
+
+.mnr-shot.has .ph {
+    display: none;
+}
+
+/* รูปถูกตัดเป็นจตุรัส 400x400 มาแล้วตั้งแต่ตอนอัปโหลด
+   แสดงด้วย object-fit: contain เพื่อให้เห็นทั้งใบตามที่เก็บจริง
+   ถ้าใช้ cover เบราว์เซอร์จะครอปซ้ำอีกชั้น คนจะเห็นไม่ตรงกับไฟล์ที่ส่งให้สายเรือ */
+.mnr-shot.has img {
+    width: 100%;
+    height: 100%;
+    min-height: 132px;
+    object-fit: contain;
+    display: block;
+    background: #000;
+}
+
+.mnr-shot.has .cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 6px 8px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .72));
+    color: #fff;
+    font-size: 13px;
+}
+
+/* กำลังอัปโหลด */
+.mnr-shot.busy::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, .55);
+}
+
+.mnr-shot.busy .cap {
+    z-index: 1;
+}
+
+/* ปุ่มกล้องเล็กบนการ์ดบรรทัดซ่อม บอกว่าบรรทัดนี้มีรูปแล้วหรือยัง */
+.mnr-line .cam {
+    flex: 0 0 auto;
+    font-size: 15px;
+    opacity: .35;
+}
+
+.mnr-line .cam.has {
+    opacity: 1;
+}
+/* ████████████████████████████████████████████████████████████████████████████
+   ตารางคีย์รายการซ่อม (inline grid)
+   ----------------------------------------------------------------------------
+   หน้าจอ SeaOnline ของ ONE ให้คีย์ทั้งแถวในบรรทัดเดียว ซึ่งเร็วกว่ามาก
+   สำหรับคนที่นั่งคีย์หน้าคอม — ตาไม่ต้องเด้งไปมาระหว่างฟอร์มกับรายการ
+   และเห็นทุกบรรทัดเทียบกันได้ทันที
+
+   แต่ 15 คอลัมน์ใส่จอมือถือไม่ลง จึงแสดงตารางเฉพาะจอกว้าง (>= 1040px)
+   จอแคบกว่านั้นใช้การ์ด + แผ่นเลื่อนแบบเดิม ซึ่งคีย์ด้วยนิ้วได้จริง
+   ตรรกะและข้อมูลเป็นชุดเดียวกันทั้งสองแบบ (อาเรย์ L) สลับแล้วค่าไม่หาย
+   ████████████████████████████████████████████████████████████████████████████ */
+
+.mnr-lg-wrap {
+    overflow-x: auto;
+    overflow-y: visible;
+    border-radius: 14px;
+    border: 1px solid var(--line-soft);
+    background: var(--surface);
+}
+
+table.mnr-lg {
+    width: 100%;
+    min-width: 1246px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+}
+
+table.mnr-lg th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 9px 7px;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+}
+
+table.mnr-lg th .req {
+    color: var(--danger);
+}
+
+table.mnr-lg td {
+    padding: 5px 6px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: middle;
+}
+
+table.mnr-lg tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+table.mnr-lg tbody tr:hover td {
+    background: color-mix(in srgb, var(--brand) 4%, transparent);
+}
+
+/* เลขแถว — เสาหลักที่ตาใช้จับตำแหน่ง ทำให้เด่นและตรึงไว้ซ้ายสุด */
+table.mnr-lg td.rn,
+table.mnr-lg th.rn {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 40px;
+    background: var(--surface);
+    border-right: 1px solid var(--line-soft);
+    text-align: center;
+}
+
+table.mnr-lg th.rn {
+    z-index: 3;
+    background: var(--surface-2);
+}
+
+table.mnr-lg tbody tr:hover td.rn {
+    background: color-mix(in srgb, var(--brand) 7%, var(--surface));
+}
+
+table.mnr-lg td.rn .n {
+    display: inline-grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 8px;
+    background: var(--app-grad);
+    color: #fff;
+    font-family: var(--mono-code);
+    font-size: 12.5px;
+    font-weight: 800;
+}
+
+/* ช่องกรอกในตาราง — เตี้ยและไม่มีเงา เพื่อให้แถวแน่นและอ่านเป็นตารางจริง
+   ขอบโผล่เฉพาะตอนโฟกัส ตาจึงไม่ลายเวลามี 20 แถว */
+table.mnr-lg .mnr-in,
+table.mnr-lg .mnr-sel {
+    min-height: 36px;
+    padding: 5px 8px;
+    font-size: 14px;
+    font-weight: 600;
+    border-width: 1.5px;
+    border-radius: 9px;
+    box-shadow: none;
+}
+
+table.mnr-lg .mnr-sel {
+    padding-right: 26px;
+    background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%;
+}
+
+table.mnr-lg .mnr-in.num {
+    text-align: right;
+    font-size: 13.5px;
+}
+
+table.mnr-lg .mnr-in:focus,
+table.mnr-lg .mnr-sel:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent);
+}
+
+/* ช่องที่ระบบคำนวณให้ ไม่ให้แก้ — ต้องดูต่างจากช่องที่คีย์ได้อย่างชัดเจน */
+table.mnr-lg .ro {
+    display: block;
+    min-height: 36px;
+    padding: 8px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    font-family: var(--mono-code);
+    font-size: 13.5px;
+    font-weight: 800;
+    text-align: right;
+    color: var(--text-dim);
+}
+
+/* ความกว้างต่อคอลัมน์ ตั้งให้พอดีกับข้อมูลจริง ไม่ให้แถวยืดเกินจำเป็น */
+table.mnr-lg .w-loc { width: 124px; }
+table.mnr-lg .w-sel { width: 142px; }
+table.mnr-lg .w-cmp { width: 232px; }
+table.mnr-lg .w-sm  { width: 92px; }
+table.mnr-lg .w-xs  { width: 70px; }
+table.mnr-lg .w-act { width: 86px; }
+
+/* ช่อง Location — แสดงรหัสที่ประกอบได้ พร้อมปุ่มเปิดตัวช่วยเลือก */
+.mnr-locbox {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.mnr-locbox .code {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    border-radius: 9px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    font-family: var(--mono-code);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .06em;
+}
+
+.mnr-locbox .code.empty {
+    border-style: dashed;
+    color: var(--text-faint);
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.mnr-locbox .wand {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface-2);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.mnr-locbox .wand:hover {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+}
+
+/* ปุ่มรูป / ลบ ท้ายแถว */
+table.mnr-lg .rowbtn {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--line-soft);
+    border-radius: 9px;
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 14px;
+    position: relative;
+}
+
+table.mnr-lg .rowbtn:hover {
+    border-color: var(--brand);
+}
+
+table.mnr-lg .rowbtn.del:hover {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+}
+
+table.mnr-lg .rowbtn.has {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+}
+
+table.mnr-lg .rowbtn input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* แถวที่ยังกรอกไม่ครบ ทำเครื่องหมายไว้ที่เลขแถว ไม่ย้อมทั้งแถวให้ลายตา */
+table.mnr-lg tr.bad td.rn .n {
+    background: var(--danger);
+}
+
+/* ============================ ตารางคีย์บนมือถือ ============================
+   ใช้ตารางเดียวกับ PC ทุกขนาดจอ ไม่สลับไปเป็นการ์ดอีกแล้ว
+
+   เหตุผล: การ์ด/แผ่นเลื่อนบนมือถือทำให้ต้องเปิด-ปิดทีละแถว และมองไม่เห็นว่า
+   แถวอื่นคีย์อะไรไปแล้ว ซึ่งช้ากว่าและพลาดง่ายกว่าการเลื่อนตารางซ้ายขวา
+   คนคีย์คุ้นกับผังแบบตารางจากหน้าจอ PC อยู่แล้ว การให้ผังเดียวกันทุกเครื่อง
+   แปลว่าไม่ต้องเรียนรู้สองแบบ
+
+   สิ่งที่ต้องมีเพื่อให้เลื่อนแล้วไม่หลง:
+     · คอลัมน์เลขแถวล็อกติดขอบซ้าย      รู้ตลอดว่าอยู่แถวไหน
+     · หัวตารางล็อกติดขอบบน             รู้ตลอดว่าช่องนี้คืออะไร
+     · ช่องสูง 42px                     นิ้วโป้งกดไม่พลาด
+   ==================================================================== */
+
+.mnr-lines-grid { display: block; }
+.mnr-lines-card { display: none; }
+
+@media (max-width: 1039px) {
+    /* ให้ตารางกว้างตามเนื้อหาแล้วเลื่อนซ้ายขวาในกรอบของตัวเอง
+       (หน้าทั้งหน้าไม่เลื่อน เพราะ .mnr-lg-wrap เป็นตัว overflow) */
+    table.mnr-lg {
+        min-width: 1180px;
+        table-layout: auto;
+    }
+
+    #cardLines .mnr-lg-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        /* เงาจาง ๆ ที่ขอบขวา บอกว่ายังมีคอลัมน์ต่อไปอีก */
+        background:
+            linear-gradient(90deg, var(--surface) 30%, rgba(255, 255, 255, 0)) left center / 28px 100% no-repeat,
+            linear-gradient(270deg, var(--surface) 30%, rgba(255, 255, 255, 0)) right center / 28px 100% no-repeat,
+            radial-gradient(farthest-side at 0 50%, rgba(15, 23, 42, .14), transparent) left center / 12px 100% no-repeat,
+            radial-gradient(farthest-side at 100% 50%, rgba(15, 23, 42, .14), transparent) right center / 12px 100% no-repeat,
+            var(--surface);
+        background-attachment: local, local, scroll, scroll, local;
+    }
+
+    /* หัวตารางลอยอยู่ด้านบนตลอด */
+    table.mnr-lg thead th {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        background: var(--bg-soft, #f1f5f9);
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    /* คอลัมน์เลขแถวล็อกซ้าย — ต้องอยู่เหนือเซลล์อื่นตอนเลื่อนทับกัน */
+    table.mnr-lg td.rn,
+    table.mnr-lg th:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 4;
+        background: var(--surface);
+        box-shadow: 1px 0 0 var(--line-soft);
+    }
+
+    table.mnr-lg thead th:first-child {
+        z-index: 5;
+    }
+
+    /* เป้าแตะใหญ่พอสำหรับนิ้วโป้ง แต่ยังไม่สูงจนเห็นได้ไม่กี่แถว */
+    table.mnr-lg .mnr-in,
+    table.mnr-lg .mnr-sel {
+        height: 42px;
+        min-height: 42px;
+        font-size: 15px;
+    }
+
+    table.mnr-lg td {
+        padding: 5px 4px;
+    }
+
+    /* ความกว้างคอลัมน์บนมือถือ — ช่องที่พิมพ์ยาวได้ที่ ช่องตัวเลขแคบ */
+    table.mnr-lg .w-loc { width: 104px; }
+    table.mnr-lg .w-sel { width: 118px; }
+    table.mnr-lg .w-cmp { width: 190px; }
+    table.mnr-lg .w-sm  { width: 82px; }
+    table.mnr-lg .w-xs  { width: 70px; }
+    table.mnr-lg .w-act { width: 88px; }
+
+    /* ปุ่มเพิ่มแถวกว้างเต็ม กดง่ายด้วยมือเดียว */
+    #btnAddLine {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* จอแคบมาก — ย่ออีกขั้นเพื่อให้เห็นคอลัมน์ต่อหนึ่งหน้าจอมากขึ้น */
+@media (max-width: 599px) {
+    table.mnr-lg { min-width: 1080px; }
+    table.mnr-lg .w-cmp { width: 170px; }
+    table.mnr-lg .w-sel { width: 108px; }
+    table.mnr-lg .cellsub { font-size: 10.5px; }
+}
+/* ============================ แผ่นคีย์รายการซ่อม (กระชับ) ============================
+   บทเรียนจากรุ่นก่อน: เอารหัส 4 ตัวอักษรไปทำเป็นชิป 17 อัน และ Damage/Repair
+   ที่มี 98 กับ 73 รหัสไปทำเป็นชิปอีก กลายเป็นกำแพงที่ต้องเลื่อนหานาน
+   ทั้งที่หน้าจอจริงของ ONE ใช้ช่องเล็ก ๆ ช่องเดียว
+
+   ชิปดีกับตัวเลือก 3-8 อย่างเท่านั้น มากกว่านั้นช่องเลือกของเครื่องชนะขาด
+   เพราะเปิดเป็นรายการของ OS ที่พิมพ์ค้นได้ และไม่กินพื้นที่ตอนปิด
+   ==================================================================== */
+
+/* หัวข้อย่อยในแผ่น — คั่นกลุ่มด้วยเส้นบาง ไม่ใช่เว้นบรรทัดเฉย ๆ */
+.mnr-sec {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0 10px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--brand);
+}
+
+.mnr-sec:first-child {
+    margin-top: 0;
+}
+
+.mnr-sec::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--line-soft);
+}
+
+.mnr-sec .req {
+    color: var(--danger);
+}
+
+/* ช่องรหัสตำแหน่ง 4 ตัว — พิมพ์เองได้เลยถ้ารู้รหัส */
+.mnr-locline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.mnr-in.loc4 {
+    width: 136px;
+    flex: 0 0 auto;
+    font-family: var(--mono-code);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: .22em;
+    text-align: center;
+    text-transform: uppercase;
+    padding-left: 10px;
+    padding-right: 0;
+    background: var(--surface);
+    border-color: var(--line);
+}
+
+.mnr-locline .hintx {
+    flex: 1 1 160px;
+    min-width: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-faint);
+}
+
+.mnr-locline .hintx.ok {
+    color: var(--ok);
+}
+
+.mnr-locline .hintx.bad {
+    color: var(--danger);
+}
+
+/* ช่องแสดงผลคำนวณในแผ่น ให้สูงเท่าช่องกรอกข้าง ๆ จะได้เรียงเป็นแถวสวย */
+.mnr-ro {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: var(--tap);
+    padding: 0 13px;
+    border-radius: 14px;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    font-family: var(--mono-code);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* ช่องถ่ายรูปในแผ่น เตี้ยกว่าของหัวใบ เพราะเป็นแค่ส่วนประกอบของบรรทัด */
+.mnr-shot.sm {
+    min-height: 92px;
+}
+
+.mnr-shot.sm .ph {
+    font-size: 26px;
+}
+
+.mnr-shot.sm.has img {
+    min-height: 92px;
+}
+
+/* ในแผ่น ช่องเลือกเรียงเป็นตาราง 4 คอลัมน์ตั้งแต่จอ 560px ขึ้นไป
+   มือถือแนวตั้งได้ 2 คอลัมน์ ซึ่งยังกดง่ายและเห็นได้ทั้งกลุ่มโดยไม่ต้องเลื่อนมาก */
+@media (min-width: 420px) {
+    .mnr-sheet .mnr-grid.c4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 700px) {
+    .mnr-sheet .mnr-grid.c4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+/* ช่องรหัสตำแหน่งในตาราง — พิมพ์ 4 ตัวได้เลย ไม่ต้องเปิดหน้าต่างซ้อน
+   ตัวใหญ่และห่างกว่าช่องอื่นในแถว เพราะเป็นช่องที่ตาใช้ไล่หาแถวมากที่สุด */
+table.mnr-lg .mnr-in.loc4row {
+    font-family: var(--mono-code);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-align: center;
+    text-transform: uppercase;
+    padding-left: 4px;
+    padding-right: 0;
+}
+
+table.mnr-lg .mnr-in.loc4row::placeholder {
+    letter-spacing: .08em;
+    font-weight: 600;
+    opacity: .45;
+}
+
+table.mnr-lg .mnr-in.bad {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+}
+
+/* ปุ่มเพิ่มแถว — บนจอกว้างไม่ต้องเต็มความกว้าง ให้ดูเป็นปุ่มของตาราง
+   ไม่ใช่แถบใหญ่คลุมทั้งการ์ดจนแย่งสายตาไปจากข้อมูล */
+@media (min-width: 1040px) {
+    #btnAddLine {
+        width: auto;
+        align-self: flex-start;
+        padding: 0 22px;
+    }
+}
+/* ชื่อเต็มใต้ช่องเลือกในตาราง
+   ช่องเลือกตัดข้อความที่ยาวเกินความกว้างคอลัมน์เสมอ ไม่ว่าจะขยายคอลัมน์แค่ไหน
+   (ชื่อชิ้นส่วนยาวถึง "Door complete with hardware")
+   จึงเขียนชื่อเต็มไว้บรรทัดล่างแทนที่จะไล่ขยายคอลัมน์จนตารางกว้างเกินจอ
+   ตัวเล็กและสีจาง เพื่อให้ตายังอ่านรหัสในช่องเลือกเป็นหลัก */
+table.mnr-lg .cellsub {
+    display: block;
+    margin: 3px 2px 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-faint);
+    /* ยาวเกินก็ขึ้นบรรทัดใหม่ได้ ไม่ดันความกว้างคอลัมน์ */
+    white-space: normal;
+    word-break: break-word;
+}
+
+table.mnr-lg .cellsub:empty {
+    display: none;
+}
+
+/* เซลล์ที่มีสองบรรทัดต้องชิดบน ไม่งั้นช่องเลือกในแถวเดียวกันจะเยื้องกันไปมา */
+table.mnr-lg td {
+    vertical-align: top;
+}
+
+table.mnr-lg td.rn {
+    padding-top: 10px;
+}
+/* ============================ ช่องกรอกรหัส ============================
+   เลขตู้และรหัสตำแหน่งต้องอ่านง่ายที่สุดในหน้า เพราะพิมพ์ผิดตัวเดียว
+   = ใบประเมินผูกกับตู้ผิดใบ
+
+   zero 0   ปิดฟีเจอร์ศูนย์ขีดทแยงของ OpenType
+   tnum 1   ตัวเลขกว้างเท่ากันทุกตัว ตาจึงไล่ตำแหน่งได้เหมือน monospace
+   ==================================================================== */
+
+.mnr-in.con,
+.mnr-in.loc4,
+.mnr-in.code,
+table.mnr-lg .mnr-in.loc4row,
+table.mnr-lg .cellsub,
+.mnr-tb td.mono,
+.mnr-line > .head .no,
+table.mnr-lg td.rn .n {
+    font-family: var(--mono-code);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "zero" 0, "ss01" 0;
+}
+
+/* เนื้อไฟล์ EDI กับไม้บรรทัดนับตำแหน่ง ต้องเป็น monospace จริงเท่านั้น
+   เพราะต้องนับตัวอักษรให้ตรงคอลัมน์ ใช้ฟอนต์ที่ตัวกว้างไม่เท่ากันแล้วไม้บรรทัดจะเพี้ยน
+   ศูนย์มีขีดตรงนี้กลับเป็นข้อดี เพราะช่วยแยก 0 กับ O ในข้อมูลดิบ */
+.mnr-edi,
+.mnr-ruler {
+    font-family: var(--mono);
+}
+/* ============================ แถบถ่ายรูปข้างเลขตู้ ============================
+   ย้ายมาจากการ์ดของตัวเอง เพราะเป็นเรื่องของ "ตู้ใบนี้" เหมือนกับเลขตู้
+   ทำเป็นชิปสองอัน กินพื้นที่แค่หนึ่งแถว แทนที่จะเป็นการ์ดสูง 200px
+   ==================================================================== */
+
+.mnr-shotbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-soft);
+}
+
+.mnr-chip.shot {
+    gap: 8px;
+    padding: 0 16px;
+    border-style: dashed;
+    cursor: pointer;
+}
+
+.mnr-chip.shot input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.mnr-chip.shot .ic {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.mnr-chip.shot .tx {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* ถ่ายแล้ว — ขอบทึบสีเขียว พร้อมรูปย่อเล็ก ๆ ให้เห็นว่าได้อะไรไป */
+.mnr-chip.shot.has {
+    border-style: solid;
+    border-color: var(--ok);
+    background: var(--ok-soft);
+    color: var(--ok);
+    padding-left: 6px;
+}
+
+.mnr-chip.shot.has .ic {
+    display: none;
+}
+
+.mnr-chip.shot img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    object-fit: cover;
+    display: block;
+    flex: 0 0 auto;
+}
+
+.mnr-chip.shot.busy {
+    opacity: .6;
+    pointer-events: none;
+}
+
+.mnr-shotbar .hint {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-faint);
+}
+
+/* ============================ ตารางคีย์เต็มความกว้างจอ ============================
+   ตารางมี 15 คอลัมน์ ถ้าอยู่ในกรอบ 1320px ของหน้าจะเหลือที่ไม่พอและต้องเลื่อนซ้ายขวา
+   ตลอดเวลาที่คีย์ ซึ่งเสียจังหวะมาก จึงให้การ์ดรายการซ่อมทะลุกรอบออกไปเต็มจอ
+   (เฉพาะใบนี้ใบเดียว การ์ดอื่นยังอยู่ในกรอบเดิมเพื่อให้อ่านสบายตา)
+
+   100vw รวมความกว้างของ scrollbar ด้วย ซึ่งจะทำให้ล้นออกไปเล็กน้อย
+   จึงใช้ 100% ของ body ผ่านการคำนวณจากกึ่งกลางแทน
+   ==================================================================== */
+
+@media (min-width: 1040px) {
+    /* ไม่ต้องดันทะลุกรอบอีกแล้ว เพราะ .mnr-shell กว้างเต็มจอตั้งแต่แรก
+       การ์ดนี้จึงกว้างเท่ากับการ์ดอื่นทุกใบ ขอบซ้ายขวาตรงกันหมด ดูเป็นระเบียบกว่า */
+
+    /* ── ไม่ให้มีแถบเลื่อนซ้ายขวาอีกต่อไป ──
+       เดิมตั้ง min-width เป็น px ไว้ พอจอกว้างไม่ถึงผลรวมของคอลัมน์ก็ต้องเลื่อน
+       และต่อให้จอกว้างพอ ความกว้างที่ fix ไว้ก็ไม่ยอมยืดตามจอ เหลือที่ว่างทิ้งไว้
+
+       table-layout: fixed + width 100% + ความกว้างเป็น % ทำให้ตารางยืด-หดตามจอ
+       เสมอ ผลรวม % = 100 พอดี จึงไม่มีทางล้นออกนอกกรอบไม่ว่าจอกว้างเท่าไหร่ */
+    table.mnr-lg {
+        min-width: 0;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    table.mnr-lg .w-loc { width: 9%; }
+    table.mnr-lg .w-sel { width: 8.5%; }
+    table.mnr-lg .w-cmp { width: 15%; }
+    table.mnr-lg .w-sm  { width: 6.5%; }
+    table.mnr-lg .w-xs  { width: 5.5%; }
+    table.mnr-lg .w-act { width: 7%; }
+
+    /* ช่องกรอกต้องยอมแคบตามเซลล์ ไม่งั้นมันดันตารางให้กว้างเกินจนเลื่อนอีก */
+    table.mnr-lg .mnr-in,
+    table.mnr-lg .mnr-sel {
+        width: 100%;
+        min-width: 0;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    /* หัวตารางยาว ๆ อย่างให้ตัดคำทิ้ง ย่อขนาดลงนิดเดียวพอ */
+    table.mnr-lg th {
+        font-size: 11.5px;
+        letter-spacing: .2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* ไม่มีอะไรให้เลื่อนแล้ว ซ่อนแถบเลื่อนไปเลย */
+    #cardLines .mnr-lg-wrap {
+        overflow-x: visible;
+    }
+}
+
+/* จอกว้างมาก ให้คอลัมน์หลักกินที่มากขึ้น ตัวเลขสั้น ๆ ไม่ต้องกว้าง */
+@media (min-width: 1600px) {
+    table.mnr-lg .w-cmp { width: 17%; }
+    table.mnr-lg .w-sel { width: 9.5%; }
+    table.mnr-lg .w-xs  { width: 5%; }
+    table.mnr-lg th { font-size: 12.5px; }
+}
+/* ============================ การ์ดเลขตู้ ============================
+   เลขตู้กับปุ่มอยู่แถวเดียวกันบนจอกว้าง การ์ดจึงเตี้ยลงครึ่งหนึ่ง
+   จอแคบค่อยตกลงมาเป็นสองแถว โดยช่องเลขตู้กินเต็มความกว้างก่อนเสมอ
+   ==================================================================== */
+
+.mnr-conrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    /* ช่องเลขตู้กับปุ่มต้องไม่ติดกัน แถวแรกกับแถวที่ตกลงมาก็ต้องมีระยะเท่ากัน
+       column gap มากกว่า row gap เล็กน้อย เพราะแนวนอนต้องแยกของคนละหน้าที่ */
+    gap: 14px 12px;
+    margin-bottom: 4px;
+}
+
+/* ปุ่มทั้งสองเป็นคู่กัน ให้ชิดกันเองแล้วห่างจากช่องเลขตู้มากกว่า
+   จะได้อ่านออกว่า "ช่องกรอก" กับ "ชุดปุ่ม" เป็นคนละก้อน */
+.mnr-conrow .mnr-btn + .mnr-btn {
+    margin-left: -2px;
+}
+
+.mnr-conrow .mnr-in.con {
+    /* เป็นพระเอกของการ์ด ให้กินที่ที่เหลือทั้งหมดแต่ไม่บีบปุ่มจนเล็ก */
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.mnr-conrow .mnr-btn {
+    flex: 0 0 auto;
+}
+
+/* ขอบช่องบอกสถานะแทนข้อความ — เขียวคือผ่าน แดงคือเช็คดิจิตไม่ตรง */
+.mnr-in.con.ok {
+    border-color: var(--ok);
+}
+
+.mnr-in.con.bad {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+}
+
+.mnr-f .note.warn,
+.note.warn {
+    display: block;
+    margin-top: 12px;
+    color: var(--danger);
+    font-weight: 700;
+}
+
+/* กล่องข้อความใต้ช่องค้น (ผลการค้น / ข้อความผิดพลาด) ต้องเว้นจากปุ่ม
+   ไม่งั้นแถบแดงจะไปแปะติดปุ่มจนดูเหมือนเป็นส่วนหนึ่งของปุ่ม */
+#findResult:not(:empty) {
+    margin-top: 16px;
+}
+
+/* การ์ดเลขตู้หายใจได้มากขึ้นอีกนิด — เป็นการ์ดแรกที่คนเห็น ไม่ควรอัดแน่น */
+#cardCon > .body,
+.mnr-card:first-of-type > .body {
+    padding-top: 18px;
+    padding-bottom: 18px;
+}
+
+/* แถบถ่ายรูปแยกตัวออกจากผลการค้นให้ชัด */
+.mnr-shotbar {
+    margin-top: 16px;
+    gap: 10px;
+}
+
+/* หัวการ์ดอย่าให้ชื่อหัวข้อตกบรรทัด */
+.mnr-card > header h2 {
+    white-space: nowrap;
+}
+
+/* แถบถ่ายรูปบนจอแคบ ให้สองชิปแบ่งครึ่งเท่ากัน ไม่เหลื่อมกันคนละขนาด */
+@media (max-width: 519px) {
+    .mnr-shotbar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .mnr-shotbar .hint {
+        grid-column: 1 / -1;
+    }
+
+    .mnr-chip.shot {
+        justify-content: center;
+        padding: 0 10px;
+    }
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   บังคับเลขศูนย์ให้โล่ง — ไม่มีจุด ไม่มีขีด
+   ────────────────────────────────────────────────────────────────────────────
+   ต้นเหตุคือ "Noto Sans Thai" ซึ่งวาดเลข 0 แบบมีจุดกลาง และเป็นฟอนต์ตัวแรก
+   ของ --font จึงกินทุกตัวเลขทั้งหน้า การไล่เขียนกฎทีละ selector เอาไม่อยู่
+   เพราะทุกครั้งที่เพิ่มช่องใหม่ก็หลุดอีก
+
+   วิธีที่จบจริงคือสลับลำดับที่ระดับ * : ให้ Arial มาก่อน
+   เบราว์เซอร์เลือกฟอนต์ "ทีละตัวอักษร" ไม่ใช่ทีละก้อน — ตัวเลขกับอังกฤษจึงได้
+   Arial (เลข 0 โปร่ง) ส่วนอักษรไทยที่ Arial ไม่มี จะตกไปใช้ฟอนต์ไทยถัดไปเอง
+   ████████████████████████████████████████████████████████████████████████████ */
+
+*,
+*::before,
+*::after {
+    font-family: Arial, Helvetica, "Noto Sans Thai", "IBM Plex Sans Thai",
+                 "Sarabun", "Segoe UI", Roboto, sans-serif;
+    /* ปิดลูกเล่น slashed/dotted zero เผื่อฟอนต์ไหนเปิดไว้เป็นค่าเริ่มต้น */
+    font-feature-settings: "zero" 0;
+    font-variant-numeric: normal;
+}
+
+/* ตัวเลขในตารางและช่องกรอกให้ความกว้างเท่ากันทุกตัว คอลัมน์จะได้ไม่ขยับ */
+.mnr-in, .mnr-sel, .mnr-ro, .mnr-tb td, table.mnr-lg td, .mnr-kpi .val,
+.mnr-foot .tot .val, .mnr-line > .head .no, .mnr-line > .head .amt {
+    font-variant-numeric: tabular-nums;
+}
+
+/* EDI กับไม้บรรทัดนับคอลัมน์ยังต้องเป็น monospace จริง ไม่งั้นนับตำแหน่งไม่ได้ */
+.mnr-edi, .mnr-edi *, .mnr-ruler, .mnr-ruler * {
+    font-family: var(--mono) !important;
+}
+
+/* ============================ จอกว้าง: ใช้พื้นที่ให้คุ้ม ============================
+   พอเปลือกหน้าเต็มจอแล้ว กริด 4 คอลัมน์จะยืดจนแต่ละช่องกว้างเกินความจำเป็น
+   (ช่อง Revision ใส่เลขตัวเดียวไม่ควรกว้าง 300px) จึงเพิ่มคอลัมน์ตามความกว้างจอ
+   ช่องเลยแคบลงพอดีมือ และเห็นข้อมูลหัวใบครบในสายตาเดียวโดยไม่ต้องเลื่อน
+   ==================================================================== */
+
+@media (min-width: 1500px) {
+    .mnr-grid.c4 { grid-template-columns: repeat(6, 1fr); }
+    .mnr-grid.c3 { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 1900px) {
+    .mnr-grid.c4 { grid-template-columns: repeat(8, 1fr); }
+    .mnr-grid.c3 { grid-template-columns: repeat(5, 1fr); }
+
+    /* จอใหญ่มากอย่าปล่อยให้ตัวหนังสือลอยติดขอบจอ เว้นขอบเพิ่มอีกนิด */
+    .mnr-shell { padding-left: 24px; padding-right: 24px; }
+}
+
+/* ตารางสรุปยอดกับตารางผลการค้นก็ยืดเต็มการ์ดด้วย ไม่งั้นจะเหลือที่ว่างข้างขวา */
+.mnr-tb,
+.mnr-tw > table {
+    width: 100%;
+}
+
+/* ============================ ไอคอนในแถวคีย์ ============================
+   กล้อง = ชมพูเข้ม (shocking pink) หาเจอทันทีในตารางที่มีแต่ช่องกรอกสีจาง
+   ถังขยะ = แดงเข้ม สีของ "ลบ" ที่คนอ่านออกโดยไม่ต้องอธิบาย
+   สองสีนี้ต่างกันชัดพอที่จะไม่กดผิดแม้มองเร็ว ๆ ซึ่งสำคัญเพราะปุ่มอยู่ติดกัน
+   ==================================================================== */
+
+table.mnr-lg .rowbtn .ic {
+    display: block;
+    pointer-events: none;   /* ให้คลิกทะลุไปโดนปุ่ม ไม่ใช่โดน svg */
+    transition: transform .12s ease;
+}
+
+/* ── กล้อง ── */
+table.mnr-lg .rowbtn.cam {
+    color: #e6007e;
+    border-color: #f7b8d8;
+    background: #fff2f8;
+}
+
+table.mnr-lg .rowbtn.cam:hover {
+    color: #ff0090;
+    border-color: #e6007e;
+    background: #ffe3f1;
+}
+
+table.mnr-lg .rowbtn.cam:active .ic {
+    transform: scale(.88);
+}
+
+/* ถ่ายแล้ว — เปลี่ยนเป็นเขียวเพื่อบอกว่าแถวนี้มีรูปแล้ว
+   ทับสีชมพูด้วยลำดับที่อยู่หลัง ไม่ต้องใช้ !important */
+table.mnr-lg .rowbtn.cam.has {
+    color: var(--ok);
+    border-color: var(--ok);
+    background: var(--ok-soft);
+}
+
+/* ── ถังขยะ ── */
+table.mnr-lg .rowbtn.del {
+    color: #a3000f;
+    border-color: #efb3b8;
+    background: #fff4f4;
+}
+
+table.mnr-lg .rowbtn.del:hover {
+    color: #7d000c;
+    border-color: #a3000f;
+    background: #ffe0e2;
+}
+
+table.mnr-lg .rowbtn.del:active .ic {
+    transform: scale(.88);
+}
+
+/* ============================ ปุ่มกล้องรูปตู้ ============================
+   ปุ่มเดียว อยู่มุมขวาสุดของแถวเลขตู้ (margin-left:auto ดันไปชิดขวา)
+   เทพื้นชมพูเข้มทึบ ไม่ใช่ปุ่มขอบจาง ๆ แบบเดิมที่กลืนไปกับช่องกรอกจนมองไม่เห็น
+   สีนี้ไม่ซ้ำกับสีอื่นในหน้าเลย ตาจึงวิ่งไปหาเองโดยไม่ต้องกวาดหา
+   ==================================================================== */
+
+.mnr-shotone {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    height: 48px;
+    padding: 0 18px 0 15px;
+    border: 0;
+    border-radius: 14px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(135deg, #ff1493 0%, #e6007e 55%, #c2006b 100%);
+    box-shadow: 0 4px 14px rgba(230, 0, 126, .35);
+    font-weight: 800;
+    font-size: 15px;
+    white-space: nowrap;
+    transition: transform .12s ease, box-shadow .16s ease, filter .16s ease;
+}
+
+.mnr-shotone:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 6px 20px rgba(230, 0, 126, .45);
+}
+
+.mnr-shotone:active {
+    transform: translateY(1px) scale(.985);
+}
+
+.mnr-shotone .ic {
+    flex: 0 0 auto;
+    pointer-events: none;
+}
+
+.mnr-shotone .tx {
+    pointer-events: none;
+}
+
+/* ตัวนับ n/2 — วงกลมขาวโปร่งบนพื้นชมพู อ่านง่ายโดยไม่แย่งความสนใจจากตัวปุ่ม */
+.mnr-shotone .cnt {
+    pointer-events: none;
+    min-width: 36px;
+    text-align: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .25);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+/* ครบสองรูปแล้วเปลี่ยนเป็นเขียว — บอกว่า "งานส่วนนี้จบแล้ว" โดยไม่ต้องอ่านตัวเลข */
+.mnr-shotone.done {
+    background: linear-gradient(135deg, #12b981 0%, #0e9f6e 55%, #0b7f58 100%);
+    box-shadow: 0 4px 14px rgba(14, 159, 110, .35);
+}
+
+.mnr-shotone.busy {
+    opacity: .6;
+    pointer-events: none;
+}
+
+.mnr-shotone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* รูปย่อที่แปะกลับมาในปุ่มหลังถ่ายเสร็จ */
+.mnr-shotone img {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 7px;
+    border: 2px solid rgba(255, 255, 255, .7);
+    pointer-events: none;
+}
+
+/* จอแคบ ปุ่มกล้องลงมาอยู่แถวของตัวเองและกินเต็มความกว้าง กดง่ายด้วยนิ้วโป้ง */
+@media (max-width: 599px) {
+    .mnr-shotone {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ============================ หัวข้อกลุ่มใน EOR Info. ============================
+   เส้นคั่นบาง ๆ พร้อมป้ายชื่อกลุ่ม แทนการซ่อนช่องไว้ใต้ปุ่ม
+   ทำให้ช่องครบทุกช่องแต่ยังกวาดตาหาได้เร็ว เพราะตาจับกลุ่มก่อนจับช่อง
+   ==================================================================== */
+
+.mnr-gh {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 12px;
+    color: var(--text-faint);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+/* กลุ่มแรกไม่ต้องเว้นบน เพราะติดขอบการ์ดอยู่แล้ว */
+.mnr-card > .body > .mnr-gh:first-child {
+    margin-top: 2px;
+}
+
+.mnr-gh > span {
+    flex: 0 0 auto;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+/* เส้นลากยาวไปจนสุดขอบการ์ด จางลงเรื่อย ๆ ไม่ให้แย่งสายตาไปจากช่องกรอก */
+.mnr-gh::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--line) 0%, transparent 92%);
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   กล้องในหน้าเว็บ (M.cam) — การ์ดลอยกลางจอ แบบหน้า GateOut_Register
+   ────────────────────────────────────────────────────────────────────────────
+   แถบหัวเขียว + จอใหญ่จัตุรัส + แถวช่องเก็บรูป + แถบปุ่มลอยด้านล่าง
+
+   ทำไมไม่ใช้กล้องเต็มจอพื้นดำแบบแอปกล้อง : เพราะงานนี้ไม่ได้ถ่ายรูปเดียวจบ
+   คนตรวจตู้ต้องเก็บรูปให้ครบตามรายการ การเห็นช่องที่ยังว่างอยู่ข้างภาพสด
+   ตลอดเวลาทำให้รู้ทันทีว่าเหลืออีกกี่รูป โดยไม่ต้องปิดกล้องออกไปนับ
+   ████████████████████████████████████████████████████████████████████████████ */
+
+.mnr-cam {
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 16px 12px calc(16px + env(safe-area-inset-bottom));
+    background: rgba(2, 6, 23, .72);
+    backdrop-filter: blur(5px);
+}
+
+.mnr-cam.on {
+    display: flex;
+}
+
+.mnr-cam .card {
+    width: 100%;
+    max-width: 560px;
+    max-height: calc(100vh - 140px);
+    display: flex;
+    flex-direction: column;
+    border-radius: 26px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: 0 26px 70px rgba(0, 0, 0, .45);
+}
+
+/* ── แถบหัว ── */
+.mnr-cam .hd {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 14px;
+    background: linear-gradient(135deg, #156b67 0%, #0f766e 55%, #115e59 100%);
+    color: #fff;
+}
+
+.mnr-cam .hd .sp {
+    flex: 1 1 auto;
+}
+
+.mnr-cam .ttl {
+    font-weight: 800;
+    font-size: 16px;
+    padding: 7px 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .95);
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 62%;
+}
+
+.mnr-cam .hd .pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, .55);
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.mnr-cam .cbtn {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .22);
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.mnr-cam .cbtn:active {
+    background: rgba(255, 255, 255, .38);
+}
+
+/* ── จอใหญ่ ── จัตุรัสเสมอ เพราะรูปที่เก็บจริงเป็น 400x400
+   สิ่งที่เห็นตอนเล็งจึงตรงกับสิ่งที่ได้ ไม่มีส่วนที่โดนตัดทิ้งทีหลัง */
+.mnr-cam .stage {
+    position: relative;
+    margin: 12px 12px 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+    aspect-ratio: 1 / 1;
+    flex: 0 1 auto;
+    min-height: 0;
+}
+
+.mnr-cam video,
+.mnr-cam .stage > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* กำลังดูรูปที่ถ่ายไว้ = ซ่อนภาพสด โชว์รูปนั้นแทน */
+.mnr-cam .stage > img { display: none; }
+.mnr-cam.viewing .stage > video { display: none; }
+.mnr-cam.viewing .stage > img { display: block; }
+
+.mnr-cam .stage .back {
+    display: none;
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    border: 0;
+    border-radius: 999px;
+    padding: 9px 18px;
+    background: rgba(0, 0, 0, .66);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mnr-cam.viewing .stage .back { display: block; }
+
+/* แฟลชขาววาบตอนลั่นชัตเตอร์ — ยืนยันว่าถ่ายไปแล้วจริง
+   โดยไม่ต้องรอรูปย่อโผล่ ซึ่งช้ากว่าที่นิ้วจะกดใบถัดไป */
+.mnr-cam .flash {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mnr-cam .flash.go {
+    animation: mnrFlash .22s ease-out;
+}
+
+@keyframes mnrFlash {
+    0%   { opacity: .85; }
+    100% { opacity: 0; }
+}
+
+.mnr-cam .msg {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    max-width: 84%;
+    padding: 11px 17px;
+    border-radius: 13px;
+    background: rgba(0, 0, 0, .72);
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* ── แถวช่องเก็บรูป ── */
+.mnr-cam .strip {
+    display: flex;
+    gap: 9px;
+    padding: 12px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.mnr-cam .th {
+    position: relative;
+    flex: 0 0 auto;
+    width: 74px;
+    height: 74px;
+    border-radius: 13px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #6b7280;
+    border: 2.5px solid transparent;
+    transition: border-color .14s ease, transform .1s ease;
+}
+
+.mnr-cam .th.full {
+    background: #000;
+}
+
+.mnr-cam .th.sel {
+    border-color: var(--brand);
+    transform: translateY(-2px);
+}
+
+.mnr-cam .th img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ช่องว่าง — บอกตรง ๆ ว่ายังไม่มีรูป ดีกว่าปล่อยเป็นกล่องเทาเฉย ๆ
+   ที่คนต้องเดาเองว่ากดได้ไหม หรือระบบค้าง */
+.mnr-cam .th .ph {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: rgba(255, 255, 255, .92);
+    font-size: 10.5px;
+    font-weight: 700;
+    text-align: center;
+    padding: 4px;
+}
+
+.mnr-cam .th .no {
+    position: absolute;
+    left: 5px;
+    bottom: 3px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    text-shadow: 0 1px 3px #000;
+}
+
+.mnr-cam .th .x {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 21px;
+    height: 21px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(163, 0, 15, .92);
+    color: #fff;
+    font-size: 12px;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* ── แถบปุ่มลอยใต้การ์ด ── */
+.mnr-cam .bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 560px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .35);
+}
+
+.mnr-cam .side {
+    height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+.mnr-cam .side.del {
+    background: #ffe0e2;
+    color: #a3000f;
+    margin-left: auto;
+}
+
+.mnr-cam .side.go {
+    background: var(--brand);
+    color: #fff;
+}
+
+.mnr-cam .side:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+/* ชัตเตอร์ — วงกลมเขียวเด่นกลางแถบ นิ้วโป้งหาเจอโดยไม่ต้องมอง */
+.mnr-cam .shutter {
+    width: 62px;
+    height: 62px;
+    flex: 0 0 auto;
+    margin: -16px 0 -16px auto;
+    border: 4px solid var(--surface);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #159a8f 0%, #0f766e 60%, #115e59 100%);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 8px 22px rgba(15, 118, 110, .45);
+    transition: transform .1s ease;
+}
+
+.mnr-cam .shutter:active {
+    transform: scale(.92);
+}
+
+.mnr-cam .shutter:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+/* จอเตี้ย (มือถือแนวนอน / จอเล็ก) — ย่อจอใหญ่ลงให้ยังเห็นแถบปุ่มครบ */
+@media (max-height: 720px) {
+    .mnr-cam .card { max-height: calc(100vh - 110px); }
+    .mnr-cam .th { width: 60px; height: 60px; }
+    .mnr-cam .stage { margin: 10px 10px 0; }
+}
+
+@media (max-width: 420px) {
+    .mnr-cam .side { padding: 0 13px; font-size: 14px; }
+    .mnr-cam .bar { gap: 8px; }
+}
+/* ============================ แผ่นเลือก ถ่ายรูป / คลังภาพ ============================
+   ถามสองทางเลือกด้วยแผ่นเลื่อนจากขอบล่าง ซึ่งเป็นท่าที่นิ้วโป้งเอื้อมถึงบนมือถือ
+   ต่างจากกล่องกลางจอที่ต้องยื่นมือขึ้นไป
+   ==================================================================== */
+
+.mnr-choice {
+    position: fixed;
+    inset: 0;
+    z-index: 3900;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0);
+    transition: background .18s ease;
+}
+
+.mnr-choice.on {
+    background: rgba(2, 6, 23, .5);
+}
+
+.mnr-choice .sheet {
+    width: 100%;
+    max-width: 480px;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(14px);
+    opacity: 0;
+    transition: transform .18s ease, opacity .18s ease;
+}
+
+.mnr-choice.on .sheet {
+    transform: none;
+    opacity: 1;
+}
+
+.mnr-choice .hd {
+    padding: 8px 10px 12px;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--text-faint);
+}
+
+.mnr-choice .it {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 8px;
+    border: 1.5px solid var(--line-soft);
+    border-radius: 15px;
+    background: var(--surface);
+    cursor: pointer;
+    text-align: left;
+}
+
+.mnr-choice .it:active {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+}
+
+.mnr-choice .it .ic {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--brand-soft);
+    font-size: 21px;
+}
+
+.mnr-choice .it .tx {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.mnr-choice .it .tx b {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.mnr-choice .it .tx i {
+    font-style: normal;
+    font-size: 12.5px;
+    color: var(--text-faint);
+}
+
+.mnr-choice .cx {
+    width: 100%;
+    height: 48px;
+    border: 0;
+    border-radius: 15px;
+    background: var(--bg);
+    color: var(--text-dim);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ปุ่มกล้องในแถวคีย์เป็น <button> แล้ว ไม่ใช่ <label> หุ้ม input
+   จึงต้องล้าง appearance ของปุ่มที่เบราว์เซอร์ใส่มาให้เอง */
+table.mnr-lg .rowbtn {
+    padding: 0;
+    font: inherit;
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   EOR Info. — โหมดแน่น ให้เห็นทั้ง 4 กลุ่มพร้อมกันโดยไม่ต้องเลื่อน
+   ────────────────────────────────────────────────────────────────────────────
+   เทียบกับหน้า SeaOnline ที่ใส่ข้อมูลหัวใบทั้งหมดลงใน 4 แถวเตี้ย ๆ ได้
+   ของเราเดิมสูงกว่าเกือบสามเท่าเพราะ ช่องสูง 46px + ป้ายกำกับบรรทัดเต็ม +
+   ช่องไฟระหว่างช่อง 16px ซึ่งเหมาะกับฟอร์มที่กรอกนาน ๆ ครั้งบนมือถือ
+   แต่หน้านี้คนคีย์มองทั้งใบพร้อมกัน การต้องเลื่อนจอกลับไปดูว่าใส่อะไรไว้
+   แพงกว่าความสบายตาที่ได้จากช่องไฟ
+
+   จึงบีบเฉพาะการ์ดนี้ใบเดียว (ขอบเขตคือ #cardHead) การ์ดอื่นคงเดิม
+   ยังไม่ลดต่ำกว่า 38px เพราะเป้าแตะบนแท็บเล็ตต้องยังกดไม่พลาด
+   ████████████████████████████████████████████████████████████████████████████ */
+
+@media (min-width: 900px) {
+
+    #cardHead > .body {
+        padding-top: 14px;
+        padding-bottom: 16px;
+    }
+
+    #cardHead .mnr-grid {
+        gap: 9px 10px;
+    }
+
+    /* ป้ายกำกับ — เล็กลงและชิดช่องกรอก ประหยัดได้ราว 6px ต่อหนึ่งแถว */
+    #cardHead .mnr-f > label {
+        font-size: 11px;
+        line-height: 1.25;
+        margin-bottom: 3px;
+        letter-spacing: .2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    #cardHead .mnr-in,
+    #cardHead .mnr-sel,
+    #cardHead .mnr-ro {
+        height: 38px;
+        min-height: 38px;
+        padding-top: 0;
+        padding-bottom: 0;
+        font-size: 14.5px;
+    }
+
+    #cardHead .mnr-seg {
+        min-height: 38px;
+    }
+
+    #cardHead .mnr-seg label span {
+        padding: 0 10px;
+        line-height: 36px;
+        font-size: 13.5px;
+    }
+
+    /* หัวข้อกลุ่ม — บีบระยะบน-ล่างลงครึ่งหนึ่ง ยังแยกกลุ่มออกจากกันได้อยู่ */
+    #cardHead .mnr-gh {
+        margin: 13px 0 7px;
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    #cardHead .mnr-gh > span {
+        padding: 2px 9px;
+    }
+}
+
+/* จอกว้างพอ ให้แต่ละกลุ่มลงได้ในแถวเดียวหรือสองแถว
+   กลุ่มที่ยาวสุดคือ Container Info. 10 ช่อง และ Gate In 10 ช่อง
+   1600px ขึ้นไปจึงให้ 10 คอลัมน์ไปเลย ทั้งกลุ่มจบในแถวเดียว */
+@media (min-width: 1600px) {
+    #cardHead .mnr-grid.c4 {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+
+    /* ช่องที่ข้อความยาวจริง ๆ ขอกินสองช่อง ไม่งั้นอ่านไม่ออกว่าใส่อะไรไว้ */
+    #cardHead .mnr-f.span2 {
+        grid-column: span 3;
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   จำนวนคอลัมน์ของหัวใบ คิดจาก "กลุ่มที่ช่องเยอะที่สุด" คือ Container Info.
+   ซึ่งมี 9 ช่องที่มองเห็น (CSC No. ถูกซ่อน)
+     ISO · ประเภทตู้ · Built · Grading · CSC · MGW · Material · Maker · Model
+
+   8 คอลัมน์ทำให้ Model ตกไปอยู่แถวสองตัวเดียว เหลือที่ว่างยาวทั้งแถว
+   9 คอลัมน์จึงพอดีทั้งกลุ่มในแถวเดียว และกลุ่มอื่นก็ยังลงได้
+     Gate In 7 ช่อง · Tariff 4 + Note(2) + หมายเหตุ(2) = 8
+   ───────────────────────────────────────────────────────────────────── */
+@media (min-width: 1400px) and (max-width: 1599px) {
+    #cardHead .mnr-grid.c4 {
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+    }
+
+    #cardHead .mnr-f.span2 {
+        grid-column: span 2;
+    }
+}
+
+/* ต่ำกว่า 1400px ช่องจะแคบเกินไปถ้าแบ่ง 9 คอลัมน์ (ต่ำกว่า 140px ต่อช่อง)
+   ป้ายอย่าง "Machinery Maker" จะขึ้นสองบรรทัดจนแถวสูงผิดปกติ จึงคง 8 ไว้ */
+@media (min-width: 1280px) and (max-width: 1399px) {
+    #cardHead .mnr-grid.c4 {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+
+    #cardHead .mnr-f.span2 {
+        grid-column: span 2;
+    }
+}
+
+/* คอลัมน์แคบลง ของข้างในต้องเล็กลงตาม ไม่งั้นตัวเลือก RG/RF/RT จะดันคอลัมน์
+   ให้กว้างกว่าเพื่อน แล้วคอลัมน์ที่เหลือถูกบีบจนข้อความตกบรรทัด */
+@media (min-width: 1280px) {
+    #cardHead .mnr-f > label { font-size: 13px; }
+    #cardHead .mnr-seg label {
+        padding: 0 4px;
+        font-size: 13.5px;
+    }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   มือถือ: ช่องสั้นจับคู่กันสองช่องต่อแถว
+
+   เดิมหัวใบเป็นคอลัมน์เดียวทั้งหมดบนจอต่ำกว่า 900px ช่องอย่าง
+   ISO (4 ตัว) · Built (5 ตัว) · CSC (5 ตัว) · Grading (1 ตัว)
+   จึงกินเต็มความกว้างจอทีละช่อง ต้องเลื่อนยาวมากกว่าจะถึงรายการซ่อม
+   ซึ่งเป็นงานจริงที่คนคีย์ต้องทำ
+
+   เริ่มที่ 400px เพราะต่ำกว่านั้น (จอเล็กมาก) สองคอลัมน์จะเหลือ
+   ช่องละไม่ถึง 150px แล้วช่องวันที่ของเบราว์เซอร์จะโดนไอคอนปฏิทินเบียด
+   จนอ่านตัวเลขไม่ครบ
+
+   ช่องข้อความยาว (span2) ยังกินเต็มแถวเหมือนเดิม
+   ─────────────────────────────────────────────────────────────────── */
+@media (min-width: 340px) and (max-width: 899px) {
+    #cardHead .mnr-grid.c4,
+    #cardHead .mnr-grid.c2,
+    #cardHead .mnr-grid.c3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #cardHead .mnr-f.span2 {
+        grid-column: 1 / -1;
+    }
+
+    /* คอลัมน์แคบลงครึ่งหนึ่ง ของข้างในต้องเล็กลงตาม */
+    #cardHead .mnr-f > label { font-size: 12.5px; }
+    #cardHead .mnr-in,
+    #cardHead .mnr-sel { font-size: 16px; padding: 10px; }
+    #cardHead .mnr-seg label { padding: 0 2px; font-size: 13px; }
+
+    /* บีบช่องไฟระหว่างคอลัมน์บนจอแคบ ทุกพิกเซลที่ประหยัดได้
+       ตกไปเป็นที่ว่างให้ช่องวันที่ ซึ่งย่อไม่ได้เพราะไอคอนปฏิทิน
+       ของเบราว์เซอร์กินที่ตายตัวราว 24px */
+    #cardHead .mnr-grid { gap: 10px 8px; }
+    #cardHead input[type="date"] { padding-left: 6px; padding-right: 2px; }
+}
+@media (min-width: 900px) and (max-width: 1279px) {
+    #cardHead .mnr-grid.c4 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    #cardHead .mnr-f.span2 {
+        grid-column: span 2;
+    }
+}
+
+/* ช่องวันที่ของเบราว์เซอร์มีไอคอนปฏิทินในตัว ซึ่งกินที่ตายตัวประมาณ 24px
+   พอคอลัมน์แคบลงข้อความวันที่จะโดนไอคอนเบียดจนอ่านไม่ครบ ลด padding ขวาชดเชย */
+#cardHead input[type="date"] {
+    padding-right: 6px;
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   Lightbox — ดูรูปใหญ่เต็มจอ เลื่อนซ้ายขวา ลบได้
+   พื้นดำสนิทเพราะรูปตู้ส่วนใหญ่เป็นสีเทา-น้ำตาล พื้นสว่างจะกลืนกับรูป
+   ████████████████████████████████████████████████████████████████████████████ */
+
+.mnr-lb {
+    position: fixed;
+    inset: 0;
+    z-index: 4200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, .92);
+}
+
+.mnr-lb.on {
+    display: flex;
+}
+
+.mnr-lb img {
+    max-width: 92vw;
+    max-height: 78vh;
+    border-radius: 12px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .7);
+    background: #111;
+}
+
+/* เปิดรูปไม่ได้ — บอกสาเหตุแทนจอดำเปล่า ๆ
+   ไม่งั้นคนจะนึกว่าระบบค้าง แล้วกดเปิดซ้ำไปเรื่อย ๆ โดยไม่รู้ว่าปัญหาอยู่ที่ไหน */
+.mnr-lb .miss {
+    display: none;
+    max-width: min(420px, 86vw);
+    padding: 28px 26px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .14);
+    text-align: center;
+    color: #e2e8f0;
+}
+.mnr-lb .miss.on { display: block; }
+.mnr-lb .miss .ic { font-size: 40px; line-height: 1; margin-bottom: 12px; }
+.mnr-lb .miss .t { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.mnr-lb .miss .s { font-size: 13px; line-height: 1.75; color: #94a3b8; }
+.mnr-lb .miss .s span {
+    font-family: var(--mono, ui-monospace, Consolas, monospace);
+    color: #cbd5e1;
+    word-break: break-all;
+}
+
+.mnr-lb .hd {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: calc(12px + env(safe-area-inset-top)) 14px 22px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .75), transparent);
+}
+
+.mnr-lb .hd .sp {
+    flex: 1 1 auto;
+}
+
+.mnr-lb .cap {
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.mnr-lb .cnt {
+    color: rgba(255, 255, 255, .7);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.mnr-lb .b {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.mnr-lb .b:hover {
+    background: rgba(255, 255, 255, .3);
+}
+
+.mnr-lb .b.del {
+    background: rgba(163, 0, 15, .85);
+}
+
+.mnr-lb .b.del:hover {
+    background: #a3000f;
+}
+
+/* ปุ่มเลื่อนวางชิดขอบจอซ้ายขวา นิ้วโป้งเอื้อมถึงทั้งสองข้างตอนถือมือถือ */
+.mnr-lb .nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 72px;
+    border: 0;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    font-size: 34px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.mnr-lb .nav:hover {
+    background: rgba(255, 255, 255, .24);
+}
+
+.mnr-lb .nav.prev { left: 10px; }
+.mnr-lb .nav.next { right: 10px; }
+
+@media (max-width: 599px) {
+    .mnr-lb .nav {
+        width: 42px;
+        height: 60px;
+        font-size: 28px;
+    }
+
+    .mnr-lb img {
+        max-width: 96vw;
+    }
+}
+
+/* ป้ายจำนวนรูปบนปุ่มกล้องในตารางคีย์
+   บรรทัดหนึ่งแนบได้หลายรูป ไม่มีตัวเลขกำกับจะแยกไม่ออกว่าถ่ายไปแล้วกี่มุม */
+table.mnr-lg .rowbtn.cam .cnt {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #e6007e;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 17px;
+    text-align: center;
+    pointer-events: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+}
+
+table.mnr-lg .rowbtn.cam.has .cnt {
+    background: var(--ok);
+}
+
+/* ============================ การ์ดแบบหุบได้ ============================
+   ใช้กับ EOR Info. หุบไว้ตั้งแต่แรกแล้วกดหัวการ์ดเพื่อกาง
+   ใช้ grid-template-rows 0fr → 1fr แทน max-height เพราะไม่ต้องเดาความสูง
+   ล่วงหน้า การ์ดนี้สูงไม่เท่ากันในแต่ละขนาดจอ (4 ถึง 10 คอลัมน์)
+   ==================================================================== */
+
+.mnr-card.collapsible > header {
+    cursor: pointer;
+    user-select: none;
+}
+
+.mnr-card.collapsible > header:hover {
+    background: var(--brand-soft);
+}
+
+/* หุบ = เอาออกจากผังหน้าไปเลย
+
+   เคยลองใช้ grid-template-rows 0fr เพื่อให้ยุบแบบมีแอนิเมชัน แต่ใช้ไม่ได้ที่นี่
+   เพราะ body มีลูกหลายตัว (หัวข้อกลุ่ม 4 อัน + กริด 4 อัน) 0fr คุมได้แค่แถวแรก
+   แถวที่เหลือเป็น auto การ์ดจึงยังสูงเท่าเดิม เหลือเป็นกรอบขาวว่าง ๆ
+
+   display:none จบปัญหาแบบไม่มีเงื่อนไข ส่วนแอนิเมชันย้ายไปทำตอนกาง
+   ซึ่งเป็นจังหวะที่คนมองอยู่จริง ๆ */
+.mnr-card.collapsible:not(.open) > .body {
+    display: none;
+}
+
+.mnr-card.collapsible.open > .body {
+    display: block;
+    padding-top: 14px;
+    padding-bottom: 16px;
+    animation: mnrCardOpen .2s ease-out;
+}
+
+@keyframes mnrCardOpen {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ตอนหุบ หัวการ์ดเป็นทั้งการ์ด จึงไม่ต้องมีเส้นคั่นใต้หัว */
+.mnr-card.collapsible:not(.open) > header {
+    border-bottom: 0;
+}
+
+/* ลูกศรหมุนลงเมื่อกาง — บอกสถานะโดยไม่ต้องมีข้อความ */
+.mnr-caret {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1;
+    transform: rotate(0deg);
+    transition: transform .22s ease;
+}
+
+.mnr-card.collapsible.open .mnr-caret {
+    transform: rotate(180deg);
+}
+
+/* สรุปย่อบนหัวการ์ดตอนหุบ — ยาวเกินก็ตัด ไม่ให้ดันลูกศรตกบรรทัด */
+#headSum {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-faint);
+}
+
+.mnr-card.collapsible.open #headSum {
+    display: none;
+}
+
+@media (max-width: 599px) {
+    #headSum { max-width: 42vw; }
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   โหมดคีย์ทีละแถวบนมือถือ — แถวที่กำลังคีย์กางออกเป็นฟอร์มแนวตั้ง
+   ────────────────────────────────────────────────────────────────────────────
+   ปัญหา: ตารางมี 15 คอลัมน์ บนมือถือต้องเลื่อนซ้ายขวาตลอดเวลาที่คีย์
+          ลืมง่ายว่าช่องไหนยังไม่ได้ใส่ และเลื่อนพลาดไปแถวอื่นก็บ่อย
+
+   วิธี:  แถวที่กำลังคีย์เปลี่ยนจาก <tr> แนวนอน เป็นกล่องแนวตั้ง
+          ชื่อช่องซ้าย ค่าขวา เรียงลงมา เห็นครบทุกช่องในหน้าจอเดียว
+          กด "เสร็จ" แล้วยุบกลับเป็นแถวตาราง เพื่อกลับไปเห็นภาพรวมทุกแถว
+
+   ทำด้วย display:block บน tr/td ซึ่งถอดพฤติกรรมตารางออกทั้งหมด
+   ชื่อช่องมาจาก attribute data-lab ที่ฝังไว้ในทุก <td> ตอนวาดแถว
+   ████████████████████████████████████████████████████████████████████████████ */
+
+/* คอลัมน์ปุ่ม "เสร็จ" ไม่ใช้บนจอกว้าง และไม่ใช้ตอนแถวยังไม่กาง */
+table.mnr-lg th.rowdone,
+table.mnr-lg td.rowdone {
+    display: none;
+}
+
+@media (max-width: 1039px) {
+
+    /* ── แถวที่กางอยู่ ── */
+    table.mnr-lg tr.edit {
+        display: block;
+        /* ยึดติดขอบซ้ายของกรอบที่เลื่อนได้ ไม่ให้ฟอร์มหลุดออกไปนอกจอ
+           เวลาที่ตารางถูกเลื่อนไปทางขวาค้างไว้ */
+        position: sticky;
+        left: 0;
+        width: calc(100vw - 56px);
+        max-width: 560px;
+        margin: 10px 8px 14px;
+        padding: 6px 0 2px;
+        border: 2px solid var(--brand);
+        border-radius: 16px;
+        background: var(--surface);
+        box-shadow: 0 10px 28px rgba(15, 118, 110, .18);
+        z-index: 6;
+    }
+
+    table.mnr-lg tr.edit > td {
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr);
+        align-items: center;
+        gap: 10px;
+        width: auto;
+        padding: 6px 12px;
+        border: 0;
+        background: transparent;
+    }
+
+    /* ชื่อช่องหน้าแต่ละบรรทัด — มาจาก data-lab ของเซลล์ */
+    table.mnr-lg tr.edit > td::before {
+        content: attr(data-lab);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .3px;
+        color: var(--text-faint);
+        text-transform: uppercase;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* เลขแถวกลายเป็นหัวฟอร์ม กดซ้ำเพื่อยุบได้ */
+    table.mnr-lg tr.edit > td.rn {
+        position: static;
+        grid-template-columns: 1fr;
+        padding: 10px 12px 6px;
+        box-shadow: none;
+    }
+
+    table.mnr-lg tr.edit > td.rn::before {
+        content: "กำลังคีย์รายการนี้ — กด “เสร็จ” เมื่อครบ";
+        text-transform: none;
+        letter-spacing: 0;
+        font-size: 12.5px;
+        color: var(--brand);
+    }
+
+    table.mnr-lg tr.edit > td.rn .n {
+        display: none;
+    }
+
+    /* ช่องกรอกเต็มความกว้างที่เหลือ และสูงพอให้นิ้วโป้งกดไม่พลาด */
+    table.mnr-lg tr.edit .mnr-in,
+    table.mnr-lg tr.edit .mnr-sel {
+        width: 100%;
+        height: 46px;
+        min-height: 46px;
+        font-size: 16px;     /* 16px กันไม่ให้ iOS ซูมเข้าอัตโนมัติตอนโฟกัส */
+    }
+
+    /* ชื่อชิ้นส่วนเต็ม ๆ ใต้ช่องเลือก — ตอนกางมีที่ให้แสดงแล้ว */
+    table.mnr-lg tr.edit .cellsub {
+        grid-column: 2;
+        font-size: 12px;
+        margin-top: 2px;
+    }
+
+    table.mnr-lg tr.edit .ro {
+        justify-self: start;
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    /* ปุ่มเสร็จ — เต็มความกว้าง อยู่ล่างสุดของฟอร์ม */
+    table.mnr-lg tr.edit > td.rowdone {
+        display: block;
+        padding: 12px;
+        border-top: 1px solid var(--line-soft);
+        margin-top: 6px;
+    }
+
+    table.mnr-lg tr.edit > td.rowdone::before {
+        content: none;
+    }
+
+    table.mnr-lg tr.edit > td.rowdone .mnr-btn {
+        width: 100%;
+        height: 48px;
+        font-size: 16px;
+    }
+
+    /* แถวอื่นที่ไม่ได้กาง บอกให้รู้ว่าแตะเลขแถวแล้วกางได้ */
+    table.mnr-lg tr:not(.edit) td.rn {
+        cursor: pointer;
+    }
+
+    table.mnr-lg tr:not(.edit) td.rn .n {
+        box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+}
+
+/* จอเล็กมาก ย่อป้ายชื่อช่องลงเพื่อให้ช่องกรอกกว้างขึ้น */
+@media (max-width: 420px) {
+    table.mnr-lg tr.edit > td {
+        grid-template-columns: 86px minmax(0, 1fr);
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    table.mnr-lg tr.edit {
+        width: calc(100vw - 40px);
+        margin-left: 6px;
+        margin-right: 6px;
+    }
+}
+
+/* ============================ ระยะห่างระหว่างการ์ด ============================
+   เดิม 16px ซึ่งเหมาะกับหน้าที่มีการ์ดไม่กี่ใบ แต่หน้านี้มี 4 ใบเรียงกัน
+   และการ์ด EOR Info. หุบอยู่เป็นแถบเตี้ย ๆ ช่องไฟเท่าเดิมจึงดูโหว่
+   บีบลงเหลือ 10px ยังแยกการ์ดออกจากกันได้ด้วยเงากับขอบมน
+   ==================================================================== */
+
+.mnr-shell > .mnr-card {
+    margin-bottom: 10px;
+}
+
+/* การ์ดที่หุบอยู่เตี้ยเป็นพิเศษ ให้ชิดใบถัดไปอีกนิด */
+.mnr-card.collapsible:not(.open) {
+    margin-bottom: 8px;
+}
+
+/* หัวการ์ดก็บีบลงด้วย — ความสูงส่วนใหญ่ของแถบที่หุบมาจากตรงนี้ */
+.mnr-card > header {
+    padding-top: 11px;
+    padding-bottom: 11px;
+}
+
+@media (max-width: 599px) {
+    .mnr-shell > .mnr-card { margin-bottom: 8px; }
+    .mnr-card.collapsible:not(.open) { margin-bottom: 6px; }
+}
+
+/* ป้ายสถานะ "ร่าง" — ใช้สีเดียวกับ hold เพราะความหมายใกล้กัน
+   คือยังไม่เข้ากระบวนการส่ง ต่างกันแค่เหตุผล (ร่าง = คีย์ไม่เสร็จ) */
+.mnr-tag.draft {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   แถบสรุป + ปุ่มบันทึก — อยู่ท้ายหน้า ไม่ลอยทับเนื้อหา
+   ────────────────────────────────────────────────────────────────────────────
+   เดิมเป็น position:fixed ลอยค้างอยู่เหนือทุกอย่าง ซึ่งอันตรายบนมือถือ:
+   ตอนเลื่อนคีย์รายการซ่อม ปุ่ม "บันทึก" ลอยทับพื้นที่ที่นิ้วกำลังแตะอยู่พอดี
+   กดพลาดทีคือบันทึกใบที่ยังคีย์ไม่เสร็จ
+
+   ย้ายมาอยู่ท้ายหน้าตามลำดับการอ่านจริง — คีย์เสร็จแล้วเลื่อนลงมาจึงเจอปุ่ม
+   ████████████████████████████████████████████████████████████████████████████ */
+
+.mnr-foot {
+    position: static;
+    z-index: auto;
+    margin: 14px 0 18px;
+    border-radius: var(--r-app);
+    border: 1px solid var(--line-soft);
+    box-shadow: var(--elev-2);
+    backdrop-filter: none;
+    background: var(--surface);
+    padding: 14px;
+}
+
+/* ไม่ลอยแล้ว จึงไม่ต้องเว้นที่ท้ายหน้าเผื่อมันอีก */
+body.mnr-has-foot .mnr-shell,
+body.mnr-has-tabbar.mnr-has-foot .mnr-shell {
+    padding-bottom: 24px;
+}
+
+body.mnr-has-tabbar .mnr-foot {
+    bottom: auto;
+}
+
+/* ยอดอยู่แถวบนชิดขวา ปุ่มอยู่แถวล่างเต็มความกว้าง
+   ปุ่มที่เรียงอยู่แถวเดียวกับตัวเลขทำให้ปุ่มแคบและเบียดกันจนกดผิดง่าย */
+.mnr-foot .row {
+    display: block;
+    padding: 0;
+}
+
+.mnr-foot .tot {
+    text-align: right;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed var(--line-soft);
+}
+
+.mnr-foot .tot .val {
+    font-size: 30px;
+}
+
+.mnr-foot .tot .brk {
+    white-space: normal;
+}
+
+/* แถวปุ่ม — แบ่งความกว้างเท่า ๆ กัน นิ้วโป้งกดไม่พลาด */
+.mnr-foot .row > .mnr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.mnr-foot .row {
+    --btn-gap: 10px;
+}
+
+.mnr-foot .row > .mnr-btn {
+    width: calc((100% - var(--btn-gap) * 2) / 3);
+    margin-right: var(--btn-gap);
+    min-height: 52px;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.mnr-foot .row > .mnr-btn:last-child {
+    margin-right: 0;
+}
+
+/* ปุ่มบันทึกร่างถูกซ่อนในบางสถานะ — ที่เหลือต้องขยายเต็มเอง ไม่ให้เหลือช่องโหว่ */
+.mnr-foot .row > .mnr-btn.mnr-hide {
+    display: none;
+}
+
+.mnr-foot .row:has(> .mnr-btn.mnr-hide) > .mnr-btn:not(.mnr-hide) {
+    width: calc((100% - var(--btn-gap)) / 2);
+}
+
+@media (max-width: 480px) {
+    /* จอแคบ ปุ่มเรียงลงมาเต็มความกว้างทีละปุ่ม อ่านง่ายและกดไม่พลาด */
+    .mnr-foot .row > .mnr-btn,
+    .mnr-foot .row:has(> .mnr-btn.mnr-hide) > .mnr-btn:not(.mnr-hide) {
+        width: 100%;
+        margin: 0 0 10px;
+    }
+
+    .mnr-foot .row > .mnr-btn:last-child {
+        margin-bottom: 0;
+    }
+
+    .mnr-foot .tot .val {
+        font-size: 26px;
+    }
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   แก้ฟอร์มคีย์ทีละแถวบนมือถือ — ล้นขอบ และตัวหนังสือเล็กเกินไป
+   ────────────────────────────────────────────────────────────────────────────
+   อาการเดิม
+     · ฟอร์มกว้างเกินจอ ช่องกรอกถูกตัดหายไปทางขวา
+       เพราะตั้งความกว้างเป็น calc(100vw - 56px) ซึ่งไม่ได้คิดเผื่อ padding
+       ของกรอบตาราง และ 100vw รวมความกว้างของแถบเลื่อนด้วย
+     · ป้ายชื่อช่องถูกตัดเหลือ "COMPONE…" เพราะคอลัมน์ป้ายกว้างตายตัว 104px
+     · ตัวหนังสือ 12px บนป้าย และ 16px ในช่องกรอก เล็กเกินไปสำหรับอ่านกลางแดด
+
+   วิธีแก้
+     · ความกว้างอิง 100% ของกรอบที่เลื่อนได้ ไม่ใช่ 100vw
+     · ป้ายชื่อช่องย้ายไปอยู่ "บรรทัดบน" ของช่องกรอก แทนที่จะอยู่ซ้ายแบบ 2 คอลัมน์
+       ได้ความกว้างเต็มทั้งป้ายและช่องกรอก ไม่มีอะไรถูกตัดอีก
+     · ขยายตัวอักษร ป้าย 13px ช่องกรอก 17px และเพิ่มน้ำหนักเส้น
+   ████████████████████████████████████████████████████████████████████████████ */
+
+@media (max-width: 1039px) {
+
+    table.mnr-lg tr.edit {
+        /* อิงกรอบที่เลื่อนได้ ไม่ใช่ความกว้างจอ — 100vw รวมแถบเลื่อนเข้าไปด้วย
+           จึงล้นออกไปเสมอเมื่อมีแถบเลื่อน */
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        margin: 10px 10px 14px;
+        /* ยึดซ้ายของกรอบ และกว้างเท่าที่กรอบมองเห็น ไม่ใช่เท่าความกว้างตาราง */
+        position: sticky;
+        left: 0;
+        box-sizing: border-box;
+    }
+
+    /* ป้ายชื่อช่องขึ้นบรรทัดบน ช่องกรอกอยู่บรรทัดล่าง — เลิกใช้ 2 คอลัมน์
+       ป้ายยาวอย่าง COMPONENT / MATERIAL จึงแสดงเต็มคำ ไม่โดนตัด */
+    table.mnr-lg tr.edit > td {
+        display: block;
+        padding: 8px 14px;
+    }
+
+    table.mnr-lg tr.edit > td::before {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: .4px;
+        color: var(--text-dim);
+        white-space: normal;
+        overflow: visible;
+    }
+
+    table.mnr-lg tr.edit .mnr-in,
+    table.mnr-lg tr.edit .mnr-sel {
+        width: 100%;
+        box-sizing: border-box;
+        height: 50px;
+        min-height: 50px;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    /* ค่าในช่องรหัสตำแหน่ง — ตัวใหญ่ชัด เป็นช่องที่คีย์บ่อยที่สุด */
+    table.mnr-lg tr.edit .loc4row {
+        font-size: 20px;
+        letter-spacing: 2px;
+        text-align: center;
+    }
+
+    table.mnr-lg tr.edit .cellsub {
+        display: block;
+        margin-top: 5px;
+        font-size: 13px;
+        color: var(--text-dim);
+        white-space: normal;
+    }
+
+    table.mnr-lg tr.edit .ro {
+        display: block;
+        font-size: 19px;
+        font-weight: 800;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--bg);
+    }
+
+    /* หัวฟอร์ม */
+    table.mnr-lg tr.edit > td.rn::before {
+        font-size: 13.5px;
+        font-weight: 800;
+    }
+
+    /* ปุ่มกล้อง/ลบ ในฟอร์มขยายให้กดง่าย */
+    table.mnr-lg tr.edit .rowbtn {
+        width: 50px;
+        height: 50px;
+    }
+
+    table.mnr-lg tr.edit .rowbtn .ic {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+/* จอเล็กมาก — ไม่ต้องบีบป้ายอีกแล้วเพราะป้ายอยู่คนละบรรทัดกับช่องกรอก
+   ยกเลิกกฎเดิมที่บีบคอลัมน์ป้ายไว้ */
+@media (max-width: 420px) {
+    table.mnr-lg tr.edit > td {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    table.mnr-lg tr.edit {
+        margin-left: 8px;
+        margin-right: 8px;
+    }
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   โหมดกางแถว — ฟอร์มกินเต็มความกว้างจอ
+   ────────────────────────────────────────────────────────────────────────────
+   ทำไมของเดิมแคบ
+     ตารางถูกบังคับ min-width 1180px เพื่อให้ 16 คอลัมน์เรียงได้ครบ
+     พอ <tr> เปลี่ยนเป็น display:block ข้างในตารางที่กว้าง 1180px
+     ความกว้างของมันจึงอิงคอลัมน์แรก (ช่อง #) ซึ่งกว้างไม่กี่สิบพิกเซล
+     ใส่ width เป็น % หรือ vw ก็ไม่ช่วย เพราะตัวตั้งคือตารางที่กว้างเกินจอ
+
+   วิธีแก้
+     ตอนกางแถว ปลดตารางออกจากโหมดตารางทั้งก้อน (display:block, min-width:0)
+     ซ่อนหัวตารางและแถวอื่นไว้ชั่วคราว เหลือเฉพาะฟอร์มที่กำลังคีย์
+     ได้ความกว้างเต็มจอ และตัดสิ่งรบกวนออกหมดในคราวเดียว
+     กด "เสร็จ" แล้วตารางกลับมาเหมือนเดิมทันที
+   ████████████████████████████████████████████████████████████████████████████ */
+
+@media (max-width: 1039px) {
+
+    table.mnr-lg.editing {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        table-layout: auto;
+    }
+
+    table.mnr-lg.editing thead {
+        display: none;
+    }
+
+    table.mnr-lg.editing tbody {
+        display: block;
+        width: 100%;
+    }
+
+    /* แถวอื่นซ่อนไว้ก่อน — คีย์ทีละแถวอยู่แล้ว การเห็นแถวอื่นครึ่ง ๆ กลาง ๆ
+       ไม่ได้ช่วยอะไร มีแต่ทำให้จอรก */
+    table.mnr-lg.editing tbody tr:not(.edit) {
+        display: none;
+    }
+
+    table.mnr-lg.editing tr.edit {
+        display: block;
+        position: static;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        border-radius: 14px;
+    }
+
+    /* ไม่มีอะไรให้เลื่อนซ้ายขวาแล้วตอนกาง และไม่ต้องมีกรอบซ้อนกรอบ
+       ใส่คลาสจาก JS ตรง ๆ ไม่พึ่ง :has() อย่างเดียว เผื่อเบราว์เซอร์ที่ไม่รองรับ */
+    .mnr-lg-wrap.editing-wrap {
+        overflow-x: hidden;
+        border: 0;
+        background: transparent;
+        border-radius: 0;
+    }
+
+    #cardLines:has(table.mnr-lg.editing) .mnr-lg-wrap {
+        overflow-x: hidden;
+        border: 0;
+        background: transparent;
+    }
+
+    /* หัวฟอร์มเต็มความกว้าง อ่านจบในบรรทัดเดียว ไม่ตัดเป็น 3 บรรทัดแบบเดิม */
+    table.mnr-lg.editing tr.edit > td.rn {
+        background: var(--brand-soft);
+        border-radius: 12px 12px 0 0;
+        padding: 12px 14px;
+        margin-bottom: 4px;
+    }
+
+    table.mnr-lg.editing tr.edit > td.rn::before {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 14px;
+    }
+}
+
+/* ============================ ปุ่มล้างข้อมูล ============================
+   สีเหลือง — เป็นปุ่มที่ "ทำให้ของหาย" จึงต้องแยกออกจากปุ่มบันทึกให้ชัด
+   แต่ยังไม่ใช่สีแดงซึ่งควรสงวนไว้กับการลบที่กู้ไม่ได้จริง ๆ
+   ==================================================================== */
+
+#btnReset {
+    background: #fde68a;
+    border-color: #f6c343;
+    color: #7c4a03;
+    font-weight: 800;
+}
+
+#btnReset:hover {
+    background: #fcd34d;
+    border-color: #e0a800;
+    color: #6b3f02;
+}
+
+#btnReset:active {
+    background: #f6c343;
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   ฟอร์มกางแถว — จับคู่ช่องที่สั้นให้อยู่แถวเดียวกัน
+   ────────────────────────────────────────────────────────────────────────────
+   เรียงลงมาทีละช่องทำให้ฟอร์มยาว 16 บรรทัด ต้องเลื่อนหลายรอบกว่าจะถึงปุ่มเสร็จ
+   ช่องที่ค่าสั้น (ตัวเลข / รหัส 2-3 ตัว) จับคู่กันได้สบาย ๆ เหลือ 10 บรรทัด
+
+   ช่องที่ยังกินเต็มแถว เพราะค่ายาวหรือเป็นรายการให้เลือกที่มีชื่อยาว:
+     Location (รหัส 4 ตัวแต่เป็นช่องสำคัญที่สุด) · Part · Component · Picture
+   ████████████████████████████████████████████████████████████████████████████ */
+
+@media (max-width: 1039px) {
+
+    table.mnr-lg.editing tr.edit {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 10px;
+        align-items: start;
+        padding: 0 0 4px;
+    }
+
+    /* ช่องที่ต้องกินเต็มแถว */
+    table.mnr-lg.editing tr.edit > td.rn,
+    table.mnr-lg.editing tr.edit > td[data-lab="Location"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Part"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Component"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Picture"],
+    table.mnr-lg.editing tr.edit > td.rowdone {
+        grid-column: 1 / -1;
+    }
+
+    /* กล่องฟอร์มเป็นเส้นปะ — บอกว่า "กำลังแก้อยู่ ยังไม่ลงตัว"
+       ต่างจากกล่องเส้นทึบที่หมายถึงของที่บันทึกแล้ว */
+    table.mnr-lg.editing tr.edit {
+        border: 2px dashed var(--brand);
+        background: var(--surface);
+    }
+
+    /* ช่องกรอกในฟอร์มก็เป็นเส้นปะจาง ๆ ให้เข้าชุดกัน
+       แต่ช่องที่กำลังโฟกัสเปลี่ยนเป็นเส้นทึบ เพื่อให้รู้ว่าตอนนี้พิมพ์อยู่ตรงไหน */
+    table.mnr-lg.editing tr.edit .mnr-in,
+    table.mnr-lg.editing tr.edit .mnr-sel {
+        border-style: dashed;
+        border-width: 1.5px;
+    }
+
+    table.mnr-lg.editing tr.edit .mnr-in:focus,
+    table.mnr-lg.editing tr.edit .mnr-sel:focus {
+        border-style: solid;
+        border-width: 2px;
+    }
+
+    /* คู่ที่อยู่แถวเดียวกันเว้นระยะบน-ล่างให้เท่ากัน ไม่งั้นดูเหลื่อม */
+    table.mnr-lg.editing tr.edit > td {
+        padding: 7px 12px;
+    }
+
+    table.mnr-lg.editing tr.edit > td.rn {
+        padding: 12px 14px;
+        margin-bottom: 0;
+    }
+}
+
+/* จอแคบมากจริง ๆ กลับไปเรียงทีละช่อง ไม่งั้นช่องแคบจนพิมพ์ไม่ถนัด */
+@media (max-width: 359px) {
+    table.mnr-lg.editing tr.edit {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   มือถือ — จัดปุ่มให้อยู่แถวเดียว
+   ████████████████████████████████████████████████████████████████████████████ */
+
+@media (max-width: 599px) {
+
+    /* ── แถวเลขตู้ ──
+       ช่องเลขตู้อยู่บรรทัดบนเต็มความกว้าง (ต้องเห็นครบ 11 ตัว)
+       ปุ่มสามตัวเรียงแถวเดียวกันด้านล่าง */
+    .mnr-conrow {
+        gap: 8px;
+    }
+
+    .mnr-conrow .mnr-in.con {
+        flex: 1 0 100%;
+    }
+
+    .mnr-conrow .mnr-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0 10px;
+        font-size: 15px;
+    }
+
+    /* ปุ่มกล้องเหลือแค่ไอคอน — ข้อความ "รูปตู้" กินที่จนปุ่มอื่นแคบ
+       และไอคอนกล้องสื่อความหมายได้ด้วยตัวเองอยู่แล้ว */
+    .mnr-conrow .mnr-shotone {
+        flex: 0 0 auto;
+        width: 56px;
+        padding: 0;
+        justify-content: center;
+        margin-left: 0;
+        position: relative;
+    }
+
+    .mnr-conrow .mnr-shotone .tx {
+        display: none;
+    }
+
+    /* ตัวนับย้ายไปเป็นป้ายเล็กมุมบนขวาของปุ่ม แทนที่จะกินที่ในแถว
+       ไม่มีรูปก็ไม่ต้องขึ้นป้าย */
+    .mnr-conrow .mnr-shotone .cnt {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        min-width: 20px;
+        padding: 1px 5px;
+        border-radius: 999px;
+        background: #fff;
+        color: #c2006b;
+        font-size: 11px;
+        font-weight: 800;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+    }
+
+    .mnr-conrow .mnr-shotone.done .cnt {
+        color: #0b7f58;
+    }
+}
+
+/* ── แถบปุ่มท้ายหน้า ──
+   เดิมจอแคบกว่า 480px เรียงปุ่มลงมาทีละปุ่ม ซึ่งกินความสูงไป 3 เท่า
+   และต้องเลื่อนเพื่อหาปุ่มบันทึก  ปุ่มสั้นพอที่จะอยู่แถวเดียวกันได้ */
+@media (max-width: 480px) {
+    .mnr-foot .row > .mnr-btn,
+    .mnr-foot .row:has(> .mnr-btn.mnr-hide) > .mnr-btn:not(.mnr-hide) {
+        width: calc((100% - var(--btn-gap) * 2) / 3);
+        margin: 0 var(--btn-gap) 0 0;
+        padding: 0 6px;
+        font-size: 14px;
+    }
+
+    .mnr-foot .row:has(> .mnr-btn.mnr-hide) > .mnr-btn:not(.mnr-hide) {
+        width: calc((100% - var(--btn-gap)) / 2);
+    }
+
+    .mnr-foot .row > .mnr-btn:last-child {
+        margin-right: 0;
+    }
+}
+
+/* คำเตือนเรื่องค่าของ — ซ่อนไว้ก่อนตามที่สั่ง
+   ตรรกะยังทำงานอยู่ ถอด display:none ออกเมื่อต้องการใช้อีกครั้ง */
+#matWarn {
+    display: none !important;
+}
+
+/* ปุ่มกล้อง/ลบ ในฟอร์มกางแถว ชิดขวา
+   ให้ตรงแนวกับค่าตัวเลขช่องอื่น ๆ ที่ชิดขวาอยู่แล้ว (Repeat/Length/Hour/Material)
+   ตาจะได้กวาดลงมาเป็นเส้นเดียว ไม่สะดุดที่แถวสุดท้าย */
+@media (max-width: 1039px) {
+    table.mnr-lg.editing tr.edit > td[data-lab="Picture"] > div {
+        justify-content: flex-end;
+        gap: 10px;
+    }
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   ฟอร์มกางแถว — เทสีพื้นช่องกรอกให้เห็นตั้งแต่แรก
+   ────────────────────────────────────────────────────────────────────────────
+   ของเดิมช่องกรอกพื้นเกือบขาวบนการ์ดขาว ต้องเอานิ้วไปแตะหรือเอาเมาส์ไปชี้
+   ถึงจะรู้ว่าตรงไหนกรอกได้ ซึ่งบนมือถือแย่เป็นพิเศษเพราะไม่มี hover
+   คนคีย์จึงต้องเดาว่าช่องอยู่ตรงไหน แล้วแตะพลาดไปโดนที่ว่างบ่อย
+
+   เทพื้นเทาอ่อนให้ทุกช่องตั้งแต่แรก — เห็นขอบเขตของช่องทันทีโดยไม่ต้องแตะ
+   ช่องที่กำลังพิมพ์เปลี่ยนเป็นพื้นขาว + ขอบทึบเขียว จึงเด่นออกมาจากช่องอื่น
+   (กลับด้านกันพอดี: ปกติ=เทา กำลังใช้=ขาว ทำให้แยกออกแม้มองผ่าน ๆ)
+   ████████████████████████████████████████████████████████████████████████████ */
+
+@media (max-width: 1039px) {
+
+    table.mnr-lg.editing tr.edit .mnr-in,
+    table.mnr-lg.editing tr.edit .mnr-sel {
+        background: #eef2f7;
+        border-color: #b8c4d4;
+        color: var(--text);
+    }
+
+    /* ช่องที่กำลังพิมพ์ — ขาวสว่างตัดกับช่องอื่น พร้อมเงาเขียวจาง ๆ */
+    table.mnr-lg.editing tr.edit .mnr-in:focus,
+    table.mnr-lg.editing tr.edit .mnr-sel:focus {
+        background: #fff;
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+
+    /* ช่องที่ยังว่างและเป็นช่องบังคับ ย้ำด้วยพื้นเหลืองอ่อน
+       บอกว่า "ยังขาดอันนี้" โดยไม่ต้องรอกดบันทึกแล้วค่อยมาไล่หา */
+    table.mnr-lg.editing tr.edit .mnr-sel:required:invalid,
+    table.mnr-lg.editing tr.edit .mnr-in.bad {
+        background: #fff7e0;
+        border-color: #e0a800;
+    }
+
+    /* ช่องอ่านอย่างเดียว (Labour) ต้องดูไม่เหมือนช่องกรอก
+       ไม่งั้นคนจะพยายามแตะแล้วงงว่าพิมพ์ไม่ได้ */
+    table.mnr-lg.editing tr.edit .ro {
+        background: var(--brand-soft);
+        color: var(--brand);
+        border: 1.5px solid transparent;
+    }
+
+    /* รหัสตำแหน่ง — ช่องสำคัญที่สุดของแถว ให้เด่นกว่าช่องอื่นหนึ่งระดับ */
+    table.mnr-lg.editing tr.edit .loc4row {
+        background: #e8f0fb;
+        border-color: #8fa9c9;
+    }
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   ฟอร์มกางแถว — ผังคอลัมน์ 6 ช่อง และบีบขอบให้ช่องกรอกกว้างขึ้น
+   ────────────────────────────────────────────────────────────────────────────
+   ใช้กริด 6 คอลัมน์แทน 2 เพื่อให้ผสมได้ทั้งแถวละ 2 และแถวละ 3
+     แถวละ 3 (span 2)  Repeat · Length · Width     ← ตามผังของ SeaOnline
+                       Hour · Labour · Material
+     แถวละ 2 (span 3)  Damage · Repair
+                       Type · Account
+     เต็มแถว  (span 6) Location · Part · Component · Picture
+
+   และลด padding ซ้ายขวาของเซลล์จาก 12px เหลือ 8px
+   ช่องกรอกจึงกว้างขึ้นข้างละ 4px ซึ่งบนจอ 360px ถือว่าเห็นผลชัด
+   ████████████████████████████████████████████████████████████████████████████ */
+
+@media (max-width: 1039px) {
+
+    table.mnr-lg.editing tr.edit {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 0 8px;
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+
+    table.mnr-lg.editing tr.edit > td {
+        padding: 7px 8px;
+    }
+
+    /* เต็มแถว */
+    table.mnr-lg.editing tr.edit > td.rn,
+    table.mnr-lg.editing tr.edit > td[data-lab="Location"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Part"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Component"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Picture"],
+    table.mnr-lg.editing tr.edit > td.rowdone {
+        grid-column: span 6;
+    }
+
+    /* แถวละ 2 */
+    table.mnr-lg.editing tr.edit > td[data-lab="Damage"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Repair"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Type"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Account"] {
+        grid-column: span 3;
+    }
+
+    /* แถวละ 3 — ช่องตัวเลขสั้น ค่าไม่เกิน 4-5 หลัก อยู่สามช่องได้สบาย */
+    table.mnr-lg.editing tr.edit > td[data-lab="Repeat"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Length"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Width"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Hour"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Labour"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Material"] {
+        grid-column: span 2;
+    }
+
+    /* ช่องแคบลงแล้ว ป้ายกับตัวเลขต้องย่อตามไม่ให้ล้น */
+    table.mnr-lg.editing tr.edit > td[data-lab="Repeat"]::before,
+    table.mnr-lg.editing tr.edit > td[data-lab="Length"]::before,
+    table.mnr-lg.editing tr.edit > td[data-lab="Width"]::before,
+    table.mnr-lg.editing tr.edit > td[data-lab="Hour"]::before,
+    table.mnr-lg.editing tr.edit > td[data-lab="Labour"]::before,
+    table.mnr-lg.editing tr.edit > td[data-lab="Material"]::before {
+        font-size: 11.5px;
+        letter-spacing: .2px;
+    }
+
+    table.mnr-lg.editing tr.edit > td[data-lab="Repeat"] .mnr-in,
+    table.mnr-lg.editing tr.edit > td[data-lab="Length"] .mnr-in,
+    table.mnr-lg.editing tr.edit > td[data-lab="Width"] .mnr-in,
+    table.mnr-lg.editing tr.edit > td[data-lab="Hour"] .mnr-in,
+    table.mnr-lg.editing tr.edit > td[data-lab="Material"] .mnr-in,
+    table.mnr-lg.editing tr.edit > td[data-lab="Labour"] .ro {
+        padding-left: 8px;
+        padding-right: 8px;
+        font-size: 16px;
+    }
+}
+
+/* จอแคบมาก — สามช่องต่อแถวจะแคบเกินไป ถอยเป็นสองช่อง */
+@media (max-width: 359px) {
+    table.mnr-lg.editing tr.edit {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    table.mnr-lg.editing tr.edit > td.rn,
+    table.mnr-lg.editing tr.edit > td[data-lab="Location"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Part"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Component"],
+    table.mnr-lg.editing tr.edit > td[data-lab="Picture"],
+    table.mnr-lg.editing tr.edit > td.rowdone {
+        grid-column: span 2;
+    }
+
+    table.mnr-lg.editing tr.edit > td[data-lab] {
+        grid-column: span 1;
+    }
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   แถวเลขตู้บนมือถือ — ให้ปุ่มกล้องเห็นครบ ไม่โดนตัดที่ขอบขวา
+   ────────────────────────────────────────────────────────────────────────────
+   ที่ล้นเพราะสามอย่างรวมกัน
+     1. ปุ่มค้นหาใช้ขนาด lg (สูง 52 ตัวอักษร 17) กินที่เกินจำเป็น
+     2. รูปย่อที่แปะกลับเข้าปุ่มกล้องหลังถ่าย ทำให้ปุ่มกว้างขึ้นอีก 40px
+        ทั้งที่โหมดนี้ตั้งใจให้เหลือแค่ไอคอน
+     3. การ์ดมี padding ข้างละ 14px บีบพื้นที่ใช้งานลงอีก 28px
+
+   แก้ทั้งสามจุด แล้วล็อกปุ่มกล้องไว้ไม่ให้ถูกบีบ (flex-shrink: 0)
+   ส่วนปุ่มค้นหายืดหดได้ จะได้เป็นตัวรับภาระความกว้างที่เหลือแทน
+   ████████████████████████████████████████████████████████████████████████████ */
+
+@media (max-width: 599px) {
+
+    /* การ์ดเลขตู้ชิดขอบขึ้น ได้พื้นที่คืนมา 16px */
+    #cardCon > .body,
+    .mnr-card:first-of-type > .body {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .mnr-conrow {
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+
+    /* ปุ่มค้นหา — เล็กลงจากขนาด lg และยอมถูกบีบก่อนเพื่อน */
+    .mnr-conrow #btnFind {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 46px;
+        min-height: 46px;
+        padding: 0 10px;
+        font-size: 15px;
+    }
+
+    .mnr-conrow #btnClear {
+        flex: 0 1 auto;
+        min-width: 0;
+        height: 46px;
+        min-height: 46px;
+        padding: 0 12px;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    /* ปุ่มกล้อง — ขนาดตายตัว ห้ามถูกบีบ ไม่งั้นไอคอนโดนตัด */
+    .mnr-conrow .mnr-shotone {
+        flex: 0 0 52px;
+        width: 52px;
+        height: 46px;
+        padding: 0;
+        border-radius: 13px;
+    }
+
+    /* รูปย่อไม่ต้องแสดงในโหมดไอคอน — ตัวนับมุมบนบอกจำนวนอยู่แล้ว
+       ถ้าปล่อยไว้ปุ่มจะกว้างขึ้นจนดันตัวเองตกขอบ */
+    .mnr-conrow .mnr-shotone img {
+        display: none;
+    }
+}
+
+/* จอแคบมาก — ปุ่มล้างฟอร์มย่อเหลือข้อความสั้น พื้นที่ไปให้ปุ่มค้นหา */
+@media (max-width: 380px) {
+    .mnr-conrow #btnFind { font-size: 14px; padding: 0 8px; }
+    .mnr-conrow #btnClear { font-size: 14px; padding: 0 9px; }
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   แถบปุ่มท้ายหน้า — จัดด้วย flex แทนการคำนวณความกว้างเอง
+   ────────────────────────────────────────────────────────────────────────────
+   ของเดิมตั้งความกว้างเป็น calc((100% - gap*2)/3) แล้วเว้นระยะด้วย margin-right
+   ซึ่งพังง่ายมาก: พอปุ่มใดปุ่มหนึ่งถูกซ่อน หรือความกว้างการ์ดเปลี่ยน
+   ผลรวมจะเกิน 100% แล้วปุ่มตกบรรทัดเรียงซ้อนกันโดยไม่มีช่องไฟ (ตามภาพที่แจ้งมา)
+
+   flex + gap ไม่ต้องคำนวณอะไรเลย ปุ่มแบ่งที่กันเองตามจำนวนที่เหลืออยู่จริง
+   ซ่อนปุ่มไหนไปที่เหลือก็ขยายเต็มเองอัตโนมัติ
+   ████████████████████████████████████████████████████████████████████████████ */
+
+.mnr-foot .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: stretch;
+}
+
+/* ยอดรวมกินเต็มบรรทัดบน ปุ่มจึงตกมาอยู่บรรทัดล่างเสมอ */
+.mnr-foot .tot {
+    flex: 1 0 100%;
+}
+
+.mnr-foot .row > .mnr-btn {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 15.5px;
+    white-space: nowrap;
+}
+
+.mnr-foot .row > .mnr-btn svg {
+    flex: 0 0 auto;
+}
+
+.mnr-foot .row > .mnr-btn.mnr-hide {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .mnr-foot .row {
+        gap: 8px;
+    }
+
+    .mnr-foot .row > .mnr-btn {
+        font-size: 14.5px;
+        padding: 0 8px;
+        gap: 5px;
+    }
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   แถวเลขตู้ — ปุ่มขนาดเท่ากัน และกล้องเห็นครบเสมอ
+   ────────────────────────────────────────────────────────────────────────────
+   เดิมปุ่มค้นหาตั้ง flex: 1 1 auto ส่วนล้างฟอร์มเป็น 0 1 auto
+   ปุ่มค้นหาจึงกินที่ว่างทั้งหมดไว้คนเดียว กว้างกว่าอีกปุ่มสองเท่า
+   พอปุ่มกล้องโผล่มา ที่ว่างหมดพอดี กล้องเลยถูกเบียดตกขอบ
+
+   ตั้งทั้งคู่เป็น flex: 1 1 0 (ฐานเท่ากัน ยืดเท่ากัน) จึงกว้างเท่ากันเสมอ
+   และหดพร้อมกันเป็นสัดส่วนเมื่อปุ่มกล้องเข้ามาแย่งที่
+   ส่วนปุ่มกล้องตั้ง flex: 0 0 <ขนาด> = ไม่ยืดไม่หด เห็นครบแน่นอน
+   ████████████████████████████████████████████████████████████████████████████ */
+
+@media (max-width: 599px) {
+
+    .mnr-conrow {
+        gap: 8px;
+        align-items: stretch;
+    }
+
+    .mnr-conrow #btnFind,
+    .mnr-conrow #btnClear {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        height: 48px;
+        min-height: 48px;
+        padding: 0 10px;
+        font-size: 15px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .mnr-conrow .mnr-shotone {
+        flex: 0 0 54px;
+        width: 54px;
+        height: 48px;
+    }
+}
+
+/* ============================ ปุ่ม "เสร็จ" ============================
+   เขียวสว่างกว่าสีแบรนด์ (#0f766e ซึ่งเข้มจนดูเป็นปุ่มรอง)
+   ใช้ emerald #10b981 — สว่างพอให้รู้ว่าเป็นปุ่มจบงาน
+   แต่ยังเป็นเขียวอมน้ำเงินเหมือนชุดสีเดิม ไม่ใช่เขียวนีออนที่แสบตา
+   ==================================================================== */
+
+table.mnr-lg tr.edit > td.rowdone .mnr-btn,
+table.mnr-lg.editing tr.edit > td.rowdone .mnr-btn {
+    background: linear-gradient(135deg, #14c38e 0%, #10b981 55%, #0ea371 100%);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, .35);
+    font-weight: 800;
+}
+
+table.mnr-lg tr.edit > td.rowdone .mnr-btn:hover {
+    filter: brightness(1.05);
+}
+
+table.mnr-lg tr.edit > td.rowdone .mnr-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(16, 185, 129, .35);
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   ปุ่มกล้องโหมดไอคอน — แก้ที่แสดงไม่ครบ
+   ────────────────────────────────────────────────────────────────────────────
+   สองสาเหตุที่ทำให้ขาด
+     1. .mnr-shotone ตั้ง overflow:hidden ไว้ตั้งแต่ตอนที่ปุ่มยังมีรูปย่อข้างใน
+        ป้ายตัวนับที่วางเลยขอบปุ่มออกไป (top:-4 right:-4) จึงถูกตัดทิ้งครึ่งหนึ่ง
+     2. ปุ่มอยู่ชิดขอบขวาของการ์ดพอดี เงาและป้ายที่ล้นออกไปเลยถูกขอบการ์ดกินอีกชั้น
+
+   แก้โดยปล่อยให้ล้นได้ (overflow:visible) แล้วเว้นที่ด้านขวาให้ป้ายมีที่ยืน
+   ████████████████████████████████████████████████████████████████████████████ */
+
+@media (max-width: 599px) {
+
+    .mnr-conrow .mnr-shotone {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .mnr-conrow .mnr-shotone .ic {
+        margin: 0;
+    }
+
+    /* ⚠ ป้ายต้องอยู่ "ในขอบปุ่ม" ห้ามล้นออกไป
+       เพราะ .mnr-card ตั้ง overflow:hidden ไว้ (จำเป็น ไม่งั้นมุมมนของการ์ดจะไม่ตัดเนื้อหา)
+       อะไรที่ยื่นออกนอกปุ่มใกล้ขอบการ์ดจึงถูกตัดทิ้งเสมอ — นี่คือสาเหตุที่เห็นไม่ครบ
+       วางไว้มุมบนขวาด้านในแทน ได้ผลเหมือนกันและไม่มีอะไรถูกตัด */
+    .mnr-conrow .mnr-shotone .cnt {
+        top: 3px;
+        right: 3px;
+        min-width: 19px;
+        height: 19px;
+        line-height: 17px;
+        padding: 0 3px;
+        border: 1.5px solid rgba(255, 255, 255, .9);
+        background: #c2006b;
+        color: #fff;
+        font-size: 11px;
+        box-shadow: none;
+    }
+
+    /* ไอคอนขยับลงนิดหนึ่งให้สมดุลกับป้ายที่อยู่มุมบน */
+    .mnr-conrow .mnr-shotone .ic {
+        margin-top: 3px;
+    }
+
+    .mnr-conrow .mnr-shotone.done .cnt {
+        background: #0b7f58;
+        color: #fff;
+    }
+
+    /* การ์ดเลขตู้ต้องไม่ตัดสิ่งที่ล้นออกจากแถว */
+    #cardCon > .body,
+    .mnr-card:first-of-type > .body {
+        overflow: visible;
+    }
+}
+
+/* ช่อง Labour (อ่านอย่างเดียว) ต้องกว้างเท่าช่องกรอกข้าง ๆ
+   ของเดิมเป็น <span> ซึ่งกว้างแค่เท่าตัวเลขข้างใน ทำให้แถว Hour/Labour/Material
+   สูงเท่ากันแต่กล่องไม่เท่ากัน ดูเหมือนจัดวางพลาด
+   justify-self: start จากกฎเก่าก็ยิ่งบีบให้มันหดซ้าย จึงต้องล้างทิ้งตรงนี้ */
+@media (max-width: 1039px) {
+    table.mnr-lg.editing tr.edit > td[data-lab="Labour"] .ro {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        justify-self: stretch;
+        text-align: right;
+        height: 50px;
+        line-height: 50px;
+        padding: 0 8px;
+    }
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   ระยะห่างท้ายหน้า — แถบปุ่มกับแถบเมนูล่างชนกัน
+   ────────────────────────────────────────────────────────────────────────────
+   ตอนที่ย้ายแถบปุ่มจาก fixed มาเป็น static ผมตั้ง padding ท้ายหน้าเป็น 24px
+   โดยลืมว่าแถบเมนูล่าง (.mnr-tabbar) ยังเป็น fixed สูง 58px อยู่
+   เนื้อหาท้ายหน้าจึงมุดเข้าไปอยู่ใต้เมนู เหลือช่องไฟแค่ไม่กี่พิกเซล
+
+   ต้องเว้นให้เท่ากับความสูงเมนู + safe area ของเครื่อง + ช่องไฟที่อยากได้
+   ████████████████████████████████████████████████████████████████████████████ */
+
+body.mnr-has-tabbar .mnr-shell,
+body.mnr-has-tabbar.mnr-has-foot .mnr-shell {
+    padding-bottom: calc(58px + env(safe-area-inset-bottom) + 22px);
+}
+
+/* ไม่มีแถบเมนู (เปิดหน้าเดี่ยว) ก็เว้นแค่พอหายใจ */
+body.mnr-has-foot .mnr-shell {
+    padding-bottom: 24px;
+}
+
+body.mnr-has-tabbar .mnr-foot {
+    margin-bottom: 0;
+}
+
+/* ── แถบปุ่ม: ขอบซ้ายขวาเท่ากัน ช่องไฟระหว่างปุ่มเท่ากัน ──
+   เดิม .row มี padding ของตัวเองซ้อนกับ padding ของการ์ด ทำให้ซ้ายขวาไม่เท่า */
+.mnr-foot {
+    padding: 14px;
+}
+
+.mnr-foot .row {
+    padding: 0;
+    margin: 0;
+    gap: 10px;
+}
+
+.mnr-foot .tot {
+    padding-left: 2px;
+    padding-right: 2px;
+}
+
+@media (max-width: 480px) {
+    .mnr-foot {
+        padding: 12px;
+    }
+
+    .mnr-foot .row {
+        gap: 8px;
+    }
+}
+
+/* ============================ กิ่ง "มี EOR แล้ว" ============================
+   แตกออกมาใต้เลขตู้ในตารางผลการค้น แบบเดียวกับกิ่งของ tree node
+   สีส้มอำพัน — เป็นข้อมูลที่ต้องสะดุดตา (เสี่ยงคีย์ใบซ้ำ) แต่ไม่ใช่ความผิดพลาด
+   จึงไม่ใช้แดง และเข้มพอให้อ่านออกบนพื้นขาวกลางแดด
+   ==================================================================== */
+
+.eorbranch {
+    display: block;
+    position: relative;
+    margin-top: 5px;
+    padding-left: 16px;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: #b45309;
+    white-space: nowrap;
+}
+
+/* เส้นกิ่ง └ ลากจากเลขตู้ลงมาแล้วหักขวา */
+.eorbranch::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: -3px;
+    width: 8px;
+    height: 10px;
+    border-left: 1.5px solid #d9a441;
+    border-bottom: 1.5px solid #d9a441;
+    border-bottom-left-radius: 4px;
+}
+
+/* ทั้งแถวย้ำด้วยพื้นเหลืองจาง ๆ — เห็นตั้งแต่ยังไม่ทันอ่าน */
+.mnr-tb tr:has(.eorbranch) > td {
+    background: #fffbeb;
+}
+
+/* ============================ ปุ่ม Draft ============================
+   ม่วงอ่อน — แยกจาก Clear (เหลือง) และ Save (เขียวเข้ม) ได้ในพริบตา
+   ไม่ใช่สีที่สื่อว่าอันตรายหรือเสร็จสิ้น ตรงกับความหมายของ "เก็บไว้ก่อน"
+   ==================================================================== */
+
+#btnDraft {
+    background: #ede9fe;
+    border-color: #c4b5fd;
+    color: #5b21b6;
+    font-weight: 800;
+}
+
+#btnDraft:hover {
+    background: #ddd6fe;
+    border-color: #a78bfa;
+    color: #4c1d95;
+}
+
+#btnDraft:active {
+    background: #c4b5fd;
+}
+
+/* ============================ แถบปุ่มท้ายหน้า — ขอบซ้ายขวาเท่ากัน ============================
+   กฎใน @media 480px ตั้ง margin: 0 var(--btn-gap) 0 0 ให้ปุ่ม "ทุกปุ่ม"
+   ปุ่มสุดท้ายจึงมี margin-right ติดมาด้วย กลายเป็นช่องว่างส่วนเกินทางขวา
+   ขอบซ้ายกับขวาจึงไม่เท่ากัน  ระยะระหว่างปุ่มใช้ gap อย่างเดียวพอ
+   ==================================================================== */
+
+.mnr-foot .row > .mnr-btn,
+.mnr-foot .row:has(> .mnr-btn.mnr-hide) > .mnr-btn:not(.mnr-hide) {
+    margin: 0;
+}
+
+/* กิ่ง "มี EOR แล้ว" เป็นลิงก์ — ต้องดูกดได้ ไม่ใช่ข้อความเฉย ๆ */
+a.eorbranch {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1.5px;
+    cursor: pointer;
+}
+
+a.eorbranch:hover {
+    color: #92400e;
+    background: #fde68a;
+    border-radius: 6px;
+}
+
+a.eorbranch:active {
+    opacity: .75;
+}
+
+/* เป้าแตะบนมือถือต้องใหญ่พอ ข้อความ 12px อย่างเดียวนิ้วกดพลาดง่าย */
+@media (max-width: 1039px) {
+    a.eorbranch {
+        padding: 3px 6px 3px 16px;
+        margin-left: -6px;
+    }
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   แถบเมนูล่าง — ให้นิ่ง ไม่กระพริบตอนเลื่อนหน้า
+   ────────────────────────────────────────────────────────────────────────────
+   อาการ "เด้งพึบ ๆ" บน iOS Safari มาจากสองเรื่องรวมกัน
+
+   1. backdrop-filter: blur() — ทุกเฟรมที่เลื่อน เบราว์เซอร์ต้องเบลอพื้นหลัง
+      ที่เปลี่ยนไปใหม่ทั้งหมด บนมือถือทำไม่ทัน แถบจึงวาบขาว-ใสสลับกัน
+      เปลี่ยนเป็นพื้นทึบไปเลย เสียความสวยนิดเดียวแต่ได้ความนิ่งกลับมา
+
+   2. ยางยืดตอนเลื่อนสุดขอบ (rubber-band) ทั้งหน้าถูกดึงขึ้นลง
+      ของที่ position:fixed จะดูเหมือนขยับตาม  overscroll-behavior ปิดอาการนี้
+
+   เพิ่ม translateZ(0) ให้แถบอยู่คนละเลเยอร์กับเนื้อหา เวลาเลื่อนจึงไม่ต้องวาดใหม่
+   ████████████████████████████████████████████████████████████████████████████ */
+
+html,
+body {
+    overscroll-behavior-y: none;
+}
+
+.mnr-tabbar {
+    /* พื้นทึบ ไม่มี blur — ตัวการหลักของอาการกระพริบ */
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    /* ยกขึ้นเป็นเลเยอร์ของตัวเอง ไม่ต้องวาดใหม่ทุกครั้งที่เนื้อหาเลื่อน */
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* แถบสรุปยอดก็เคยมี blur เหมือนกัน แต่ตอนนี้ไม่ลอยแล้ว จึงไม่ต้องใช้
+   ปล่อยไว้มีแต่ทำให้การเลื่อนหนักขึ้นเปล่า ๆ */
+.mnr-foot {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   หน้า Monitor — บีบส่วนหัวให้เหลือที่ให้ข้อมูลจริงมากขึ้น
+   ────────────────────────────────────────────────────────────────────────────
+   เดิมตัวกรองช่วงวันที่กินความสูง 3 แถว และการ์ดตัวเลขอีกแถวใหญ่ ๆ
+   กว่าจะถึงตารางคิวค้างส่ง (ซึ่งเป็นเหตุผลที่คนเปิดหน้านี้) ต้องเลื่อนแล้ว
+   ████████████████████████████████████████████████████████████████████████████ */
+
+.mnr-filterbar > .body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    padding: 10px 12px;
+}
+
+.mnr-filterbar .fl {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-faint);
+    white-space: nowrap;
+}
+
+.mnr-filterbar .mnr-in[type="date"] {
+    width: auto;
+    min-width: 140px;
+    height: 40px;
+    min-height: 40px;
+    font-size: 14.5px;
+    padding: 0 8px;
+}
+
+/* ดันปุ่มช่วงสำเร็จรูปไปชิดขวาเมื่อมีที่พอ */
+.mnr-filterbar .sep {
+    flex: 1 1 auto;
+}
+
+.mnr-filterbar .mnr-btns {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    flex-wrap: wrap;
+}
+
+.mnr-filterbar .mnr-btn {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13.5px;
+}
+
+/* ── การ์ดตัวเลขสรุป ──
+   6 ใบเรียงเต็มแถวอยู่แล้ว แค่ย่อความสูงลง ตัวเลขยังอ่านเด่นเหมือนเดิม */
+.mnr-kpi {
+    padding: 9px 11px 10px;
+}
+
+.mnr-kpi .lbl {
+    font-size: 12px;
+}
+
+.mnr-kpi .val {
+    font-size: 23px;
+    line-height: 1.1;
+}
+
+.mnr-kpi .sub {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mnr-kpis {
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+/* มือถือ: 2 ใบต่อแถวเหมือนเดิมแต่เตี้ยลง · แท็บเล็ตขึ้นไป 3 ใบ · จอกว้าง 6 ใบ */
+@media (min-width: 1200px) {
+    .mnr-kpis {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+@media (max-width: 599px) {
+    .mnr-filterbar .mnr-in[type="date"] {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .mnr-filterbar .sep {
+        flex-basis: 100%;
+        height: 0;
+    }
+
+    .mnr-filterbar .mnr-btns {
+        width: 100%;
+    }
+
+    .mnr-filterbar .mnr-btn {
+        flex: 1 1 0;
+        padding: 0 6px;
+    }
+
+    .mnr-kpi .val {
+        font-size: 21px;
+    }
+}
+
+/* ████████████████████████████████████████████████████████████████████████████
+   หัวตาราง — อ่านง่ายขึ้น ดูเป็นระบบงานจริง
+   ────────────────────────────────────────────────────────────────────────────
+   ของเดิม UPPERCASE + หนา 800 + ตัวหนังสือสีเทา
+     · ตัวพิมพ์ใหญ่ล้วนอ่านช้ากว่าตัวพิมพ์ปกติ เพราะทุกตัวสูงเท่ากัน
+       ตาไม่มีรูปทรงของคำให้จับ ต้องไล่อ่านทีละตัว
+     · หนา 800 บวกตัวพิมพ์ใหญ่ ทำให้หัวตารางเด่นกว่าข้อมูลที่อยู่ข้างใต้
+       ซึ่งกลับหัวกลับหาง หัวตารางควรเป็นป้ายบอกทาง ไม่ใช่พระเอก
+
+   ของใหม่ Capitalize ตามที่เขียนไว้ หนา 700 สีเข้มขึ้น ขนาดเล็กลงนิด
+   และคั่นด้วยเส้นเข้มกว่าเดิม ให้แยกหัวกับเนื้อออกจากกันด้วยเส้น ไม่ใช่ด้วยน้ำหนัก
+   ████████████████████████████████████████████████████████████████████████████ */
+
+.mnr-tb th {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-dim);
+    text-transform: none;
+    letter-spacing: .01em;
+    padding-top: 11px;
+    padding-bottom: 11px;
+    border-bottom: 2px solid var(--line);
+    background: var(--surface-2);
+}
+
+/* คอลัมน์ตัวเลขชิดขวาทั้งหัวและเนื้อ — ตัวเลขที่ไม่ตรงหลักกันอ่านยากที่สุด */
+.mnr-tb th.n,
+.mnr-tb td.n {
+    text-align: right;
+}
+
+/* เนื้อตารางให้หายใจขึ้นนิด และเส้นคั่นจางลงเพื่อไม่แย่งสายตากับข้อมูล */
+.mnr-tb td {
+    padding-top: 11px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.mnr-tb tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* แถวสลับสีอ่อน ๆ ช่วยให้ตากวาดตามแนวนอนไม่หลุดแถว ในตารางที่มีหลายคอลัมน์ */
+.mnr-tb tbody tr:nth-child(even) td {
+    background: #fbfcfe;
+}
+
+.mnr-tb tbody tr:hover td {
+    background: var(--brand-soft);
+}
+
+/* หัวตารางของตารางคีย์ (15 คอลัมน์) ใช้กฎเดียวกันเรื่องตัวพิมพ์
+   แต่ยังต้องเล็กกว่าเพราะคอลัมน์แคบมาก */
+table.mnr-lg thead th {
+    text-transform: none;
+    font-weight: 700;
+    letter-spacing: .01em;
+    color: var(--text-dim);
+}
+
+/* ============================ ตารางไฟล์ EDI ============================
+   ช่องรายชื่อไฟล์ในแถวเดียว — ไฟล์ของการสร้างครั้งเดียวกันเรียงลงมา
+   พร้อมปุ่มดาวน์โหลดเล็ก ๆ ข้างแต่ละไฟล์
+   ==================================================================== */
+
+.mnr-tb td.filecell {
+    white-space: normal;
+    min-width: 280px;
+}
+
+.fileline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 0;
+}
+
+.fileline + .fileline {
+    margin-top: 4px;
+}
+
+.fileline .rec {
+    flex: 0 0 auto;
+    min-width: 76px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-size: 11.5px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.fileline .fn {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 12.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* จำนวนบรรทัดต่อไฟล์ — flex:0 0 auto กันไม่ให้แย่งที่ชื่อไฟล์ที่ต้องยืดได้ */
+.fileline .lc {
+    flex: 0 0 auto;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-3, #64748b);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* ปุ่มเล็กในตาราง — สูง 30px พอให้กดได้ แต่ไม่ดันแถวให้สูงขึ้น */
+.mnr-btn.tiny {
+    height: 30px;
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    border-radius: 8px;
+}
+
+.mnr-tb td .mnr-btn.tiny + .mnr-btn.tiny {
+    margin-left: 4px;
+}
+
+/* บรรทัดรองใต้ค่าหลักในเซลล์ตาราง (เช่น เลขใบใต้เลขตู้)
+   ตัวเล็กกว่าและสีจางกว่า เพื่อให้ค่าหลักยังเป็นตัวที่ตาจับก่อน */
+.mnr-tb td .subline {
+    display: block;
+    margin-top: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-faint);
+    letter-spacing: .01em;
+}
+
+/* ============================================================================
+   ใบ EOR แบบสลิป (MnR_Slip.js)
+   ขนาดอ้างอิงกระดาษความร้อน 80 มม. — กว้าง 72 มม. บวกขอบข้างละ 4 มม.
+   ใช้ฟอนต์ monospace เพื่อให้คอลัมน์ตัวเลขตรงกันเหมือนเครื่องพิมพ์จริง
+   ========================================================================= */
+.slip-wrap {
+    position: fixed; inset: 0; z-index: 1200;
+    background: rgba(15, 23, 42, .55);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+}
+body.slip-open { overflow: hidden; }
+
+.slip-card {
+    background: #fff; border-radius: 16px; width: 100%; max-width: 460px;
+    max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+.slip-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; border-bottom: 1px solid var(--line);
+    background: var(--brand); color: #fff;
+}
+.slip-head .t { font-weight: 700; font-size: 15px; }
+.slip-head .x {
+    background: none; border: 0; color: #fff; font-size: 26px; line-height: 1;
+    cursor: pointer; padding: 0 4px; opacity: .85;
+}
+.slip-head .x:hover { opacity: 1; }
+
+.slip-scroll { overflow: auto; padding: 16px; background: #eef2f7; flex: 1; }
+
+/* กระดาษ */
+.slip-paper {
+    background: #fff; width: 72mm; margin: 0 auto; padding: 4mm;
+    font-family: var(--mono); font-size: 10.5px; line-height: 1.5; color: #000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+}
+.slip-paper .sl-hd { text-align: center; margin-bottom: 6px; }
+.slip-paper .sl-brand { font-weight: 700; font-size: 13px; letter-spacing: .5px; }
+.slip-paper .sl-title { font-weight: 700; font-size: 11px; margin-top: 2px; }
+.slip-paper .sl-sub { font-size: 9.5px; opacity: .75; }
+
+.slip-paper .sl-est {
+    text-align: center; border-top: 1px dashed #000; border-bottom: 1px dashed #000;
+    padding: 5px 0; margin: 6px 0;
+}
+.slip-paper .sl-est .no { font-weight: 700; font-size: 15px; letter-spacing: .5px; }
+.slip-paper .sl-est .meta { font-size: 9.5px; opacity: .8; }
+
+.slip-paper .sl-sec {
+    font-weight: 700; font-size: 10px; letter-spacing: .6px;
+    border-bottom: 1px solid #000; margin: 8px 0 4px; padding-bottom: 1px;
+}
+.slip-paper .sl-con {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 2px 0 5px;
+    padding-bottom: 4px;
+    /* เส้นทึบเส้นเดียว แทนที่หัวข้อ CONTAINER + เส้นปะของเดิม */
+    border-bottom: 1px solid #000;
+}
+.slip-paper .sl-con .k {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    white-space: nowrap;
+    opacity: .75;
+}
+.slip-paper .sl-con .v {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    line-height: 1.2;
+    text-align: right;
+    /* -webkit-font-smoothing: none ทำให้เส้นอักษรคมบนกระดาษ
+       แทนที่จะถูกเกลี่ยขอบจนดูเบลอตอนพิมพ์ด้วยหมึกจาง */
+    -webkit-font-smoothing: none;
+    font-smooth: never;
+}
+/* เว้นระยะระหว่างบรรทัดให้หายใจได้
+   ใบนี้เป็นตัวเลขล้วนเรียงกันเป็นพรืด ถ้าบรรทัดชิดเกินไปตาจะไหลข้ามบรรทัด
+   ตอนไล่อ่าน โดยเฉพาะช่องที่ค่าทางขวายาวจนตกบรรทัด (เช่น REPO FROM C1) */
+.slip-paper .sl-r {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 2.5px 0;
+}
+.slip-paper .sl-r .k { opacity: .7; white-space: nowrap; }
+.slip-paper .sl-r .v { text-align: right; font-weight: 600; word-break: break-word; }
+
+/* เฉพาะแถวที่จับคู่กันสองช่อง (.sl-2) ให้ค่าอยู่คอลัมน์กว้างคงที่ชิดซ้าย
+   เพื่อให้ค่าของทุกแถวใน "คอลัมน์เดียวกัน" เริ่มที่ตำแหน่ง x เดียวกัน
+   เช่น 02-12-2026 กับ DM ซึ่งเดิมชิดขวาจึงจบตรงกันแต่เริ่มคนละที่
+   แถวเดี่ยว (Gate In No. / Voyage) ไม่แตะ ยังชิดขวาเหมือนเดิม */
+/* แถวที่จับคู่กันสองช่อง (.sl-2)
+   ค่าชิดขวาเหมือนแถวอื่นของใบ และต้องอยู่บรรทัดเดียวไม่ตกลงมา
+
+   ครึ่งคอลัมน์บนกระดาษ 72 มม. กว้างราว 117px เท่านั้น
+   ป้ายชื่อกับค่าจึงต้องเล็กลงกว่าแถวเต็มความกว้าง ไม่งั้นค่าอย่าง
+   "C1-2612-0079" หรือ "Empty Position" จะตกลงไปบรรทัดที่สอง
+   แล้วแถวถัดไปเลื่อนตามจนใบยาวขึ้นโดยไม่จำเป็น
+
+   nowrap + ellipsis เป็นตาข่ายรองสุดท้าย ถ้าค่ายาวผิดปกติจริง ๆ
+   ให้ตัดด้วย … ดีกว่าดันบรรทัดใหม่ */
+.slip-paper .sl-2 > .sl-r {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 5px;
+    min-width: 0;
+}
+.slip-paper .sl-2 > .sl-r .k {
+    flex: 0 0 auto;
+    font-size: 9px;
+    white-space: nowrap;
+}
+.slip-paper .sl-2 > .sl-r .v {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: 10px;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* แถวที่มีค่าข้างเดียว — กินเต็มบรรทัด ไม่ถูกบีบอยู่ในครึ่งเดียว
+   ค่าเริ่มที่ตำแหน่งเดียวกับค่าของแถวคู่ด้านบน (ป้ายชื่อกว้างตรึง 5.2em)
+   แล้วไหลไปทางขวาได้เท่าที่ต้องการ จึงไม่ต้องตัดด้วย … อีก */
+.slip-paper .sl-2 > .sl-r.solo {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+}
+.slip-paper .sl-2 > .sl-r.solo .k { min-width: 5.2em; }
+.slip-paper .sl-2 > .sl-r.solo .v {
+    flex: 1 1 auto;
+    text-align: left;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    word-break: break-word;
+}
+/* ช่องไฟระหว่างสองครึ่ง 16px — ของเดิม 8px แคบไปจนป้ายชื่อของครึ่งขวา
+   ไปชิดค่าของครึ่งซ้าย อ่านแล้วเหมือนเป็นข้อความเดียวกัน
+   (เช่น "05-12-2026 Rate / hr" ติดกันจนแยกไม่ออกว่าคนละช่อง) */
+.slip-paper .sl-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; }
+
+.slip-paper .sl-tb { width: 100%; border-collapse: collapse; font-size: 10px; }
+.slip-paper .sl-tb th {
+    text-align: left; font-size: 9px; opacity: .7; font-weight: 700;
+    border-bottom: 1px solid #000; padding: 2px 0;
+}
+.slip-paper .sl-tb td { padding: 1px 0; vertical-align: top; }
+.slip-paper .sl-tb td:first-child { width: 14px; }
+.slip-paper .sl-tb .n { text-align: right; white-space: nowrap; }
+.slip-paper .sl-tb tr.main td { padding-top: 4px; }
+.slip-paper .sl-tb tr.sub td { font-size: 9.5px; opacity: .8; }
+.slip-paper .sl-tb tr.sub.note td { font-style: italic; }
+.slip-paper .sl-none { text-align: center; opacity: .6; padding: 6px 0; }
+
+.slip-paper .sl-tot { border-top: 1px dashed #000; margin-top: 8px; padding-top: 5px; }
+.slip-paper .sl-tot .grand {
+    border-top: 1px solid #000; margin-top: 4px; padding-top: 4px;
+    font-size: 13px; font-weight: 700;
+}
+.slip-paper .sl-tot .grand .k { opacity: 1; }
+.slip-paper .sl-fine { font-size: 8.5px; opacity: .7; text-align: center; margin-top: 4px; }
+
+/* พื้นที่เซ็นชื่อ — ต้องมีที่ว่างพอให้เซ็นจริง ไม่ใช่แค่ขีดเส้น
+   เดิมเส้นอยู่ห่างจากยอดรวมแค่ 18px คนเซ็นทับตัวเลขได้
+   ความสูง 46px คือพอสำหรับลายเซ็นด้วยปากกาลูกลื่นบนกระดาษความร้อน */
+.slip-paper .sl-sign {
+    display: flex;
+    gap: 14px;
+    margin-top: 20px;
+}
+.slip-paper .sl-sign > div {
+    flex: 1;
+    text-align: center;
+    font-size: 9px;
+    opacity: .8;
+}
+.slip-paper .sl-sign span {
+    display: block;
+    height: 24px;                  /* ที่ว่างเหนือเส้นสำหรับเซ็น — พอเซ็นได้ ไม่เหลือช่องว่างลอย */
+    border-bottom: 1px solid #000;
+    border-top: 0;
+    margin-bottom: 3px;
+}
+
+.slip-paper .sl-ft {
+    text-align: center; font-size: 8.5px; opacity: .65;
+    border-top: 1px dashed #000; margin-top: 10px; padding-top: 4px;
+}
+
+.slip-opt {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 8px 16px; border-top: 1px solid var(--line);
+    font-size: 12.5px; background: #f8fafc;
+}
+.slip-opt label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.slip-opt .hint { opacity: .6; font-size: 11.5px; }
+
+.slip-status { display: none; padding: 8px 16px; font-size: 12.5px; }
+.slip-status.on { display: block; background: #eff6ff; color: #1e40af; }
+.slip-status.ok { background: #ecfdf5; color: #065f46; }
+.slip-status.err { background: #fef2f2; color: #991b1b; }
+
+.slip-foot {
+    display: flex; gap: 8px; padding: 12px 16px;
+    border-top: 1px solid var(--line); background: #fff;
+}
+.slip-foot .mnr-btn { flex: 1; justify-content: center; }
+
+@media (max-width: 480px) {
+    .slip-wrap { padding: 0; }
+    .slip-card { max-width: none; height: 100%; max-height: none; border-radius: 0; }
+    .slip-foot { flex-wrap: wrap; }
+    .slip-foot .mnr-btn { flex: 1 1 calc(50% - 4px); }
+}
+
+/* ----------------------------------------------------------------------------
+   ตอนสั่งพิมพ์: ซ่อนทั้งหน้าเหลือเฉพาะกระดาษ
+   ใช้ visibility ไม่ใช่ display:none กับ body เพราะ display:none ทำให้
+   ลูกที่ยัง visible อยู่หายตามไปด้วย
+   -------------------------------------------------------------------------- */
+@media print {
+    @page { size: 80mm auto; margin: 3mm; }
+
+    body * { visibility: hidden !important; }
+    #slipPaper, #slipPaper * { visibility: visible !important; }
+
+    #slipPaper {
+        position: absolute; left: 0; top: 0;
+        width: auto; max-width: 100%; margin: 0; padding: 0;
+        box-shadow: none; font-size: 10px;
+    }
+    .slip-wrap { position: static; background: none; padding: 0; display: block; }
+    .slip-card {
+        max-width: none; max-height: none; box-shadow: none; border-radius: 0;
+        display: block; overflow: visible;
+    }
+    .slip-scroll { overflow: visible; padding: 0; background: none; }
+    .slip-head, .slip-foot, .slip-opt, .slip-status { display: none !important; }
+    .mnr-tabbar, .mnr-nav, .mnr-foot { display: none !important; }
+}
+
+/* ปุ่มปิดของหน้าต่างพิมพ์สลิป — แดงอ่อนแบบพื้นอ่อน/ตัวอักษรเข้ม
+   ไม่ใช้ .danger ซึ่งเป็นแดงทึบตัวหนังสือขาว เพราะอันนั้นสงวนไว้ให้
+   ปุ่มที่ "ทำแล้วข้อมูลหาย" (เช่นลบรายการซ่อม) การปิดหน้าต่างไม่ได้
+   ทำลายอะไร ถ้าใช้สีเดียวกันคนจะเริ่มไม่กลัวปุ่มสีแดงจริง ๆ */
+.slip-foot .mnr-btn.close {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+.slip-foot .mnr-btn.close:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+.slip-foot .mnr-btn.close:active { background: #fecaca; }
+
+/* ปุ่มเลือกสถานะบนหน้า Monitor — ตัวที่เลือกอยู่ต้องเห็นชัดในแวบเดียว
+   ตารางด้านล่างเปลี่ยนตามปุ่มนี้ ถ้าดูไม่ออกว่ากำลังกรองอะไรอยู่
+   คนจะอ่านตัวเลขผิดโดยไม่รู้ตัว */
+#stBtns .mnr-btn.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+#stBtns .mnr-btn b { font-weight: 700; opacity: .7; margin-left: 2px; }
+#stBtns .mnr-btn.active b { opacity: .9; }
+
+@media print {
+    #slipPaper .sl-con .v { font-size: 20px; letter-spacing: 1.4px; }
+}
+
+/* หัวตารางที่เรียงได้ — ลูกศรขึ้น/ลงบอกทิศที่เรียงอยู่
+   คอลัมน์ที่ยังไม่ได้เรียงแสดงลูกศรจาง ๆ ตอนชี้เมาส์ เพื่อบอกว่ากดได้
+   ไม่งั้นคนไม่รู้ว่าหัวตารางคลิกได้ */
+.mnr-tb thead th[data-sort] {
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+.mnr-tb thead th[data-sort]::after {
+    content: '↕';
+    margin-left: 5px;
+    opacity: 0;
+    font-size: 11px;
+    transition: opacity .12s;
+}
+.mnr-tb thead th[data-sort]:hover::after { opacity: .35; }
+.mnr-tb thead th[data-sort][data-dir="asc"]::after  { content: '↑'; opacity: 1; }
+.mnr-tb thead th[data-sort][data-dir="desc"]::after { content: '↓'; opacity: 1; }
+.mnr-tb thead th[data-sort].sorted { color: var(--brand); }
+
+/* ════════════════════════════════════════════════════════════════════════
+   ปรับระยะการ์ด "Container No." และโลโก้
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* หัวการ์ดกับช่องเลขตู้ห่างกันเกินไป — ย่อช่องว่างใต้หัวลง
+   การ์ดนี้มีแค่แถวเดียว ไม่จำเป็นต้องเว้นเท่าการ์ดที่มีเนื้อหาหลายส่วน */
+.mnr-card > header:has(+ .body) + .body { padding-top: 8px; }
+.mnr-conrow { margin-top: 0; }
+
+/* ปุ่มค้นหา/ล้างฟอร์ม/กล้อง ชิดช่องเลขตู้เกินไป กดพลาดง่ายบนมือถือ
+   เว้นให้นิ้วมีที่ว่างคั่นระหว่างช่องกรอกกับแถวปุ่ม */
+@media (max-width: 760px) {
+    .mnr-conrow { row-gap: 14px; }
+    .mnr-conrow > .mnr-in.con { margin-bottom: 2px; }
+}
+
+/* โลโก้ M&R ล้นกรอบ — ตัวอักษร 3 ตัวในกล่อง 36px ที่ font-size 17px กว้างเกิน
+   ลดขนาดและบีบระยะอักษรเฉพาะกรณีที่เป็นข้อความ (หน้าอื่นใช้อีโมจิซึ่งพอดีอยู่แล้ว) */
+.mnr-logo {
+    font-size: 13px;
+    letter-spacing: -0.3px;
+    line-height: 1;
+    overflow: hidden;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   กล่องเข้าสู่ระบบในหน้า (M.loginBox)
+   ออกแบบให้พอดีจอมือถือแนวนอนด้วย — max-height 92vh แล้วให้เนื้อในเลื่อน
+   ไม่ใช่ให้กล่องล้นออกนอกจอจนกดปุ่มไม่ได้
+   ════════════════════════════════════════════════════════════════════════ */
+.mlog-wrap {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(15, 23, 42, .62);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+    backdrop-filter: blur(2px);
+}
+body.mlog-open { overflow: hidden; }
+
+.mlog-card {
+    width: 100%; max-width: 380px; max-height: 92vh;
+    display: flex; flex-direction: column; overflow: hidden;
+    background: #fff; border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .38);
+    animation: mlogIn .16s ease-out;
+}
+@keyframes mlogIn {
+    from { opacity: 0; transform: translateY(8px) scale(.985); }
+    to   { opacity: 1; transform: none; }
+}
+
+.mlog-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 20px;
+    background: var(--brand); color: #fff;
+}
+.mlog-logo {
+    flex: 0 0 auto; width: 40px; height: 40px; border-radius: 11px;
+    display: grid; place-items: center;
+    background: rgba(255, 255, 255, .18);
+    font-weight: 800; font-size: 14px; letter-spacing: -.3px;
+}
+.mlog-t { font-size: 17px; font-weight: 700; line-height: 1.2; }
+.mlog-s { font-size: 12.5px; opacity: .85; margin-top: 2px; }
+
+.mlog-body { padding: 18px 20px 6px; overflow: auto; }
+.mlog-f { display: block; margin-bottom: 14px; }
+.mlog-f > span {
+    display: block; font-size: 12.5px; font-weight: 600;
+    color: var(--muted); margin-bottom: 5px;
+}
+.mlog-f > input {
+    width: 100%; box-sizing: border-box;
+    padding: 11px 13px; font-size: 16px;   /* 16px กัน iOS ซูมหน้าจอตอนโฟกัส */
+    border: 1.5px solid var(--line); border-radius: 10px;
+    background: #f8fafc; color: inherit;
+    font-family: inherit;
+}
+.mlog-f > input:focus {
+    outline: none; background: #fff;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+
+.mlog-err { display: none; font-size: 13px; margin: -4px 0 12px; }
+.mlog-err.on {
+    display: block; color: #b91c1c;
+    background: #fef2f2; border-left: 3px solid #ef4444;
+    padding: 8px 10px; border-radius: 0 7px 7px 0;
+}
+
+.mlog-foot {
+    display: flex; gap: 8px; padding: 14px 20px 18px;
+    border-top: 1px solid var(--line);
+}
+.mlog-foot .mnr-btn { flex: 1; justify-content: center; }
+
+@media (max-width: 420px) {
+    .mlog-wrap { padding: 10px; }
+    .mlog-card { max-width: none; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   ตัวเลือกหลายรายการแบบ dropdown + checkbox (เลือกผู้รับเหมา)
+   ไม่ใช้ <select multiple> เพราะบนมือถือเลือกหลายตัวแทบไม่ได้
+   และมองไม่ออกว่าตอนนี้เลือกอะไรค้างไว้
+   ════════════════════════════════════════════════════════════════════════ */
+.mnr-multi { position: relative; display: inline-block; }
+.mnr-multi > .mnr-btn { white-space: nowrap; }
+.mnr-multi > .mnr-btn b { font-weight: 700; }
+.mnr-multi > .mnr-btn .cv { opacity: .6; margin-left: 2px; }
+.mnr-multi.on > .mnr-btn {
+    border-color: var(--brand);
+    color: var(--brand);
+}
+
+.mnr-multi .pop {
+    display: none;
+    position: absolute; top: calc(100% + 6px); left: 0; z-index: 300;
+    min-width: 220px; max-width: 300px;
+    background: #fff; border: 1px solid var(--line); border-radius: 11px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .16);
+    overflow: hidden;
+}
+.mnr-multi.open .pop { display: block; }
+
+/* ใกล้ขอบขวาจอ ให้กางออกทางซ้ายแทน ไม่งั้นตกขอบจอบนมือถือ */
+@media (max-width: 560px) {
+    .mnr-multi .pop { left: auto; right: 0; }
+}
+
+.mnr-multi .hd {
+    display: flex; gap: 10px; padding: 8px 12px;
+    border-bottom: 1px solid var(--line); background: #f8fafc;
+}
+.mnr-multi .hd .lnk {
+    background: none; border: 0; padding: 0; cursor: pointer;
+    font: inherit; font-size: 12.5px; color: var(--brand); text-decoration: underline;
+}
+.mnr-multi .list { max-height: 46vh; overflow: auto; padding: 4px; }
+.mnr-multi .it {
+    display: flex; align-items: center; gap: 9px;
+    padding: 7px 9px; border-radius: 8px; cursor: pointer; font-size: 13.5px;
+}
+.mnr-multi .it:hover { background: #f1f5f9; }
+.mnr-multi .it input { width: 17px; height: 17px; flex: 0 0 auto; }
+.mnr-multi .it .nm { flex: 1; font-weight: 600; }
+.mnr-multi .it .ct { opacity: .6; font-variant-numeric: tabular-nums; }
+.mnr-multi .em { padding: 12px; font-size: 13px; opacity: .6; text-align: center; }
+
+/* ════════════════════════════════════════════════════════════════════════
+   แถบตัวกรองหน้า Monitor — เก็บให้ชิด
+   เดิม .sep ทุกตัวเป็น flex:1 ทำให้ทุกกลุ่มถูกดันกระจายเต็มความกว้าง
+   ช่องวันที่กับปุ่มช่วงเลยห่างกันครึ่งจอ ตากวาดหาของลำบาก
+   ตอนนี้ .sep เป็นเส้นคั่นบาง ๆ และมีแค่ .sep.grow ตัวเดียวที่ยืด
+   เพื่อดันตัวเลือกผู้รับเหมาไปชิดขวา
+   ════════════════════════════════════════════════════════════════════════ */
+.mnr-filterbar .sep {
+    flex: 0 0 auto;
+    width: 1px;
+    align-self: stretch;
+    min-height: 26px;
+    margin: 0 4px;
+    background: var(--line);
+}
+.mnr-filterbar .sep.grow {
+    flex: 1 1 auto;
+    width: auto;
+    background: none;
+    margin: 0;
+}
+
+/* ชิดขึ้นอีกนิดทั้งแถบ */
+.mnr-filterbar > .body { gap: 6px 8px; }
+.mnr-filterbar .mnr-btns { gap: 5px; }
+.mnr-filterbar .mnr-in[type="date"] { min-width: 128px; }
+
+/* จอแคบ: เส้นคั่นไม่มีประโยชน์เพราะของตกบรรทัดอยู่แล้ว ซ่อนทิ้ง
+   และ grow ก็ไม่ต้องยืด ไม่งั้นจะดันตัวเลือกผู้รับเหมาไปอยู่บรรทัดของตัวเอง */
+@media (max-width: 760px) {
+    .mnr-filterbar .sep { display: none; }
+    .mnr-filterbar .sep.grow { display: none; }
+}
+
+/* ปุ่มไอคอน (รีเฟรช) — อีโมจิต้องได้ขนาดพอมองเห็น
+   ของเดิมใช้อักขระ ↻ ซึ่งฟอนต์ Noto Sans Thai ไม่มี เบราว์เซอร์เลยวาด
+   เป็นกล่องเปล่า ดูเหมือนปุ่มวงกลมว่าง ๆ */
+.mnr-btn.icon {
+    font-size: 17px;
+    line-height: 1;
+}
+
+/* แถบตัวกรองต้องไม่ตัดของที่ลอยออกนอกกรอบ
+   .mnr-card ตั้ง overflow:hidden ไว้ (เพื่อให้มุมโค้งตัดเนื้อหาสวย ๆ)
+   แต่เมนูเลือกผู้รับเหมาเป็น absolute ที่กางลงมาใต้ปุ่ม จึงถูกตัดหายทั้งอัน
+   กดปุ่มแล้วเหมือนไม่มีอะไรเกิดขึ้น ทั้งที่เมนูถูกวาดแล้ว
+   (เคยเจอแบบเดียวกันมาแล้วกับป้ายนับรูปบนปุ่มกล้อง)
+
+   แก้เฉพาะการ์ดใบนี้ ไม่แตะ .mnr-card ตัวอื่นที่ยังต้องการให้ตัด */
+.mnr-card.mnr-filterbar {
+    overflow: visible;
+    /* ยกทั้งการ์ดขึ้นมาอยู่เหนือการ์ดที่อยู่ถัดลงไป
+       ของที่มาทีหลังใน DOM จะถูกวาดทับของที่มาก่อนเสมอถ้าไม่ได้ตั้ง z-index
+       การ์ด KPI ที่อยู่ใต้แถบตัวกรองจึงบังเมนูที่กางลงมา
+       ต้องตั้ง position ด้วย ไม่งั้น z-index ไม่มีผล */
+    position: relative;
+    z-index: 200;
+}
+.mnr-card.mnr-filterbar > .body { overflow: visible; }
+
+/* คอลัมน์ Hour บนใบสลิป — ตัวหนาและความกว้างตัวเลขเท่ากันทุกหลัก
+   tabular-nums ทำให้ 0.50 กับ 1.25 กินที่เท่ากัน จุดทศนิยมจึงตรงเป็นแถว
+   อ่านรวมในใจได้โดยไม่ต้องไล่ทีละบรรทัด */
+.slip-paper .sl-tb tr.main td.n strong {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+@media print {
+    #slipPaper .sl-tb tr.main td.n strong { font-weight: 700; }
+}
+
+/* ใบร่าง — ติดคำว่า Draft ไว้มุมขวาล่างของใบ
+   ตัวเล็กตามที่สั่ง ไม่ใช่ลายน้ำทับกลางใบ เพราะใบนี้พิมพ์ด้วยเครื่องพิมพ์
+   ความร้อนซึ่งพิมพ์ทับซ้อนไม่ได้ และลายน้ำจะบังตัวเลขที่ต้องอ่าน */
+.slip-paper .sl-draft {
+    text-align: right;
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   รายการซ่อมบน PC — ช่องที่ต้องกรอกเป็นเส้นปะ + เทสีพื้น
+   ────────────────────────────────────────────────────────────────────────
+   บนมือถือโหมดแก้แถวทำแบบนี้อยู่แล้ว แต่บนจอกว้างที่คีย์ในตารางตรง ๆ
+   ช่องกรอกเป็นเส้นทึบจาง ๆ พื้นขาว กลืนไปกับช่องที่ระบบคำนวณให้
+   คนคีย์ต้องไล่คลิกดูว่าช่องไหนพิมพ์ได้บ้าง
+
+   เส้นปะ = ยังไม่ลงตัว กรอกได้
+   เส้นทึบ = ช่องที่กำลังพิมพ์อยู่ตอนนี้
+   พื้นเทา = ช่องว่าง รอรับค่า        พื้นขาว = กำลังโฟกัส
+
+   ใช้เฉพาะจอกว้าง เพราะจอแคบใช้โหมดแก้แถวซึ่งมีสไตล์ของตัวเองอยู่แล้ว
+   ════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 1040px) {
+    table.mnr-lg .mnr-in,
+    table.mnr-lg .mnr-sel {
+        border-style: dashed;
+        border-color: var(--line);
+        background: #eef2f7;
+    }
+
+    /* ช่องที่กำลังพิมพ์: พื้นขาว ขอบทึบสีแบรนด์ — เด่นออกมาจากช่องอื่นทันที */
+    table.mnr-lg .mnr-in:focus,
+    table.mnr-lg .mnr-sel:focus {
+        border-style: solid;
+        border-color: var(--brand);
+        background: var(--surface);
+    }
+
+    /* ไม่ใช้ :not(:placeholder-shown) แยกช่องที่กรอกแล้วออกจากช่องว่าง
+       ช่องในตารางนี้มี placeholder แค่ 1 ช่องจาก 6 ช่อง อีก 5 ช่องจะเข้า
+       เงื่อนไข "ไม่ว่าง" ตลอดเวลาแล้วกลายเป็นพื้นขาวหมดตั้งแต่เปิดหน้า
+       ซึ่งตรงข้ามกับที่ต้องการ */
+
+    /* ช่องอ่านอย่างเดียวต้องไม่เป็นเส้นปะ ไม่งั้นดูเหมือนกรอกได้ */
+    table.mnr-lg .ro {
+        border: 1.5px solid transparent;
+    }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   ผลตรวจกฎการคีย์ (MnR_Rules.js)
+   แดง = ต้องแก้ก่อนถึงจะบันทึกได้   เหลือง = ควรตรวจ แต่บันทึกได้
+   ════════════════════════════════════════════════════════════════════════ */
+.mnr-rules {
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+.mnr-rules .hd {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 9px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--line);
+    font-size: 12.5px;
+}
+.mnr-rules .hd .b {
+    font-weight: 700; padding: 2px 9px; border-radius: 99px;
+}
+.mnr-rules .hd .b.e { background: #fee2e2; color: #991b1b; }
+.mnr-rules .hd .b.w { background: #fef3c7; color: #92400e; }
+
+.mnr-rules .it {
+    display: flex; gap: 10px; align-items: baseline;
+    padding: 8px 12px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 13px;
+}
+.mnr-rules .it:first-of-type { border-top: 0; }
+.mnr-rules .it .ln {
+    flex: 0 0 auto; min-width: 62px;
+    font-weight: 700; font-size: 11.5px;
+    padding: 2px 7px; border-radius: 6px; text-align: center;
+}
+.mnr-rules .it.error .ln { background: #fee2e2; color: #991b1b; }
+.mnr-rules .it.warn  .ln { background: #fef3c7; color: #92400e; }
+.mnr-rules .it .tx { flex: 1; line-height: 1.55; }
+/* วิธีแก้พิมพ์บรรทัดถัดไปแบบจาง ๆ — บอกว่า "ทำยังไง" ไม่ใช่แค่ "ผิดอะไร" */
+.mnr-rules .it .tx em {
+    display: block; font-style: normal;
+    font-size: 12px; opacity: .7; margin-top: 2px;
+}
+.mnr-rules .it.error { background: #fffafa; }
+
+/* ════════════════════════════════════════════════════════════════════════
+   สถานะตู้ / ลูกค้า / หมายเหตุ จากระบบลาน (อ่านอย่างเดียว)
+   แยกหน้าตาจากช่องกรอกให้ชัด — ไม่มีขอบกล่อง ไม่มีพื้นขาว เพื่อให้รู้ทันที
+   ว่าแก้ไม่ได้ ไม่ต้องเสียเวลาคลิกลองดู
+   ════════════════════════════════════════════════════════════════════════ */
+/* ──────────────────────────────────────────────────────────────────────
+   ข้อมูลตัวตู้บนหัวการ์ด "รายการซ่อม" (อ่านอย่างเดียว)
+
+   อยู่บรรทัดเดียวกับชื่อการ์ด คั่นแต่ละค่าด้วยเส้น | บาง ๆ
+   ไม่ใช้กล่องพื้นเทา เพราะหัวการ์ดมีพื้นของตัวเองอยู่แล้ว ซ้อนอีกชั้นจะรก
+
+   จอกว้าง : ต่อท้ายชื่อการ์ดในบรรทัดเดียว ยาวเกินก็ตัดด้วย …
+   จอแคบ  : ตกลงมาเป็นบรรทัดของตัวเองเต็มความกว้าง แล้วห่อได้ 2 บรรทัด
+   ────────────────────────────────────────────────────────────────────── */
+.mnr-conmeta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 0;
+    min-width: 0;
+    margin-left: 4px;
+    padding-left: 12px;
+    border-left: 2px solid var(--line);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+/* เส้นคั่นระหว่างค่า — วาดด้วย ::before ของตัวที่ "ไม่ใช่ตัวแรกที่มองเห็น"
+   :not(.mnr-hide) ~ สำคัญมาก ถ้าใช้ :not(:first-child) เฉย ๆ
+   ตัวที่ถูกซ่อนจะยังนับเป็นลูกคนแรก แล้วขีดจะโผล่นำหน้าค่าแรกสุด */
+.mnr-conmeta .cm-it {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    /* ห้ามหดและห้ามตัดบรรทัดระหว่างป้ายชื่อกับค่า
+       ของเดิมปล่อยให้หดได้ พอที่แคบลง "Container Status:" กับ "DM"
+       ถูกดันแยกคนละบรรทัด อ่านแล้วเหมือนเป็นคนละเรื่องกัน */
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+.mnr-conmeta .cm-it:not(.mnr-hide) ~ .cm-it:not(.mnr-hide)::before {
+    content: '|';
+    margin: 0 10px;
+    color: var(--line);
+    font-weight: 400;
+}
+
+.mnr-conmeta .k {
+    flex: 0 0 auto;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+}
+/* ค่าแต่ละตัวเป็นป้ายสีอ่อน ๆ ให้สะดุดตาโดยไม่ตะโกน
+   แยกสีตามความหมาย ไม่ใช่ทาสีเดียวกันหมด — สีที่ต่างกันทำให้กวาดตา
+   หาเฉพาะสิ่งที่ต้องการได้โดยไม่ต้องอ่านป้ายชื่อ
+     สถานะตู้ = ฟ้าเทา (ข้อมูลระบบ)
+     ลูกค้า   = เขียวอมเทา (ใครเป็นเจ้าของงาน)
+     หมายเหตุ = เหลืองอำพัน (ข้อความที่คนเขียนไว้ ต้องอ่านจริง ๆ) */
+.mnr-conmeta .v {
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    padding: 1px 8px;
+    border-radius: 99px;
+    line-height: 1.6;
+}
+.mnr-conmeta #conStat {
+    background: #e0f2fe;
+    color: #075985;
+}
+.mnr-conmeta #conCust {
+    background: #d1fae5;
+    color: #065f46;
+}
+/* หมายเหตุเน้นสุด เพราะเป็นข้อความที่คนลานเขียนเตือนไว้
+   มักเป็นเรื่องที่กระทบการซ่อมโดยตรง เช่น "ล้างภายนอก น้ำมัน" */
+.mnr-conmeta #conRemark {
+    background: #fef3c7;
+    color: #854d0e;
+    border-radius: 7px;
+}
+/* หมายเหตุเป็นตัวที่ยาวที่สุดเสมอ ให้มันเป็นตัวที่ยอมหดก่อนเพื่อน
+   ค่าอื่น (สถานะ/ลูกค้า) สั้นและสำคัญ ไม่ควรโดนตัด */
+.mnr-conmeta #conRemarkWrap { flex: 1 1 auto; min-width: 90px; }
+.mnr-conmeta #conRemarkWrap .v { max-width: 100%; }
+
+/* จอแคบ: ลงบรรทัดใหม่เต็มความกว้าง ไม่เบียดกับชื่อการ์ด
+   เอาเส้นคั่นซ้ายออก แล้วใช้เส้นบนแทน เพราะมันไม่ได้อยู่ข้างอะไรแล้ว */
+@media (max-width: 860px) {
+    /* หัวการ์ดต้องยอมให้ของตกบรรทัดก่อน ไม่งั้น flex:1 1 100% ไม่มีผล
+       ของเดิมเป็น flex แถวเดียวไม่ห่อ แถบข้อมูลตู้จะถูกบีบจนอ่านไม่ออก */
+    #cardLines > header { flex-wrap: wrap; }
+
+    /* ──────────────────────────────────────────────────────────────
+       จอแคบ: เปลี่ยนจากแถวเดียวคั่น | เป็นตารางสองคอลัมน์
+
+       display:contents ทำให้ .cm-it หายไปจากการจัดวาง ป้ายชื่อกับค่า
+       จึงตกลงไปเป็นลูกของ grid โดยตรง ผลคือทุกค่าเริ่มที่ตำแหน่ง x
+       เดียวกันเป๊ะ ไม่ว่าป้ายชื่อจะยาวไม่เท่ากัน
+
+       คอลัมน์แรก max-content = กว้างเท่าป้ายที่ยาวที่สุด ไม่เผื่อเกิน
+       จึงไม่เสียที่ว่างบนจอแคบ
+
+       ขีด | ถูกถอดออก เพราะมันมีไว้คั่นของที่อยู่แถวเดียวกัน
+       พออยู่คนละแถวแล้ว ขีดจะกลายเป็นสัญลักษณ์ลอยที่ไม่ได้คั่นอะไร
+       ────────────────────────────────────────────────────────────── */
+    .mnr-conmeta {
+        flex: 1 1 100%;
+        order: 9;
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        align-items: baseline;
+        gap: 5px 10px;
+        margin: 8px 0 0;
+        padding: 8px 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--line-soft);
+        font-size: 12px;
+    }
+    .mnr-conmeta .cm-it { display: contents; }
+
+    /* ไม่มีขีดคั่นเมื่ออยู่คนละแถว */
+    .mnr-conmeta .cm-it:not(.mnr-hide) ~ .cm-it:not(.mnr-hide)::before {
+        content: none;
+    }
+
+    .mnr-conmeta .k {
+        white-space: nowrap;
+        text-align: left;
+    }
+    .mnr-conmeta .v {
+        white-space: normal;
+        word-break: break-word;
+        justify-self: start;
+    }
+    /* หมายเหตุห่อได้ 2 บรรทัดแล้วตัด ไม่ปล่อยให้ดันหัวการ์ดสูงเรื่อย ๆ */
+    .mnr-conmeta #conRemark {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        border-radius: 7px;
+        padding: 2px 8px;
+    }
+}
+/* ----- ฝั่งใบสลิป ----- */
+/* หมายเหตุตู้ — อยู่ท้ายกลุ่ม GATE IN กินเต็มบรรทัด
+   ป้ายชื่ออยู่บรรทัดบนตัวเล็ก ตัวข้อความอยู่บรรทัดล่างย่อหน้าเข้ามา
+   ทำแบบนี้เพราะข้อความยาว ถ้าวางป้ายชื่อไว้ซ้ายแล้วข้อความไหลข้างหลัง
+   บรรทัดที่สองจะกลับไปชิดซ้ายสุดจนดูเหมือนเป็นคนละเรื่อง */
+.slip-paper .sl-rem {
+    margin-top: 5px;
+    padding: 4px 0;
+    /* เส้นปะทั้งบนและล่าง — ปิดกรอบให้หมายเหตุเป็นก้อนของตัวเอง
+       ถ้ามีแต่เส้นบน ข้อความจะไหลลงไปติดหัวข้อ ESTIMATE ที่อยู่ถัดไป
+       จนดูเหมือนเป็นส่วนหนึ่งของกลุ่มนั้น */
+    border-top: 1px dotted rgba(0, 0, 0, .35);
+    border-bottom: 1px dotted rgba(0, 0, 0, .35);
+    font-size: 9.5px;
+    line-height: 1.55;
+}
+.slip-paper .sl-rem .k {
+    display: block;
+    font-weight: 700;
+    font-size: 9px;
+    letter-spacing: .3px;
+    opacity: .6;
+}
+.slip-paper .sl-rem .v {
+    display: block;
+    padding-left: 6px;
+    word-break: break-word;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   แถวที่คีย์ซ้ำกัน — เทสีเหลืองเปลือกไข่
+   ทาทุกแถวในกลุ่มที่ซ้ำ ไม่ใช่เฉพาะแถวหลัง เพราะคนต้องเห็นทั้งคู่
+   ถึงจะตัดสินใจได้ว่าจะลบตัวไหนทิ้ง
+   ════════════════════════════════════════════════════════════════════════ */
+table.mnr-lg tbody tr.dup > td {
+    background: #fdf3d7;              /* เหลืองเปลือกไข่ */
+    border-top-color: #f0dba8;
+    border-bottom-color: #f0dba8;
+}
+table.mnr-lg tbody tr.dup:hover > td { background: #fbeec2; }
+
+/* เลขแถวเน้นเข้มกว่า เพื่อให้กวาดตาหาคู่ที่ซ้ำกันได้เร็ว */
+table.mnr-lg tbody tr.dup > td.rn {
+    background: #f6e3ae;
+    color: #7c5c10;
+    font-weight: 800;
+}
+table.mnr-lg tbody tr.dup > td.rn .n { color: inherit; }
+
+/* ช่องกรอกในแถวที่ซ้ำ ใช้พื้นอ่อนกว่าแถว เพื่อให้ยังเห็นว่าเป็นช่องกรอก
+   ถ้าพื้นเท่ากันหมด แถวจะกลายเป็นก้อนสีเดียวที่มองไม่ออกว่าตรงไหนพิมพ์ได้ */
+table.mnr-lg tbody tr.dup .mnr-in,
+table.mnr-lg tbody tr.dup .mnr-sel {
+    background: #fffdf6;
+    border-color: #e6cd8d;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   กล่องข้อมูลตู้ — หุบ/กางได้บนจอแคบ
+   จอกว้าง : ปุ่มถูกซ่อน เนื้อในกางอยู่เสมอ (ที่กว้างพอ ไม่ต้องหุบ)
+   จอแคบ  : ตั้งต้นหุบ เหลือปุ่มบรรทัดเดียวที่สรุปสถานะ+ลูกค้าไว้
+   ════════════════════════════════════════════════════════════════════════ */
+.mnr-conbox {
+    display: flex;
+    align-items: baseline;
+    min-width: 0;
+    margin-left: 4px;
+    padding-left: 12px;
+    border-left: 2px solid var(--line);
+}
+.mnr-conbox .cm-toggle { display: none; }
+
+@media (max-width: 860px) {
+    #cardLines > header { flex-wrap: wrap; }
+
+    .mnr-conbox {
+        flex: 1 1 100%;
+        order: 9;
+        display: block;
+        margin: 8px 0 0;
+        padding: 8px 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--line-soft);
+    }
+
+    /* ปุ่มหุบ/กาง — เต็มความกว้างเพื่อให้นิ้วกดโดนง่าย */
+    .mnr-conbox .cm-toggle {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        width: 100%;
+        padding: 4px 0;
+        background: none;
+        border: 0;
+        font: inherit;
+        font-size: 12px;
+        color: var(--text);
+        text-align: left;
+        cursor: pointer;
+        min-height: 32px;
+    }
+    .mnr-conbox .cm-toggle .cv {
+        flex: 0 0 auto;
+        font-size: 15px;
+        line-height: 1;
+        opacity: .55;
+        transition: transform .15s ease;
+    }
+    .mnr-conbox.open .cm-toggle .cv { transform: rotate(180deg); }
+    .mnr-conbox .cm-toggle .t { font-weight: 700; flex: 0 0 auto; }
+
+    /* สรุปย่อตอนหุบ — ยาวเกินก็ตัดด้วย … ไม่ให้ดันปุ่มสองบรรทัด */
+    .mnr-conbox .cm-toggle .sum {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: right;
+        font-weight: 600;
+        opacity: .75;
+    }
+    .mnr-conbox.open .cm-toggle .sum { display: none; }
+
+    /* จุดเหลืองบอกว่ามีหมายเหตุ — ไม่งั้นคนจะไม่รู้ว่ามีอะไรซ่อนอยู่
+       ข้างในแล้วไม่กดดู ซึ่งทำให้พลาดข้อความที่ลานเขียนเตือนไว้ */
+    .mnr-conbox.has-remark:not(.open) .cm-toggle .t::after {
+        content: '';
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-left: 6px;
+        border-radius: 50%;
+        background: #f59e0b;
+        vertical-align: middle;
+    }
+
+    /* เนื้อในซ่อนตอนหุบ */
+    .mnr-conbox:not(.open) #conMetaBody { display: none; }
+    .mnr-conbox.open #conMetaBody { padding-bottom: 4px; }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   ให้ตัวเลือกแบบปุ่มเรียง (RG/RF/RT) สูงเท่าช่องกรอกข้าง ๆ เป๊ะ
+
+   มีสองสาเหตุที่ทำให้มันสูงกว่า ต้องแก้ทั้งคู่
+   1) กล่องนอกไม่ได้ตรึงความสูง ปุ่มข้างในสูง 48px แล้วบวกขอบอีก 4px = 52px
+      ตรึง .mnr-seg เป็น 48px แบบ border-box แล้วให้ปุ่มยืดเต็มกล่องแทน
+   2) ป้ายชื่อ "ประเภทตู้" เป็นภาษาไทยซึ่งมีวรรณยุกต์กับสระบน-ล่าง
+      บรรทัดจึงสูงกว่าป้ายอังกฤษอย่าง "Built" ช่องที่อยู่ใต้ป้ายไทย
+      เลยถูกดันต่ำลงและแถวสูงไม่เท่ากัน
+      ตรึงความสูงป้ายไว้เท่ากันทุกช่อง ไม่ว่าจะไทยหรืออังกฤษ
+   ─────────────────────────────────────────────────────────────────── */
+.mnr-f > label {
+    min-height: 20px;
+    line-height: 20px;
+}
+
+.mnr-seg {
+    min-height: var(--tap);
+    box-sizing: border-box;
+    align-items: stretch;
+}
+.mnr-seg label {
+    min-height: 0;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   ช่องที่บังคับกรอก (มีดอกจัน *) — เทสีพื้นให้เห็นชัด
+
+   เลือกจากตัวป้ายที่มี .req อยู่ข้างใน ด้วย :has() จึงไม่ต้องไปไล่ใส่คลาส
+   ให้ทุกช่องใน .aspx ทีละอัน เพิ่มช่องบังคับใหม่เมื่อไหร่ก็ได้สีเอง
+
+   ใช้ฟ้าอ่อน ไม่ใช่แดงหรือส้ม เพราะ "ยังไม่กรอก" ไม่ใช่ความผิดพลาด
+   สีเตือนควรเก็บไว้ให้ตอนกดบันทึกแล้วยังไม่ครบจริง ๆ
+   ขอบซ้ายหนาเป็นตัวบอกซ้ำอีกชั้น สำหรับคนที่แยกเฉดสีได้ไม่ดี
+   ════════════════════════════════════════════════════════════════════════ */
+.mnr-f:has(> label .req) > .mnr-in,
+.mnr-f:has(> label .req) > .mnr-sel,
+.mnr-f:has(> label .req) > .mnr-seg {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    border-left-width: 4px;
+    border-left-color: var(--brand);
+}
+
+/* ปุ่มเรียง (RG/RF/RT) พื้นอยู่ที่กล่องนอก ปุ่มข้างในต้องโปร่งตาม
+   ไม่งั้นพื้นขาวของปุ่มจะทับสีที่เพิ่งเทไว้จนไม่เห็นอะไรเลย */
+.mnr-f:has(> label .req) > .mnr-seg label:not(:has(input:checked)) {
+    background: transparent;
+}
+
+/* กรอกแล้วคืนเป็นพื้นปกติ — ช่องที่ทำเสร็จแล้วไม่ต้องเรียกร้องความสนใจอีก
+   เหลือเฉพาะช่องที่ยังว่างเป็นสีฟ้า ตากวาดหาได้ทันทีว่าเหลืออะไร */
+.mnr-f:has(> label .req) > .mnr-in:not(:placeholder-shown) {
+    background: var(--surface);
+    border-color: var(--line);
+    border-left-color: var(--brand);
+}
+
+/* กำลังพิมพ์อยู่ = พื้นขาว ขอบแบรนด์ เหมือนช่องอื่นทั้งหน้า */
+.mnr-f:has(> label .req) > .mnr-in:focus,
+.mnr-f:has(> label .req) > .mnr-sel:focus {
+    background: var(--surface);
+    border-color: var(--brand);
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   หน้าตารางราคา
+   ════════════════════════════════════════════════════════════════════════ */
+/* ป้ายบอกว่าราคานี้มาจากใบเก่ากี่ใบ — ยิ่งเข้มยิ่งมีหลักฐานรองรับมาก
+   ใช้สีบอกระดับแทนการให้คนอ่านตัวเลขเทียบเอง */
+.trf-src {
+    display: inline-block;
+    min-width: 30px;
+    padding: 1px 7px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+}
+.trf-src.hi   { background: #d1fae5; color: #065f46; }   /* 10 ใบขึ้นไป */
+.trf-src.mid  { background: #e0f2fe; color: #075985; }   /* 3-9 ใบ */
+.trf-src.low  { background: #f1f5f9; color: #475569; }   /* 1-2 ใบ */
+.trf-src.new  { background: #fef3c7; color: #92400e; }   /* คนเพิ่มเอง */
+
+/* "ทุกสาย" / "ทุกตำแหน่ง" — ช่องว่างแปลว่าใช้ได้กับทุกค่า ไม่ใช่ยังไม่กรอก
+   เขียนเป็นคำจาง ๆ ไม่ใช่ป้ายทึบ เพราะเป็นค่าปกติของเกือบทุกแถว
+   ถ้าทำให้เด่นจะกลายเป็นว่าแถวธรรมดาดูสะดุดตากว่าแถวยกเว้นที่สำคัญกว่า */
+.trf-any {
+    font-size: 11.5px;
+    font-style: italic;
+    color: var(--text-faint);
+    white-space: nowrap;
+}
+
+/* แถวที่ปิดใช้ — ยังเห็นอยู่แต่บอกชัดว่าไม่ถูกเอาไปเติมราคาแล้ว */
+.mnr-tb tr.off > td {
+    opacity: .45;
+    text-decoration: line-through;
+    text-decoration-color: rgba(0, 0, 0, .3);
+}
+.mnr-tb tr.off > td:last-child { opacity: 1; text-decoration: none; }
+
+/* ════════════════════════════════════════════════════════════════════════
+   Monitor — แถวกางดูรายการซ่อม (tree node)
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ฟอนต์ตารางหลักให้คมและอ่านง่ายขึ้น
+   tabular-nums ทำให้ตัวเลขทุกหลักกว้างเท่ากัน คอลัมน์ยอดเงินจึงตรงเป็นแถว
+   -webkit-font-smoothing: antialiased ทำให้เส้นอักษรบางลงแต่คมขึ้นบนจอ LCD */
+#pendTb {
+    font-size: 13.5px;
+    -webkit-font-smoothing: antialiased;
+}
+#pendTb tbody td { padding: 9px 8px; line-height: 1.45; }
+#pendTb .n,
+#pendTb .mono { font-variant-numeric: tabular-nums; letter-spacing: .1px; }
+#pendTb tbody tr.mrow:hover > td { background: #f8fafc; }
+
+/* ปุ่มสามเหลี่ยมกางแถว */
+.treebtn {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+    padding: 2px 4px;
+    color: var(--brand);
+    opacity: .7;
+}
+.treebtn:hover { opacity: 1; }
+
+/* แถวรายละเอียด — พื้นเข้มกว่าแถวปกตินิดหนึ่ง เพื่อให้เห็นว่าเป็นของแถวบน
+   ไม่ใช่แถวข้อมูลอีกใบ */
+#pendTb tr.subrow > td {
+    background: #f1f5f9;
+    padding: 0;
+    border-bottom: 2px solid var(--line);
+}
+.tree { padding: 12px 14px 14px; }
+
+.tree-box {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 10px; padding-bottom: 10px;
+    border-bottom: 1px dashed var(--line);
+}
+.tree-box .k { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+.tree-tb {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    background: var(--surface);
+    border-radius: var(--r-sm);
+    overflow: hidden;
+}
+.tree-tb th {
+    text-align: left;
+    padding: 7px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: #f8fafc;
+    border-bottom: 2px solid var(--line);
+    white-space: nowrap;
+}
+.tree-tb td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: middle;
+}
+.tree-tb .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tree-tb tr.note td {
+    font-size: 11.5px; font-style: italic; color: var(--text-dim);
+    padding-top: 0; border-bottom: 1px solid var(--line-soft);
+}
+.tree-tb tfoot td {
+    padding: 9px 8px;
+    background: #f8fafc;
+    border-top: 2px solid var(--line);
+    font-weight: 700;
+}
+.tree-tb tfoot .lbl { text-align: right; color: var(--muted); }
+.tree-tb tfoot .grand { font-size: 14px; color: var(--brand); }
+
+/* ปุ่มกล้อง — บอกจำนวนรูป กดแล้วค่อยเปิดดูเต็มจอ
+   รูปย่อทุกใบพร้อมกันกินพื้นที่จนตารางราคาอ่านไม่ออก
+   ขนาดคุมให้เท่าความสูงบรรทัด แถวจึงไม่สูงขึ้นเพราะช่องรูป */
+.cam {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 11px 4px 9px;
+    border: 1px solid #fbcfe8;
+    border-radius: 99px;
+    /* ชมพูอ่อน — เด่นพอให้สะดุดตาว่ากดได้ แต่ไม่แย่งความสนใจจากตัวเลขเงิน
+       ไล่เฉดบาง ๆ ให้ดูเป็นปุ่มนูน ไม่ใช่แค่กล่องสี */
+    background: linear-gradient(180deg, #fff5fa 0%, #fde8f3 100%);
+    color: #be185d;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(190, 24, 93, .08);
+    transition: background .14s, border-color .14s, box-shadow .14s, transform .08s;
+}
+.cam .ic { font-size: 13px; line-height: 1; filter: saturate(.9); }
+.cam .ct { font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .2px; }
+.cam:hover {
+    background: linear-gradient(180deg, #fde8f3 0%, #fbd5e8 100%);
+    border-color: #f9a8d4;
+    box-shadow: 0 2px 6px rgba(190, 24, 93, .16);
+}
+.cam:active { transform: scale(.94); box-shadow: none; }
+.cam:focus-visible { outline: 2px solid #f472b6; outline-offset: 2px; }
+/* ไม่มีรูป — จาง ไม่มีกรอบ ไม่ใช่ปุ่ม เพราะไม่มีอะไรให้กด */
+.cam.none {
+    border: 0; background: none; cursor: default; box-shadow: none;
+    opacity: .25; padding: 4px 0;
+}
+
+/* ช่องอนุมัติซ่อม */
+.rap {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.rap.yes { background: #d1fae5; color: #065f46; }
+.rap.no  { background: #f1f5f9; color: #64748b; }
+/* ชื่อคนอนุมัติกับวันที่ — ตัวเล็กใต้ป้าย ไม่แย่งความสนใจจากสถานะ
+   แต่ต้องมี เพราะการอนุมัติให้ใช้เงินต้องตอบได้ว่าใครสั่ง */
+.rap-sub {
+    font-size: 11px;
+    color: var(--text-faint);
+    margin-top: 2px;
+    white-space: nowrap;
+}
+
+/* ปุ่มอนุมัติ — เขียวคนละเฉดกับปุ่มหลัก เพื่อให้แยกออกว่าเป็นคนละการกระทำ */
+.mnr-btn.ok {
+    background: #059669;
+    border-color: #059669;
+    color: #fff;
+}
+.mnr-btn.ok:hover:not(:disabled) { background: #047857; border-color: #047857; }
+
+@media (max-width: 860px) {
+    .tree { padding: 10px 8px; }
+    .tree-tb { font-size: 11.5px; }
+    .tree-tb th, .tree-tb td { padding: 6px 5px; }
+    /* นิ้วต้องกดโดนในครั้งเดียว ปุ่มจึงไม่หดตามตารางที่เล็กลง */
+    .cam { padding: 5px 10px 5px 8px; }
+}
